@@ -29,7 +29,7 @@ npm run build      # markdown in book/ -> static site in docs/
 npm run serve      # build, then serve docs/ locally
 ```
 
-`npm run shots` (needs a local Chromium) renders the screenshot matrix used while designing.
+`npm run shots` (needs a local Chromium + `npm run serve` in another shell) renders the screenshot matrix used while designing.
 
 ## How it works
 

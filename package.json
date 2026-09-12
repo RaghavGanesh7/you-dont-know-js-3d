@@ -7,7 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "node build/build.mjs",
     "serve": "node --run build && npx --yes serve docs",
-    "shots": "node .shots/shoot.mjs"
+    "shots": "node tools/shots.mjs"
   },
   "keywords": [],
   "author": "",
