@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digging to the Roots of JS — Get Started — YDKJS Yet</title>
+<meta name="description" content="Get Started: Digging to the Roots of JS. 15 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Digging to the Roots of JS — Get Started — YDKJS Yet">
+<meta property="og:description" content="Get Started: Digging to the Roots of JS. 15 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#FFE500" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#FFE500;--accent-ink:#111111"
+  data-chapter-id="get-started/ch3" data-book="get-started"
+  data-prev="ch2.html" data-next="ch4.html">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#FFE500">
+        <span class="label">Book 01</span>
+        <b>Get Started</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="get-started/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">What Is JavaScript?</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/ch2"><a href="ch2.html" class="">
+  <span class="snav__n">02</span>
+  <span class="snav__t">Surveying JS</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/ch3"><a href="ch3.html" class="is-current">
+  <span class="snav__n">03</span>
+  <span class="snav__t">Digging to the Roots of JS</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/ch4"><a href="ch4.html" class="">
+  <span class="snav__n">04</span>
+  <span class="snav__t">The Bigger Picture</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/apA"><a href="apA.html" class="">
+  <span class="snav__n">A</span>
+  <span class="snav__t">Exploring Further</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/apB"><a href="apB.html" class="">
+  <span class="snav__n">B</span>
+  <span class="snav__t">Practice, Practice, Practice!</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Get Started</a></p>
+      <h1 class="page__title">Digging to the Roots of JS</h1>
+      <div class="page__meta">
+        <span class="chip">15 min read</span>
+        <span class="chip">3,319 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><p>If you&#39;ve read Chapters 1 and 2, and taken the time to digest and percolate, you&#39;re hopefully starting to <em>get</em> JS a little more. If you skipped/skimmed them (especially Chapter 2), I recommend going back to spend some more time with that material.</p>
+<p>In Chapter 2, we surveyed syntax, patterns, and behaviors at a high level. In this chapter, our attention shifts to some of the lower-level root characteristics of JS that underpin virtually every line of code we write.</p>
+<p>Be aware: this chapter digs much deeper than you&#39;re likely used to thinking about a programming language. My goal is to help you appreciate the core of how JS works, what makes it tick. This chapter should begin to answer some of the &quot;Why?&quot; questions that may be cropping up as you explore JS. However, this material is still not an exhaustive exposition of the language; that&#39;s what the rest of the book series is for! Our goal here is still just to <em>get started</em>, and become more comfortable with, the <em>feel</em> of JS, how it ebbs and flows.</p>
+<p>Don&#39;t run so quickly through this material that you get lost in the weeds. As I&#39;ve said a dozen times already, <strong>take your time</strong>. Even still, you&#39;ll probably finish this chapter with remaining questions. That&#39;s OK, because there&#39;s a whole book series ahead of you to keep exploring!</p>
+<h2 id="iteration" class="prose-h prose-h2"><a class="prose-h__anchor" href="#iteration" aria-label="Link to this section">#</a>Iteration</h2>
+<p>Since programs are essentially built to process data (and make decisions on that data), the patterns used to step through the data have a big impact on the program&#39;s readability.</p>
+<p>The iterator pattern has been around for decades, and suggests a &quot;standardized&quot; approach to consuming data from a source one <em>chunk</em> at a time. The idea is that it&#39;s more common and helpful to iterate the data source—to progressively handle the collection of data by processing the first part, then the next, and so on, rather than handling the entire set all at once.</p>
+<p>Imagine a data structure that represents a relational database <code class="inline-code">SELECT</code> query, which typically organizes the results as rows. If this query had only one or a couple of rows, you could handle the entire result set at once, and assign each row to a local variable, and perform whatever operations on that data that were appropriate.</p>
+<p>But if the query has 100 or 1,000 (or more!) rows, you&#39;ll need iterative processing to deal with this data (typically, a loop).</p>
+<p>The iterator pattern defines a data structure called an &quot;iterator&quot; that has a reference to an underlying data source (like the query result rows), which exposes a method like <code class="inline-code">next()</code>. Calling <code class="inline-code">next()</code> returns the next piece of data (i.e., a &quot;record&quot; or &quot;row&quot; from a database query).</p>
+<p>You don&#39;t always know how many pieces of data that you will need to iterate through, so the pattern typically indicates completion by some special value or exception once you iterate through the entire set and <em>go past the end</em>.</p>
+<p>The importance of the iterator pattern is in adhering to a <em>standard</em> way of processing data iteratively, which creates cleaner and easier to understand code, as opposed to having every data structure/source define its own custom way of handling its data.</p>
+<p>After many years of various JS community efforts around mutually agreed-upon iteration techniques, ES6 standardized a specific protocol for the iterator pattern directly in the language. The protocol defines a <code class="inline-code">next()</code> method whose return is an object called an <em>iterator result</em>; the object has <code class="inline-code">value</code> and <code class="inline-code">done</code> properties, where <code class="inline-code">done</code> is a boolean that is <code class="inline-code">false</code> until the iteration over the underlying data source is complete.</p>
+<h3 id="consuming-iterators" class="prose-h prose-h3"><a class="prose-h__anchor" href="#consuming-iterators" aria-label="Link to this section">#</a>Consuming Iterators</h3>
+<p>With the ES6 iteration protocol in place, it&#39;s workable to consume a data source one value at a time, checking after each <code class="inline-code">next()</code> call for <code class="inline-code">done</code> to be <code class="inline-code">true</code> to stop the iteration. But this approach is rather manual, so ES6 also included several mechanisms (syntax and APIs) for standardized consumption of these iterators.</p>
+<p>One such mechanism is the <code class="inline-code">for..of</code> loop:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// given an iterator of some data source:</span>
+<span class="token keyword">var</span> it <span class="token operator">=</span> <span class="token comment">/* .. */</span><span class="token punctuation">;</span>
+
+<span class="token comment">// loop over its results one at a time</span>
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> val <span class="token keyword">of</span> it<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Iterator value: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> val <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment">// Iterator value: ..</span>
+<span class="token comment">// Iterator value: ..</span>
+<span class="token comment">// ..</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>We&#39;ll omit the manual loop equivalent here, but it&#39;s definitely less readable than the <code class="inline-code">for..of</code> loop!</p>
+</aside><p>Another mechanism that&#39;s often used for consuming iterators is the <code class="inline-code">...</code> operator. This operator actually has two symmetrical forms: <em>spread</em> and <em>rest</em> (or <em>gather</em>, as I prefer). The <em>spread</em> form is an iterator-consumer.</p>
+<p>To <em>spread</em> an iterator, you have to have <em>something</em> to spread it into. There are two possibilities in JS: an array or an argument list for a function call.</p>
+<p>An array spread:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// spread an iterator into an array,</span>
+<span class="token comment">// with each iterated value occupying</span>
+<span class="token comment">// an array element position.</span>
+<span class="token keyword">var</span> vals <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token operator">...</span>it <span class="token punctuation">]</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>A function call spread:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// spread an iterator into a function,</span>
+<span class="token comment">// call with each iterated value</span>
+<span class="token comment">// occupying an argument position.</span>
+<span class="token function">doSomethingUseful</span><span class="token punctuation">(</span> <span class="token operator">...</span>it <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>In both cases, the iterator-spread form of <code class="inline-code">...</code> follows the iterator-consumption protocol (the same as the <code class="inline-code">for..of</code> loop) to retrieve all available values from an iterator and place (aka, spread) them into the receiving context (array, argument list).</p>
+<h3 id="iterables" class="prose-h prose-h3"><a class="prose-h__anchor" href="#iterables" aria-label="Link to this section">#</a>Iterables</h3>
+<p>The iterator-consumption protocol is technically defined for consuming <em>iterables</em>; an iterable is a value that can be iterated over.</p>
+<p>The protocol automatically creates an iterator instance from an iterable, and consumes <em>just that iterator instance</em> to its completion. This means a single iterable could be consumed more than once; each time, a new iterator instance would be created and used.</p>
+<p>So where do we find iterables?</p>
+<p>ES6 defined the basic data structure/collection types in JS as iterables. This includes strings, arrays, maps, sets, and others.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// an array is an iterable</span>
+<span class="token keyword">var</span> arr <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> val <span class="token keyword">of</span> arr<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Array value: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> val <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment">// Array value: 10</span>
+<span class="token comment">// Array value: 20</span>
+<span class="token comment">// Array value: 30</span></code></pre>
+</figure>
+<p>Since arrays are iterables, we can shallow-copy an array using iterator consumption via the <code class="inline-code">...</code> spread operator:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> arrCopy <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token operator">...</span>arr <span class="token punctuation">]</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>We can also iterate the characters in a string one at a time:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> greeting <span class="token operator">=</span> <span class="token string">"Hello world!"</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> chars <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token operator">...</span>greeting <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+chars<span class="token punctuation">;</span>
+<span class="token comment">// [ "H", "e", "l", "l", "o", " ",</span>
+<span class="token comment">//   "w", "o", "r", "l", "d", "!" ]</span></code></pre>
+</figure>
+<p>A <code class="inline-code">Map</code> data structure uses objects as keys, associating a value (of any type) with that object. Maps have a different default iteration than seen here, in that the iteration is not just over the map&#39;s values but instead its <em>entries</em>. An <em>entry</em> is a tuple (2-element array) including both a key and a value.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// given two DOM elements, `btn1` and `btn2`</span>
+
+<span class="token keyword">var</span> buttonNames <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Map</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+buttonNames<span class="token punctuation">.</span><span class="token function">set</span><span class="token punctuation">(</span>btn1<span class="token punctuation">,</span><span class="token string">"Button 1"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+buttonNames<span class="token punctuation">.</span><span class="token function">set</span><span class="token punctuation">(</span>btn2<span class="token punctuation">,</span><span class="token string">"Button 2"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">[</span>btn<span class="token punctuation">,</span>btnName<span class="token punctuation">]</span> <span class="token keyword">of</span> buttonNames<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    btn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span><span class="token keyword">function</span> <span class="token function">onClick</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Clicked </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> btnName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>In the <code class="inline-code">for..of</code> loop over the default map iteration, we use the <code class="inline-code">[btn,btnName]</code> syntax (called &quot;array destructuring&quot;) to break down each consumed tuple into the respective key/value pairs (<code class="inline-code">btn1</code> / <code class="inline-code">&quot;Button 1&quot;</code> and <code class="inline-code">btn2</code> / <code class="inline-code">&quot;Button 2&quot;</code>).</p>
+<p>Each of the built-in iterables in JS expose a default iteration, one which likely matches your intuition. But you can also choose a more specific iteration if necessary. For example, if we want to consume only the values of the above <code class="inline-code">buttonNames</code> map, we can call <code class="inline-code">values()</code> to get a values-only iterator:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> btnName <span class="token keyword">of</span> buttonNames<span class="token punctuation">.</span><span class="token function">values</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>btnName<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment">// Button 1</span>
+<span class="token comment">// Button 2</span></code></pre>
+</figure>
+<p>Or if we want the index <em>and</em> value in an array iteration, we can make an entries iterator with the <code class="inline-code">entries()</code> method:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> arr <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">[</span>idx<span class="token punctuation">,</span>val<span class="token punctuation">]</span> <span class="token keyword">of</span> arr<span class="token punctuation">.</span><span class="token function">entries</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">[</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> idx <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">]: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> val <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment">// [0]: 10</span>
+<span class="token comment">// [1]: 20</span>
+<span class="token comment">// [2]: 30</span></code></pre>
+</figure>
+<p>For the most part, all built-in iterables in JS have three iterator forms available: keys-only (<code class="inline-code">keys()</code>), values-only (<code class="inline-code">values()</code>), and entries (<code class="inline-code">entries()</code>).</p>
+<p>Beyond just using built-in iterables, you can also ensure your own data structures adhere to the iteration protocol; doing so means you opt into the ability to consume your data with <code class="inline-code">for..of</code> loops and the <code class="inline-code">...</code> operator. &quot;Standardizing&quot; on this protocol means code that is overall more readily recognizable and readable.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>You may have noticed a nuanced shift that occurred in this discussion. We started by talking about consuming <strong>iterators</strong>, but then switched to talking about iterating over <strong>iterables</strong>. The iteration-consumption protocol expects an <em>iterable</em>, but the reason we can provide a direct <em>iterator</em> is that an iterator is just an iterable of itself! When creating an iterator instance from an existing iterator, the iterator itself is returned.</p>
+</aside><h2 id="closure" class="prose-h prose-h2"><a class="prose-h__anchor" href="#closure" aria-label="Link to this section">#</a>Closure</h2>
+<p>Perhaps without realizing it, almost every JS developer has made use of closure. In fact, closure is one of the most pervasive programming functionalities across a majority of languages. It might even be as important to understand as variables or loops; that&#39;s how fundamental it is.</p>
+<p>Yet it feels kind of hidden, almost magical. And it&#39;s often talked about in either very abstract or very informal terms, which does little to help us nail down exactly what it is.</p>
+<p>We need to be able to recognize where closure is used in programs, as the presence or lack of closure is sometimes the cause of bugs (or even the cause of performance issues).</p>
+<p>So let&#39;s define closure in a pragmatic and concrete way:</p>
+<blockquote class="quote"><p>Closure is when a function remembers and continues to access variables from outside its scope, even when the function is executed in a different scope.</p>
+</blockquote>
+<p>We see two definitional characteristics here. First, closure is part of the nature of a function. Objects don&#39;t get closures, functions do. Second, to observe a closure, you must execute a function in a different scope than where that function was originally defined.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">greeting</span><span class="token punctuation">(</span><span class="token parameter">msg</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">who</span><span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> msg <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> name <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> hello <span class="token operator">=</span> <span class="token function">greeting</span><span class="token punctuation">(</span><span class="token string">"Hello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> howdy <span class="token operator">=</span> <span class="token function">greeting</span><span class="token punctuation">(</span><span class="token string">"Howdy"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token string">"Kyle"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Kyle!</span>
+
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token string">"Sarah"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Sarah!</span>
+
+<span class="token function">howdy</span><span class="token punctuation">(</span><span class="token string">"Grant"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Howdy, Grant!</span></code></pre>
+</figure>
+<p>First, the <code class="inline-code">greeting(..)</code> outer function is executed, creating an instance of the inner function <code class="inline-code">who(..)</code>; that function closes over the variable <code class="inline-code">msg</code>, which is the parameter from the outer scope of <code class="inline-code">greeting(..)</code>. When that inner function is returned, its reference is assigned to the <code class="inline-code">hello</code> variable in the outer scope. Then we call <code class="inline-code">greeting(..)</code> a second time, creating a new inner function instance, with a new closure over a new <code class="inline-code">msg</code>, and return that reference to be assigned to <code class="inline-code">howdy</code>.</p>
+<p>When the <code class="inline-code">greeting(..)</code> function finishes running, normally we would expect all of its variables to be garbage collected (removed from memory). We&#39;d expect each <code class="inline-code">msg</code> to go away, but they don&#39;t. The reason is closure. Since the inner function instances are still alive (assigned to <code class="inline-code">hello</code> and <code class="inline-code">howdy</code>, respectively), their closures are still preserving the <code class="inline-code">msg</code> variables.</p>
+<p>These closures are not a snapshot of the <code class="inline-code">msg</code> variable&#39;s value; they are a direct link and preservation of the variable itself. That means closure can actually observe (or make!) updates to these variables over time.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">counter</span><span class="token punctuation">(</span><span class="token parameter">step <span class="token operator">=</span> <span class="token number">1</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">increaseCount</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        count <span class="token operator">=</span> count <span class="token operator">+</span> step<span class="token punctuation">;</span>
+        <span class="token keyword">return</span> count<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> incBy1 <span class="token operator">=</span> <span class="token function">counter</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> incBy3 <span class="token operator">=</span> <span class="token function">counter</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">incBy1</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// 1</span>
+<span class="token function">incBy1</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// 2</span>
+
+<span class="token function">incBy3</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// 3</span>
+<span class="token function">incBy3</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// 6</span>
+<span class="token function">incBy3</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// 9</span></code></pre>
+</figure>
+<p>Each instance of the inner <code class="inline-code">increaseCount()</code> function is closed over both the <code class="inline-code">count</code> and <code class="inline-code">step</code> variables from its outer <code class="inline-code">counter(..)</code> function&#39;s scope. <code class="inline-code">step</code> remains the same over time, but <code class="inline-code">count</code> is updated on each invocation of that inner function. Since closure is over the variables and not just snapshots of the values, these updates are preserved.</p>
+<p>Closure is most common when working with asynchronous code, such as with callbacks. Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">getSomeData</span><span class="token punctuation">(</span><span class="token parameter">url</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">ajax</span><span class="token punctuation">(</span>url<span class="token punctuation">,</span><span class="token keyword">function</span> <span class="token function">onResponse</span><span class="token punctuation">(</span><span class="token parameter">resp</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+            <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Response (from </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> url <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">): </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> resp <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span>
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">getSomeData</span><span class="token punctuation">(</span><span class="token string">"https://some.url/wherever"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Response (from https://some.url/wherever): ...</span></code></pre>
+</figure>
+<p>The inner function <code class="inline-code">onResponse(..)</code> is closed over <code class="inline-code">url</code>, and thus preserves and remembers it until the Ajax call returns and executes <code class="inline-code">onResponse(..)</code>. Even though <code class="inline-code">getSomeData(..)</code> finishes right away, the <code class="inline-code">url</code> parameter variable is kept alive in the closure for as long as needed.</p>
+<p>It&#39;s not necessary that the outer scope be a function—it usually is, but not always—just that there be at least one variable in an outer scope accessed from an inner function:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">[</span>idx<span class="token punctuation">,</span>btn<span class="token punctuation">]</span> <span class="token keyword">of</span> buttons<span class="token punctuation">.</span><span class="token function">entries</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    btn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span><span class="token keyword">function</span> <span class="token function">onClick</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+       console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Clicked on button (</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> idx <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>Because this loop is using <code class="inline-code">let</code> declarations, each iteration gets new block-scoped (aka, local) <code class="inline-code">idx</code> and <code class="inline-code">btn</code> variables;  the loop also creates a new inner <code class="inline-code">onClick(..)</code> function each time. That inner function closes over <code class="inline-code">idx</code>, preserving it for as long as the click handler is set on the <code class="inline-code">btn</code>. So when each button is clicked, its handler can print its associated index value, because the handler remembers its respective <code class="inline-code">idx</code> variable.</p>
+<p>Remember: this closure is not over the value (like <code class="inline-code">1</code> or <code class="inline-code">3</code>), but over the variable <code class="inline-code">idx</code> itself.</p>
+<p>Closure is one of the most prevalent and important programming patterns in any language. But that&#39;s especially true of JS; it&#39;s hard to imagine doing anything useful without leveraging closure in one way or another.</p>
+<p>If you&#39;re still feeling unclear or shaky about closure, the majority of Book 2, <em>Scope &amp; Closures</em> is focused on the topic.</p>
+<h2 id="this-keyword" class="prose-h prose-h2"><a class="prose-h__anchor" href="#this-keyword" aria-label="Link to this section">#</a><code class="inline-code">this</code> Keyword</h2>
+<p>One of JS&#39;s most powerful mechanisms is also one of its most misunderstood: the <code class="inline-code">this</code> keyword. One common misconception is that a function&#39;s <code class="inline-code">this</code> refers to the function itself. Because of how <code class="inline-code">this</code> works in other languages, another misconception is that <code class="inline-code">this</code> points the instance that a method belongs to. Both are incorrect.</p>
+<p>As discussed previously, when a function is defined, it is <em>attached</em> to its enclosing scope via closure. Scope is the set of rules that controls how references to variables are resolved.</p>
+<p>But functions also have another characteristic besides their scope that influences what they can access. This characteristic is best described as an <em>execution context</em>, and it&#39;s exposed to the function via its <code class="inline-code">this</code> keyword.</p>
+<p>Scope is static and contains a fixed set of variables available at the moment and location you define a function, but a function&#39;s execution <em>context</em> is dynamic, entirely dependent on <strong>how it is called</strong> (regardless of where it is defined or even called from).</p>
+<p><code class="inline-code">this</code> is not a fixed characteristic of a function based on the function&#39;s definition, but rather a dynamic characteristic that&#39;s determined each time the function is called.</p>
+<p>One way to think about the <em>execution context</em> is that it&#39;s a tangible object whose properties are made available to a function while it executes. Compare that to scope, which can also be thought of as an <em>object</em>; except, the <em>scope object</em> is hidden inside the JS engine, it&#39;s always the same for that function, and its <em>properties</em> take the form of identifier variables available inside the function.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">classroom</span><span class="token punctuation">(</span><span class="token parameter">teacher</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">study</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+            <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> teacher <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> says to study </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> <span class="token keyword">this</span><span class="token punctuation">.</span>topic <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span>
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">var</span> assignment <span class="token operator">=</span> <span class="token function">classroom</span><span class="token punctuation">(</span><span class="token string">"Kyle"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>The outer <code class="inline-code">classroom(..)</code> function makes no reference to a <code class="inline-code">this</code> keyword, so it&#39;s just like any other function we&#39;ve seen so far. But the inner <code class="inline-code">study()</code> function does reference <code class="inline-code">this</code>, which makes it a <code class="inline-code">this</code>-aware function. In other words, it&#39;s a function that is dependent on its <em>execution context</em>.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p><code class="inline-code">study()</code> is also closed over the <code class="inline-code">teacher</code> variable from its outer scope.</p>
+</aside><p>The inner <code class="inline-code">study()</code> function returned by <code class="inline-code">classroom(&quot;Kyle&quot;)</code> is assigned to a variable called <code class="inline-code">assignment</code>. So how can <code class="inline-code">assignment()</code> (aka <code class="inline-code">study()</code>) be called?</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token function">assignment</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Kyle says to study undefined  -- Oops :(</span></code></pre>
+</figure>
+<p>In this snippet, we call <code class="inline-code">assignment()</code> as a plain, normal function, without providing it any <em>execution context</em>.</p>
+<p>Since this program is not in strict mode (see Chapter 1, &quot;Strictly Speaking&quot;), context-aware functions that are called <strong>without any context specified</strong> default the context to the global object (<code class="inline-code">window</code> in the browser). As there is no global variable named <code class="inline-code">topic</code> (and thus no such property on the global object), <code class="inline-code">this.topic</code> resolves to <code class="inline-code">undefined</code>.</p>
+<p>Now consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> homework <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">topic</span><span class="token operator">:</span> <span class="token string">"JS"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">assignment</span><span class="token operator">:</span> assignment
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+homework<span class="token punctuation">.</span><span class="token function">assignment</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Kyle says to study JS</span></code></pre>
+</figure>
+<p>A copy of the <code class="inline-code">assignment</code> function reference is set as a property on the <code class="inline-code">homework</code> object, and then it&#39;s called as <code class="inline-code">homework.assignment()</code>. That means the <code class="inline-code">this</code> for that function call will be the <code class="inline-code">homework</code> object. Hence, <code class="inline-code">this.topic</code> resolves to <code class="inline-code">&quot;JS&quot;</code>.</p>
+<p>Lastly:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> otherHomework <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">topic</span><span class="token operator">:</span> <span class="token string">"Math"</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token function">assignment</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span>otherHomework<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Kyle says to study Math</span></code></pre>
+</figure>
+<p>A third way to invoke a function is with the <code class="inline-code">call(..)</code> method, which takes an object (<code class="inline-code">otherHomework</code> here) to use for setting the <code class="inline-code">this</code> reference for the function call. The property reference <code class="inline-code">this.topic</code> resolves to <code class="inline-code">&quot;Math&quot;</code>.</p>
+<p>The same context-aware function invoked three different ways, gives different answers each time for what object <code class="inline-code">this</code> will reference.</p>
+<p>The benefit of <code class="inline-code">this</code>-aware functions—and their dynamic context—is the ability to more flexibly re-use a single function with data from different objects. A function that closes over a scope can never reference a different scope or set of variables. But a function that has dynamic <code class="inline-code">this</code> context awareness can be quite helpful for certain tasks.</p>
+<h2 id="prototypes" class="prose-h prose-h2"><a class="prose-h__anchor" href="#prototypes" aria-label="Link to this section">#</a>Prototypes</h2>
+<p>Where <code class="inline-code">this</code> is a characteristic of function execution, a prototype is a characteristic of an object, and specifically resolution of a property access.</p>
+<p>Think about a prototype as a linkage between two objects; the linkage is hidden behind the scenes, though there are ways to expose and observe it. This prototype linkage occurs when an object is created; it&#39;s linked to another object that already exists.</p>
+<p>A series of objects linked together via prototypes is called the &quot;prototype chain.&quot;</p>
+<p>The purpose of this prototype linkage (i.e., from an object B to another object A) is so that accesses against B for properties/methods that B does not have, are <em>delegated</em> to A to handle. Delegation of property/method access allows two (or more!) objects to cooperate with each other to perform a task.</p>
+<p>Consider defining an object as a normal literal:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> homework <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">topic</span><span class="token operator">:</span> <span class="token string">"JS"</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>The <code class="inline-code">homework</code> object only has a single property on it: <code class="inline-code">topic</code>. However, its default prototype linkage connects to the <code class="inline-code">Object.prototype</code> object, which has common built-in methods on it like <code class="inline-code">toString()</code> and <code class="inline-code">valueOf()</code>, among others.</p>
+<p>We can observe this prototype linkage <em>delegation</em> from <code class="inline-code">homework</code> to <code class="inline-code">Object.prototype</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">homework<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// [object Object]</span></code></pre>
+</figure>
+<p><code class="inline-code">homework.toString()</code> works even though <code class="inline-code">homework</code> doesn&#39;t have a <code class="inline-code">toString()</code> method defined; the delegation invokes <code class="inline-code">Object.prototype.toString()</code> instead.</p>
+<h3 id="object-linkage" class="prose-h prose-h3"><a class="prose-h__anchor" href="#object-linkage" aria-label="Link to this section">#</a>Object Linkage</h3>
+<p>To define an object prototype linkage, you can create the object using the <code class="inline-code">Object.create(..)</code> utility:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> homework <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">topic</span><span class="token operator">:</span> <span class="token string">"JS"</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> otherHomework <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span>homework<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+otherHomework<span class="token punctuation">.</span>topic<span class="token punctuation">;</span>   <span class="token comment">// "JS"</span></code></pre>
+</figure>
+<p>The first argument to <code class="inline-code">Object.create(..)</code> specifies an object to link the newly created object to, and then returns the newly created (and linked!) object.</p>
+<p>Figure 4 shows how the three objects (<code class="inline-code">otherHomework</code>, <code class="inline-code">homework</code>, and <code class="inline-code">Object.prototype</code>) are linked in a prototype chain:</p>
+<figure>
+    <img src="images/fig4.png" width="200" alt="Prototype chain with 3 objects" align="center">
+    <figcaption><em>Fig. 4: Objects in a prototype chain</em></figcaption>
+    <br><br>
+</figure><p>Delegation through the prototype chain only applies for accesses to lookup the value in a property. If you assign to a property of an object, that will apply directly to the object regardless of where that object is prototype linked to.</p>
+<aside class="callout callout--tip" data-tag="TIP"><p><code class="inline-code">Object.create(null)</code> creates an object that is not prototype linked anywhere, so it&#39;s purely just a standalone object; in some circumstances, that may be preferable.</p>
+</aside><p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">homework<span class="token punctuation">.</span>topic<span class="token punctuation">;</span>
+<span class="token comment">// "JS"</span>
+
+otherHomework<span class="token punctuation">.</span>topic<span class="token punctuation">;</span>
+<span class="token comment">// "JS"</span>
+
+otherHomework<span class="token punctuation">.</span>topic <span class="token operator">=</span> <span class="token string">"Math"</span><span class="token punctuation">;</span>
+otherHomework<span class="token punctuation">.</span>topic<span class="token punctuation">;</span>
+<span class="token comment">// "Math"</span>
+
+homework<span class="token punctuation">.</span>topic<span class="token punctuation">;</span>
+<span class="token comment">// "JS" -- not "Math"</span></code></pre>
+</figure>
+<p>The assignment to <code class="inline-code">topic</code> creates a property of that name directly on <code class="inline-code">otherHomework</code>; there&#39;s no effect on the <code class="inline-code">topic</code> property on <code class="inline-code">homework</code>. The next statement then accesses <code class="inline-code">otherHomework.topic</code>, and we see the non-delegated answer from that new property: <code class="inline-code">&quot;Math&quot;</code>.</p>
+<p>Figure 5 shows the objects/properties after the assignment that creates the <code class="inline-code">otherHomework.topic</code> property:</p>
+<figure>
+    <img src="images/fig5.png" width="200" alt="3 objects linked, with shadowed property" align="center">
+    <figcaption><em>Fig. 5: Shadowed property 'topic'</em></figcaption>
+    <br><br>
+</figure><p>The <code class="inline-code">topic</code> on <code class="inline-code">otherHomework</code> is &quot;shadowing&quot; the property of the same name on the <code class="inline-code">homework</code> object in the chain.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Another frankly more convoluted but perhaps still more common way of creating an object with a prototype linkage is using the &quot;prototypal class&quot; pattern, from before <code class="inline-code">class</code> (see Chapter 2, &quot;Classes&quot;) was added in ES6. We&#39;ll cover this topic in more detail in Appendix A, &quot;Prototypal &#39;Classes&#39;&quot;.</p>
+</aside><h3 id="this-revisited" class="prose-h prose-h3"><a class="prose-h__anchor" href="#this-revisited" aria-label="Link to this section">#</a><code class="inline-code">this</code> Revisited</h3>
+<p>We covered the <code class="inline-code">this</code> keyword earlier, but its true importance shines when considering how it powers prototype-delegated function calls. Indeed, one of the main reasons <code class="inline-code">this</code> supports dynamic context based on how the function is called is so that method calls on objects which delegate through the prototype chain still maintain the expected <code class="inline-code">this</code>.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> homework <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">study</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Please study </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> <span class="token keyword">this</span><span class="token punctuation">.</span>topic <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> jsHomework <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span>homework<span class="token punctuation">)</span><span class="token punctuation">;</span>
+jsHomework<span class="token punctuation">.</span>topic <span class="token operator">=</span> <span class="token string">"JS"</span><span class="token punctuation">;</span>
+jsHomework<span class="token punctuation">.</span><span class="token function">study</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Please study JS</span>
+
+<span class="token keyword">var</span> mathHomework <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span>homework<span class="token punctuation">)</span><span class="token punctuation">;</span>
+mathHomework<span class="token punctuation">.</span>topic <span class="token operator">=</span> <span class="token string">"Math"</span><span class="token punctuation">;</span>
+mathHomework<span class="token punctuation">.</span><span class="token function">study</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Please study Math</span></code></pre>
+</figure>
+<p>The two objects <code class="inline-code">jsHomework</code> and <code class="inline-code">mathHomework</code> each prototype link to the single <code class="inline-code">homework</code> object, which has the <code class="inline-code">study()</code> function. <code class="inline-code">jsHomework</code> and <code class="inline-code">mathHomework</code> are each given their own <code class="inline-code">topic</code> property (see Figure 6).</p>
+<figure>
+    <img src="images/fig6.png" width="495" alt="4 objects prototype linked" align="center">
+    <figcaption><em>Fig. 6: Two objects linked to a common parent</em></figcaption>
+    <br><br>
+</figure><p><code class="inline-code">jsHomework.study()</code> delegates to <code class="inline-code">homework.study()</code>, but its <code class="inline-code">this</code> (<code class="inline-code">this.topic</code>) for that execution resolves to <code class="inline-code">jsHomework</code> because of how the function is called, so <code class="inline-code">this.topic</code> is <code class="inline-code">&quot;JS&quot;</code>. Similarly for <code class="inline-code">mathHomework.study()</code> delegating to <code class="inline-code">homework.study()</code> but still resolving <code class="inline-code">this</code> to <code class="inline-code">mathHomework</code>, and thus <code class="inline-code">this.topic</code> as <code class="inline-code">&quot;Math&quot;</code>.</p>
+<p>The preceding code snippet would be far less useful if <code class="inline-code">this</code> was resolved to <code class="inline-code">homework</code>. Yet, in many other languages, it would seem <code class="inline-code">this</code> would be <code class="inline-code">homework</code> because the <code class="inline-code">study()</code> method is indeed defined on <code class="inline-code">homework</code>.</p>
+<p>Unlike many other languages, JS&#39;s <code class="inline-code">this</code> being dynamic is a critical component of allowing prototype delegation, and indeed <code class="inline-code">class</code>, to work as expected!</p>
+<h2 id="asking-why" class="prose-h prose-h2"><a class="prose-h__anchor" href="#asking-why" aria-label="Link to this section">#</a>Asking &quot;Why?&quot;</h2>
+<p>The intended take-away from this chapter is that there&#39;s a lot more to JS under the hood than is obvious from glancing at the surface.</p>
+<p>As you are <em>getting started</em> learning and knowing JS more closely, one of the most important skills you can practice and bolster is curiosity, and the art of asking &quot;Why?&quot; when you encounter something in the language.</p>
+<p>Even though this chapter has gone quite deep on some of the topics, many details have still been entirely skimmed over. There&#39;s much more to learn here, and the path to that starts with you asking the <em>right</em> questions of your code. Asking the right questions is a critical skill of becoming a better developer.</p>
+<p>In the final chapter of this book, we&#39;re going to briefly look at how JS is divided, as covered across the rest of the <em>You Don&#39;t Know JS Yet</em> book series. Also, don&#39;t skip Appendix B of this book, which has some practice code to review some of the main topics covered in this book.</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="ch2.html">
+  <span class="label">← Previous</span>
+  <b>Surveying JS</b>
+</a>
+      <a class="pager__item pager__item--next" href="ch4.html">
+  <span class="label">Next →</span>
+  <b>The Bigger Picture</b>
+</a>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>15 minutes</b> of Get Started behind you.</p>
+      <a class="btn btn--solid" href="ch4.html">Continue to The Bigger Picture →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#iteration">Iteration</a></li><li class="mini__item mini__item--d3"><a href="#consuming-iterators">Consuming Iterators</a></li><li class="mini__item mini__item--d3"><a href="#iterables">Iterables</a></li><li class="mini__item mini__item--d2"><a href="#closure">Closure</a></li><li class="mini__item mini__item--d2"><a href="#this-keyword">this Keyword</a></li><li class="mini__item mini__item--d2"><a href="#prototypes">Prototypes</a></li><li class="mini__item mini__item--d3"><a href="#object-linkage">Object Linkage</a></li><li class="mini__item mini__item--d3"><a href="#this-revisited">this Revisited</a></li><li class="mini__item mini__item--d2"><a href="#asking-why">Asking &quot;Why?&quot;</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

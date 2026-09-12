@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Objects Work — Objects &amp; Classes — YDKJS Yet</title>
+<meta name="description" content="Objects &amp; Classes: How Objects Work. 14 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="How Objects Work — Objects &amp; Classes — YDKJS Yet">
+<meta property="og:description" content="Objects &amp; Classes: How Objects Work. 14 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#FF4FA3" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#FF4FA3;--accent-ink:#111111"
+  data-chapter-id="objects-classes/ch2" data-book="objects-classes"
+  data-prev="ch1.html" data-next="ch3.html">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#FF4FA3">
+        <span class="label">Book 03</span>
+        <b>Objects &amp; Classes</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="objects-classes/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">Object Foundations</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch2"><a href="ch2.html" class="is-current">
+  <span class="snav__n">02</span>
+  <span class="snav__t">How Objects Work</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch3"><a href="ch3.html" class="">
+  <span class="snav__n">03</span>
+  <span class="snav__t">Classy Objects</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch4"><a href="ch4.html" class="">
+  <span class="snav__n">04</span>
+  <span class="snav__t">This Works</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch5"><a href="ch5.html" class="">
+  <span class="snav__n">05</span>
+  <span class="snav__t">Delegation</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/thanks"><a href="thanks.html" class="">
+  <span class="snav__n">TY</span>
+  <span class="snav__t">Thank You</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Objects &amp; Classes</a></p>
+      <h1 class="page__title">How Objects Work</h1>
+      <div class="page__meta">
+        <span class="chip">14 min read</span>
+        <span class="chip">3,013 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><aside class="callout callout--note" data-tag="NOTE"><p>Work in progress</p>
+</aside><p>Objects are not just containers for multiple values, though clearly that&#39;s the context for most interactions with objects.</p>
+<p>To fully understand the object mechanism in JS, and get the most out of using objects in our programs, we need to look more closely at a number of characteristics of objects (and their properties) which can affect their behavior when interacting with them.</p>
+<p>These characteristics that define the underlying behavior of objects are collectively referred to in formal terms as the &quot;metaobject protocol&quot; (MOP)[^mop]. The MOP is useful not only for understanding how objects will behave, but also for overriding the default behaviors of objects to bend the language to fit our program&#39;s needs more fully.</p>
+<h2 id="property-descriptors" class="prose-h prose-h2"><a class="prose-h__anchor" href="#property-descriptors" aria-label="Link to this section">#</a>Property Descriptors</h2>
+<p>Each property on an object is internally described by what&#39;s known as a &quot;property descriptor&quot;. This is, itself, an object (aka, &quot;metaobject&quot;) with several properties (aka &quot;attributes&quot;) on it, dictating how the target property behaves.</p>
+<p>We can retrieve a property descriptor for any existing property using <code class="inline-code">Object.getOwnPropertyDescriptor(..)</code> (ES5):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myObj <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">favoriteNumber</span><span class="token operator">:</span> <span class="token number">42</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">isDeveloper</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">firstName</span><span class="token operator">:</span> <span class="token string">"Kyle"</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+Object<span class="token punctuation">.</span><span class="token function">getOwnPropertyDescriptor</span><span class="token punctuation">(</span>myObj<span class="token punctuation">,</span><span class="token string">"favoriteNumber"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// {</span>
+<span class="token comment">//     value: 42,</span>
+<span class="token comment">//     enumerable: true,</span>
+<span class="token comment">//     writable: true,</span>
+<span class="token comment">//     configurable: true</span>
+<span class="token comment">// }</span></code></pre>
+</figure>
+<p>We can even use such a descriptor to define a new property on an object, using <code class="inline-code">Object.defineProperty(..)</code> (ES5):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">anotherObj <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+Object<span class="token punctuation">.</span><span class="token function">defineProperty</span><span class="token punctuation">(</span>anotherObj<span class="token punctuation">,</span><span class="token string">"fave"</span><span class="token punctuation">,</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">value</span><span class="token operator">:</span> <span class="token number">42</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">enumerable</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>     <span class="token comment">// default if omitted</span>
+    <span class="token literal-property property">writable</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>       <span class="token comment">// default if omitted</span>
+    <span class="token literal-property property">configurable</span><span class="token operator">:</span> <span class="token boolean">true</span>    <span class="token comment">// default if omitted</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+anotherObj<span class="token punctuation">.</span>fave<span class="token punctuation">;</span>          <span class="token comment">// 42</span></code></pre>
+</figure>
+<p>If an existing property has not already been marked as non-configurable (with <code class="inline-code">configurable: false</code> in its descriptor), it can always be re-defined/overwritten using <code class="inline-code">Object.defineProperty(..)</code>.</p>
+<aside class="callout callout--warning" data-tag="WARNING"><p>A number of earlier sections in this chapter refer to &quot;copying&quot; or &quot;duplicating&quot; properties. One might assume such copying/duplication would be at the property descriptor level. However, none of those operations actually work that way; they all do simple <code class="inline-code">=</code> style access and assignment, which has the effect of ignoring any nuances in how the underlying descriptor for a property is defined.</p>
+</aside><p>Though it seems far less common out in the wild, we can even define multiple properties at once, each with their own descriptor:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">anotherObj <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+Object<span class="token punctuation">.</span><span class="token function">defineProperties</span><span class="token punctuation">(</span>anotherObj<span class="token punctuation">,</span><span class="token punctuation">{</span>
+    <span class="token string-property property">"fave"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token comment">// a property descriptor</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token string-property property">"superFave"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token comment">// another property descriptor</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>It&#39;s not very common to see this usage, because it&#39;s rarer that you need to specifically control the definition of multiple properties. But it may be useful in some cases.</p>
+<h3 id="accessor-properties" class="prose-h prose-h3"><a class="prose-h__anchor" href="#accessor-properties" aria-label="Link to this section">#</a>Accessor Properties</h3>
+<p>A property descriptor usually defines a <code class="inline-code">value</code> property, as shown above. However, a special kind of property, known as an &quot;accessor property&quot; (aka, a getter/setter), can be defined. For these a property like this, its descriptor does not define a fixed <code class="inline-code">value</code> property, but would instead look something like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token punctuation">{</span>
+    <span class="token function">get</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>    <span class="token comment">// function to invoke when retrieving the value</span>
+    <span class="token function">set</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>   <span class="token comment">// function to invoke when assigning the value</span>
+    <span class="token comment">// .. enumerable, etc</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>A getter looks like a property access (<code class="inline-code">obj.prop</code>), but under the covers it invokes the <code class="inline-code">get()</code> method as defined; it&#39;s sort of like if you had called <code class="inline-code">obj.prop()</code>. A setter looks like a property assignment (<code class="inline-code">obj.prop = value</code>), but it invokes the <code class="inline-code">set(..)</code> method as defined; it&#39;s sort of like if you had called <code class="inline-code">obj.prop(value)</code>.</p>
+<p>Let&#39;s illustrate a getter/setter accessor property:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">anotherObj <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+Object<span class="token punctuation">.</span><span class="token function">defineProperty</span><span class="token punctuation">(</span>anotherObj<span class="token punctuation">,</span><span class="token string">"fave"</span><span class="token punctuation">,</span><span class="token punctuation">{</span>
+    <span class="token function">get</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Getting 'fave' value!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword">return</span> <span class="token number">123</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">set</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span> <span class="token punctuation">{</span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Ignoring </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>v<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> assignment.</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+anotherObj<span class="token punctuation">.</span>fave<span class="token punctuation">;</span>
+<span class="token comment">// Getting 'fave' value!</span>
+<span class="token comment">// 123</span>
+
+anotherObj<span class="token punctuation">.</span>fave <span class="token operator">=</span> <span class="token number">42</span><span class="token punctuation">;</span>
+<span class="token comment">// Ignoring 42 assignment.</span>
+
+anotherObj<span class="token punctuation">.</span>fave<span class="token punctuation">;</span>
+<span class="token comment">// Getting 'fave' value!</span>
+<span class="token comment">// 123</span></code></pre>
+</figure>
+<h3 id="enumerable-writable-configurable" class="prose-h prose-h3"><a class="prose-h__anchor" href="#enumerable-writable-configurable" aria-label="Link to this section">#</a>Enumerable, Writable, Configurable</h3>
+<p>Besides <code class="inline-code">value</code> or <code class="inline-code">get()</code> / <code class="inline-code">set(..)</code>, the other 3 attributes of a property descriptor are (as shown above):</p>
+<ul>
+<li><code class="inline-code">enumerable</code></li>
+<li><code class="inline-code">writable</code></li>
+<li><code class="inline-code">configurable</code></li>
+</ul>
+<p>The <code class="inline-code">enumerable</code> attribute controls whether the property will appear in various enumerations of object properties, such as <code class="inline-code">Object.keys(..)</code>, <code class="inline-code">Object.entries(..)</code>, <code class="inline-code">for..in</code> loops, and the copying that occurs with the <code class="inline-code">...</code> object spread and <code class="inline-code">Object.assign(..)</code>. Most properties should be left enumerable, but you can mark certain special properties on an object as non-enumerable if they shouldn&#39;t be iterated/copied.</p>
+<p>The <code class="inline-code">writable</code> attribute controls whether a <code class="inline-code">value</code> assignment (via <code class="inline-code">=</code>) is allowed. To make a property &quot;read only&quot;, define it with <code class="inline-code">writable: false</code>. However, as long as the property is still configurable, <code class="inline-code">Object.defineProperty(..)</code> can still change the value by setting <code class="inline-code">value</code> differently.</p>
+<p>The <code class="inline-code">configurable</code> attribute controls whether a property&#39;s <strong>descriptor</strong> can be re-defined/overwritten. A property that&#39;s <code class="inline-code">configurable: false</code> is locked to its definition, and any further attempts to change it with <code class="inline-code">Object.defineProperty(..)</code> will fail. A non-configurable property can still be assigned new values (via <code class="inline-code">=</code>), as long as <code class="inline-code">writable: true</code> is still set on the property&#39;s descriptor.</p>
+<h2 id="object-sub-types" class="prose-h prose-h2"><a class="prose-h__anchor" href="#object-sub-types" aria-label="Link to this section">#</a>Object Sub-Types</h2>
+<p>There are a variety of specialized sub-types of objects in JS. But by far, the two most common ones you&#39;ll interact with are arrays and <code class="inline-code">function</code>s.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>By &quot;sub-type&quot;, we mean the notion of a derived type that has inherited the behaviors from a parent type but then specialized or extended those behaviors. In other words, values of these sub-types are fully objects, but are also <em>more than just</em> objects.</p>
+</aside><h3 id="arrays" class="prose-h prose-h3"><a class="prose-h__anchor" href="#arrays" aria-label="Link to this section">#</a>Arrays</h3>
+<p>Arrays are objects that are specifically intended to be <strong>numerically indexed</strong>, rather than using string named property locations. They are still objects, so a named property like <code class="inline-code">favoriteNumber</code> is legal. But it&#39;s greatly frowned upon to mix named properties into numerically indexed arrays.</p>
+<p>Arrays are preferably defined with literal syntax (similar to objects), but with the <code class="inline-code">[ .. ]</code> square brackets rather than <code class="inline-code">{ .. }</code> curly brackets:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myList <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token number">23</span><span class="token punctuation">,</span> <span class="token number">42</span><span class="token punctuation">,</span> <span class="token number">109</span> <span class="token punctuation">]</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>JS allows any mixture of value types in arrays, including objects, other arrays, functions, etc. As you&#39;re likely already aware, arrays are &quot;zero-indexed&quot;, meaning the first element in the array is at the index <code class="inline-code">0</code>, not <code class="inline-code">1</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myList <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token number">23</span><span class="token punctuation">,</span> <span class="token number">42</span><span class="token punctuation">,</span> <span class="token number">109</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+myList<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>      <span class="token comment">// 23</span>
+myList<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>      <span class="token comment">// 42</span></code></pre>
+</figure>
+<p>Recall that any string property name on an object that &quot;looks like&quot; an integer -- is able to be validly coerced to a numeric integer -- will actually be treated like an integer property (aka, integer index). The same goes for arrays. You should always use <code class="inline-code">42</code> as an integer index (aka, property name), but if you use the string <code class="inline-code">&quot;42&quot;</code>, JS will assume you meant that as an integer and do that for you.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// "2" works as an integer index here, but it's not advised</span>
+myList<span class="token punctuation">[</span><span class="token string">"2"</span><span class="token punctuation">]</span><span class="token punctuation">;</span>    <span class="token comment">// 109</span></code></pre>
+</figure>
+<p>One exception to the &quot;no named properties on arrays&quot; <em>rule</em> is that all arrays automatically expose a <code class="inline-code">length</code> property, which is automatically kept updated with the &quot;length&quot; of the array.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myList <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token number">23</span><span class="token punctuation">,</span> <span class="token number">42</span><span class="token punctuation">,</span> <span class="token number">109</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+myList<span class="token punctuation">.</span>length<span class="token punctuation">;</span>   <span class="token comment">// 3</span>
+
+<span class="token comment">// "push" another value onto the end of the list</span>
+myList<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token string">"Hello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+myList<span class="token punctuation">.</span>length<span class="token punctuation">;</span>   <span class="token comment">// 4</span></code></pre>
+</figure>
+<aside class="callout callout--warning" data-tag="WARNING"><p>Many JS developers incorrectly believe that array <code class="inline-code">length</code> is basically a <em>getter</em> (see &quot;Accessor Properties&quot; earlier in this chapter), but it&#39;s not. The offshoot is that these developers feel like it&#39;s &quot;expensive&quot; to access this property -- as if JS has to on-the-fly recompute the length -- and will thus do things like capture/store the length of an array before doing a non-mutating loop over it. This used to be &quot;best practice&quot; from a performance perspective. But for at least 10 years now, that&#39;s actually been an anti-pattern, because the JS engine is more efficient at managing the <code class="inline-code">length</code> property than our JS code is at trying to &quot;outsmart&quot; the engine to avoid invoking something we think is a <em>getter</em>. It&#39;s more efficient to let the JS engine do its job, and just access the property whenever and however often it&#39;s needed.</p>
+</aside><h4 id="empty-slots" class="prose-h prose-h4"><a class="prose-h__anchor" href="#empty-slots" aria-label="Link to this section">#</a>Empty Slots</h4>
+<p>JS arrays also have a really unfortunate &quot;flaw&quot; in their design, referred to as &quot;empty slots&quot;. If you assign an index of an array more than one position beyond the current end of the array, JS will leave the in between slots &quot;empty&quot; rather than auto-assigning them to <code class="inline-code">undefined</code> as you might expect:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myList <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token number">23</span><span class="token punctuation">,</span> <span class="token number">42</span><span class="token punctuation">,</span> <span class="token number">109</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+myList<span class="token punctuation">.</span>length<span class="token punctuation">;</span>              <span class="token comment">// 3</span>
+
+myList<span class="token punctuation">[</span><span class="token number">14</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"Hello"</span><span class="token punctuation">;</span>
+myList<span class="token punctuation">.</span>length<span class="token punctuation">;</span>              <span class="token comment">// 15</span>
+
+myList<span class="token punctuation">;</span>                     <span class="token comment">// [ 23, 42, 109, empty x 11, "Hello" ]</span>
+
+<span class="token comment">// looks like a real slot with a</span>
+<span class="token comment">// real `undefined` value in it,</span>
+<span class="token comment">// but beware, it's a trick!</span>
+myList<span class="token punctuation">[</span><span class="token number">9</span><span class="token punctuation">]</span><span class="token punctuation">;</span>                  <span class="token comment">// undefined</span></code></pre>
+</figure>
+<p>You might wonder why empty slots are so bad? One reason: there are APIs in JS, like array&#39;s <code class="inline-code">map(..)</code>, where empty slots are surprisingly skipped over! Never, ever intentionally create empty slots in your arrays. This in undebateably one of JS&#39;s &quot;bad parts&quot;.</p>
+<h3 id="functions" class="prose-h prose-h3"><a class="prose-h__anchor" href="#functions" aria-label="Link to this section">#</a>Functions</h3>
+<p>I don&#39;t have much specifically to say about functions here, other than to point out that they are also sub-object-types. This means that in addition to being executable, they can also have named properties added to or accessed from them.</p>
+<p>Functions have two pre-defined properties you may find yourself interacting with, specifically for meta-programming purposes:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">help</span><span class="token punctuation">(</span><span class="token parameter">opt1<span class="token punctuation">,</span>opt2<span class="token punctuation">,</span><span class="token operator">...</span>remainingOpts</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span>
+
+help<span class="token punctuation">.</span>name<span class="token punctuation">;</span>          <span class="token comment">// "help"</span>
+help<span class="token punctuation">.</span>length<span class="token punctuation">;</span>        <span class="token comment">// 2</span></code></pre>
+</figure>
+<p>The <code class="inline-code">length</code> of a function is the count of its explicitly defined parameters, up to but not including a parameter that either has a default value defined (e.g., <code class="inline-code">param = 42</code>) or a &quot;rest parameter&quot; (e.g., <code class="inline-code">...remainingOpts</code>).</p>
+<h4 id="avoid-setting-function-object-properties" class="prose-h prose-h4"><a class="prose-h__anchor" href="#avoid-setting-function-object-properties" aria-label="Link to this section">#</a>Avoid Setting Function-Object Properties</h4>
+<p>You should avoid assigning properties on function objects. If you&#39;re looking to store extra information associated with a function, use a separate <code class="inline-code">Map(..)</code> (or <code class="inline-code">WeakMap(..)</code>) with the function object as the key, and the extra information as the value.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">extraInfo <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Map</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+extraInfo<span class="token punctuation">.</span><span class="token function">set</span><span class="token punctuation">(</span>help<span class="token punctuation">,</span><span class="token string">"this is some important information"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// later:</span>
+extraInfo<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span>help<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// "this is some important information"</span></code></pre>
+</figure>
+<h2 id="object-characteristics" class="prose-h prose-h2"><a class="prose-h__anchor" href="#object-characteristics" aria-label="Link to this section">#</a>Object Characteristics</h2>
+<p>In addition to defining behaviors for specific properties, certain behaviors are configurable across the whole object:</p>
+<ul>
+<li>extensible</li>
+<li>sealed</li>
+<li>frozen</li>
+</ul>
+<h3 id="extensible" class="prose-h prose-h3"><a class="prose-h__anchor" href="#extensible" aria-label="Link to this section">#</a>Extensible</h3>
+<p>Extensibility refers to whether an object can have new properties defined/added to it. By default, all objects are extensible, but you can change shut off extensibility for an object:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myObj <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">favoriteNumber</span><span class="token operator">:</span> <span class="token number">42</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+myObj<span class="token punctuation">.</span>firstName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>                  <span class="token comment">// works fine</span>
+
+Object<span class="token punctuation">.</span><span class="token function">preventExtensions</span><span class="token punctuation">(</span>myObj<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+myObj<span class="token punctuation">.</span>nicknames <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token string">"getify"</span><span class="token punctuation">,</span> <span class="token string">"ydkjs"</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>   <span class="token comment">// fails</span>
+myObj<span class="token punctuation">.</span>favoriteNumber <span class="token operator">=</span> <span class="token number">123</span><span class="token punctuation">;</span>                <span class="token comment">// works fine</span></code></pre>
+</figure>
+<p>In non-strict-mode, an assignment that creates a new property will silently fail, whereas in strict mode an exception will be thrown.</p>
+<h3 id="sealed" class="prose-h prose-h3"><a class="prose-h__anchor" href="#sealed" aria-label="Link to this section">#</a>Sealed</h3>
+<p>// TODO</p>
+<h3 id="frozen" class="prose-h prose-h3"><a class="prose-h__anchor" href="#frozen" aria-label="Link to this section">#</a>Frozen</h3>
+<p>// TODO</p>
+<h2 id="extending-the-mop" class="prose-h prose-h2"><a class="prose-h__anchor" href="#extending-the-mop" aria-label="Link to this section">#</a>Extending The MOP</h2>
+<p>As mentioned at the start of this chapter, objects in JS behave according to a set of rules referred to as the Metaobject Protocol (MOP)[^mop]. Now that we understand more fully how objects work by default, we want to turn our attention to how we can hook into some of these default behaviors and override/customize them.</p>
+<p>// TODO</p>
+<h2 id="prototype-chain" class="prose-h prose-h2"><a class="prose-h__anchor" href="#prototype-chain" aria-label="Link to this section">#</a><code class="inline-code">[[Prototype]]</code> Chain</h2>
+<p>One of the most important, but least obvious, characteristics of an object (part of the MOP) is referred to as its &quot;prototype chain&quot;; the official JS specification notation is <code class="inline-code">[[Prototype]]</code>. Make sure not to confuse this <code class="inline-code">[[Prototype]]</code> with a public property named <code class="inline-code">prototype</code>. Despite the naming, these are distinct concepts.</p>
+<p>The <code class="inline-code">[[Prototype]]</code> is an internal linkage that an object gets by default when its created, pointing to another object. This linkage is a hidden, often subtle characteristic of an object, but it has profound impacts on how interactions with the object will play out. It&#39;s referred to as a &quot;chain&quot; because one object links to another, which in turn links to another, ... and so on. There is an <em>end</em> or <em>top</em> to this chain, where the linkage stops and there&#39;s no further to go. More on that shortly.</p>
+<p>We already saw several implications of <code class="inline-code">[[Prototype]]</code> linkage in Chapter 1. For example, by default, all objects are <code class="inline-code">[[Prototype]]</code>-linked to the built-in object named <code class="inline-code">Object.prototype</code>.</p>
+<aside class="callout callout--warning" data-tag="WARNING"><p>That <code class="inline-code">Object.prototype</code> name itself can be confusing, since it uses a property called <code class="inline-code">prototype</code>. How are <code class="inline-code">[[Prototype]]</code> and <code class="inline-code">prototype</code> related!? Put such questions/confusion on pause for a bit, as we&#39;ll come back an explain the differences between <code class="inline-code">[[Prototype]]</code> and <code class="inline-code">prototype</code> later in this chapter. For the moment, just assume the presence of this important but weirdly named built-in object, <code class="inline-code">Object.prototype</code>.</p>
+</aside><p>Let&#39;s consider some code:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myObj <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">favoriteNumber</span><span class="token operator">:</span> <span class="token number">42</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>That should look familiar from Chapter 1. But what you <em>don&#39;t see</em> in this code is that the object there was automatically linked (via its internal <code class="inline-code">[[Prototype]]</code>) to that automatically built-in, but weirdly named, <code class="inline-code">Object.prototype</code> object.</p>
+<p>When we do things like:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myObj<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                             <span class="token comment">// "[object Object]"</span>
+
+myObj<span class="token punctuation">.</span><span class="token function">hasOwnProperty</span><span class="token punctuation">(</span><span class="token string">"favoriteNumber"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// true</span></code></pre>
+</figure>
+<p>We&#39;re taking advantage of this internal <code class="inline-code">[[Prototype]]</code> linkage, without really realizing it. Since <code class="inline-code">myObj</code> does not have <code class="inline-code">toString</code> or <code class="inline-code">hasOwnProperty</code> properties defined on it, those property accesses actually end up <strong>DELEGATING</strong> the access to continue its lookup along the <code class="inline-code">[[Prototype]]</code> chain.</p>
+<p>Since <code class="inline-code">myObj</code> is <code class="inline-code">[[Prototype]]</code>-linked to the object named <code class="inline-code">Object.prototype</code>, the lookup for <code class="inline-code">toString</code> and <code class="inline-code">hasOwnProperty</code> properties continues on that object; and indeed, these methods are found there!</p>
+<p>The ability for <code class="inline-code">myObj.toString</code> to access the <code class="inline-code">toString</code> property even though it doesn&#39;t actually have it, is commonly referred to as &quot;inheritance&quot;, or more specifically, &quot;prototypal inheritance&quot;. The <code class="inline-code">toString</code> and <code class="inline-code">hasOwnProperty</code> properties, along with many others, are said to be &quot;inherited properties&quot; on <code class="inline-code">myObj</code>.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>I have a lot of frustrations with the usage of the word &quot;inheritance&quot; here -- it should be called &quot;delegation&quot;! --  but that&#39;s what most people refer to it as, so we&#39;ll begrudgingly comply and use that same terminology for now (albeit under protest, with &quot; quotes). I&#39;ll save my objections for an appendix of this book.</p>
+</aside><p><code class="inline-code">Object.prototype</code> has several built-in properties and methods, all of which are &quot;inherited&quot; by any object that is <code class="inline-code">[[Prototype]]</code>-linked, either directly or indirectly through another object&#39;s linkage, to <code class="inline-code">Object.prototype</code>.</p>
+<p>Some common &quot;inherited&quot; properties from <code class="inline-code">Object.prototype</code> include:</p>
+<ul>
+<li><code class="inline-code">constructor</code></li>
+<li><code class="inline-code">__proto__</code></li>
+<li><code class="inline-code">toString()</code></li>
+<li><code class="inline-code">valueOf()</code></li>
+<li><code class="inline-code">hasOwnProperty(..)</code></li>
+<li><code class="inline-code">isPrototypeOf(..)</code></li>
+</ul>
+<p>Recall <code class="inline-code">hasOwnProperty(..)</code>, which we saw earlier gives us a boolean check for whether a certain property (by string name) is owned by an object:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myObj <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">favoriteNumber</span><span class="token operator">:</span> <span class="token number">42</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+myObj<span class="token punctuation">.</span><span class="token function">hasOwnProperty</span><span class="token punctuation">(</span><span class="token string">"favoriteNumber"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// true</span></code></pre>
+</figure>
+<p>It&#39;s always been considered somewhat unfortunate (semantic organization, naming conflicts, etc) that such an important utility as <code class="inline-code">hasOwnProperty(..)</code> was included on the Object <code class="inline-code">[[Prototype]]</code> chain as an instance method, instead of being defined as a static utility.</p>
+<p>As of ES2022, JS has finally added the static version of this utility: <code class="inline-code">Object.hasOwn(..)</code>.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myObj <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">favoriteNumber</span><span class="token operator">:</span> <span class="token number">42</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+Object<span class="token punctuation">.</span><span class="token function">hasOwn</span><span class="token punctuation">(</span>myObj<span class="token punctuation">,</span><span class="token string">"favoriteNumber"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// true</span></code></pre>
+</figure>
+<p>This form is now considered the more preferable and robust option, and the instance method (<code class="inline-code">hasOwnProperty(..)</code>) form should now generally be avoided.</p>
+<p>Somewhat unfortunately and inconsistently, there&#39;s not (yet, as of time of writing) corresponding static utilities, like <code class="inline-code">Object.isPrototype(..)</code> (instead of the instance method <code class="inline-code">isPrototypeOf(..)</code>). But at least <code class="inline-code">Object.hasOwn(..)</code> exists, so that&#39;s progress.</p>
+<h3 id="creating-an-object-with-a-different-prototype" class="prose-h prose-h3"><a class="prose-h__anchor" href="#creating-an-object-with-a-different-prototype" aria-label="Link to this section">#</a>Creating An Object With A Different <code class="inline-code">[[Prototype]]</code></h3>
+<p>By default, any object you create in your programs will be <code class="inline-code">[[Prototype]]</code>-linked to that <code class="inline-code">Object.prototype</code> object. However, you can create an object with a different linkage like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myObj <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span>differentObj<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>The <code class="inline-code">Object.create(..)</code> method takes its first argument as the value to set for the newly created object&#39;s <code class="inline-code">[[Prototype]]</code>.</p>
+<p>One downside to this approach is that you aren&#39;t using the <code class="inline-code">{ .. }</code> literal syntax, so you don&#39;t initially define any contents for <code class="inline-code">myObj</code>. You typically then have to define properties one-by-one, using <code class="inline-code">=</code>.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>The second, optional argument to <code class="inline-code">Object.create(..)</code> is -- like the second argument to <code class="inline-code">Object.defineProperties(..)</code> as discussed earlier -- an object with properties that hold descriptors to initially define the new object with. In practice out in the wild, this form is rarely used, likely because it&#39;s more awkward to specify full descriptors instead of just name/value pairs. But it may come in handy in some limited cases.</p>
+</aside><p>Alternately, but less preferably, you can use the <code class="inline-code">{ .. }</code> literal syntax along with a special (and strange looking!) property:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myObj <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">__proto__</span><span class="token operator">:</span> differentObj<span class="token punctuation">,</span>
+
+    <span class="token comment">// .. the rest of the object definition</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<aside class="callout callout--warning" data-tag="WARNING"><p>The strange looking <code class="inline-code">__proto__</code> property has been in some JS engines for more than 20 years, but was only standardized in JS as of ES6 (in 2015). Even still, it was added in Appendix B of the specification[^specApB], which lists features that TC39 begrudgingly includes because they exist popularly in various browser-based JS engines and therefore are a de-facto reality even if they didn&#39;t originate with TC39. This feature is thus &quot;guaranteed&quot; by the spec to exist in all conforming browser-based JS engines, but is not necessarily guaranteed to work in other independent JS engines. Node.js uses the JS engine (v8) from the Chrome browser, so Node.js gets <code class="inline-code">__proto__</code> by default/accident. Be careful when using <code class="inline-code">__proto__</code> to be aware of all the JS engine environments your code will run in.</p>
+</aside><p>Whether you use <code class="inline-code">Object.create(..)</code> or <code class="inline-code">__proto__</code>, the created object in question will usually be <code class="inline-code">[[Prototype]]</code>-linked to a different object than the default <code class="inline-code">Object.prototype</code>.</p>
+<h4 id="empty-prototype-linkage" class="prose-h prose-h4"><a class="prose-h__anchor" href="#empty-prototype-linkage" aria-label="Link to this section">#</a>Empty <code class="inline-code">[[Prototype]]</code> Linkage</h4>
+<p>We mentioned above that the <code class="inline-code">[[Prototype]]</code> chain has to stop somewhere, so as to have lookups not continue forever. <code class="inline-code">Object.prototype</code> is typically the top/end of every <code class="inline-code">[[Prototype]]</code> chain, as its own <code class="inline-code">[[Prototype]]</code> is <code class="inline-code">null</code>, and therefore there&#39;s nowhere else to continue looking.</p>
+<p>However, you can also define objects with their own <code class="inline-code">null</code> value for <code class="inline-code">[[Prototype]]</code>, such as:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">emptyObj <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span><span class="token keyword">null</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// or: emptyObj = { __proto__: null }</span>
+
+emptyObj<span class="token punctuation">.</span>toString<span class="token punctuation">;</span>   <span class="token comment">// undefined</span></code></pre>
+</figure>
+<p>It can be quite useful to create an object with no <code class="inline-code">[[Prototype]]</code> linkage to <code class="inline-code">Object.prototype</code>. For example, as mentioned in Chapter 1, the <code class="inline-code">in</code> and <code class="inline-code">for..in</code> constructs will consult the <code class="inline-code">[[Prototype]]</code> chain for inherited properties. But this may be undesirable, as you may not want something like <code class="inline-code">&quot;toString&quot; in myObj</code> to resolve successfully.</p>
+<p>Moreover, an object with an empty <code class="inline-code">[[Prototype]]</code> is safe from any accidental &quot;inheritance&quot; collision between its own property names and the ones it &quot;inherits&quot; from elsewhere. These types of (useful!) objects are sometimes referred to in popular parlance as &quot;dictionary objects&quot;.</p>
+<h3 id="prototype-vs-prototype" class="prose-h prose-h3"><a class="prose-h__anchor" href="#prototype-vs-prototype" aria-label="Link to this section">#</a><code class="inline-code">[[Prototype]]</code> vs <code class="inline-code">prototype</code></h3>
+<p>Notice that public property name <code class="inline-code">prototype</code> in the name/location of this special object, <code class="inline-code">Object.prototype</code>? What&#39;s that all about?</p>
+<p><code class="inline-code">Object</code> is the <code class="inline-code">Object(..)</code> function; by default, all functions (which are themselves objects!) have such a <code class="inline-code">prototype</code> property on them, pointing at an object.</p>
+<p>Any here&#39;s where the name conflict between <code class="inline-code">[[Prototype]]</code> and <code class="inline-code">prototype</code> really bites us. The <code class="inline-code">prototype</code> property on a function doesn&#39;t define any linkage that the function itself experiences. Indeed, functions (as objects) have their own internal <code class="inline-code">[[Prototype]]</code> linkage somewhere else -- more on that in a second.</p>
+<p>Rather, the <code class="inline-code">prototype</code> property on a function refers to an object that should be <em>linked TO</em> by any other object that is created when calling that function with the <code class="inline-code">new</code> keyword:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myObj <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">// is basically the same as:</span>
+myObj <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Object</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Since the <code class="inline-code">{ .. }</code> object literal syntax is essentially the same as a <code class="inline-code">new Object()</code> call, the built-in object named/located at <code class="inline-code">Object.prototype</code> is used as the internal <code class="inline-code">[[Prototype]]</code> value for the new object we create and name <code class="inline-code">myObj</code>.</p>
+<p>Phew! Talk about a topic made significantly more confusing just because of the name overlap between <code class="inline-code">[[Prototype]]</code> and <code class="inline-code">prototype</code>!</p>
+<hr>
+<p>But where do functions themselves (as objects!) link to, <code class="inline-code">[[Prototype]]</code> wise? They link to <code class="inline-code">Function.prototype</code>, yet another built-in object, located at the <code class="inline-code">prototype</code> property on the <code class="inline-code">Function(..)</code> function.</p>
+<p>In other words, you can think of functions themselves as having been &quot;created&quot; by a <code class="inline-code">new Function(..)</code> call, and then <code class="inline-code">[[Prototype]]</code>-linked to the <code class="inline-code">Function.prototype</code> object. This object contains properties/methods all functions &quot;inherit&quot; by default, such as <code class="inline-code">toString()</code> (to string serialize the source code of a function) and <code class="inline-code">call(..)</code> / <code class="inline-code">apply(..)</code> / <code class="inline-code">bind(..)</code> (we&#39;ll explain these later in this book).</p>
+<h2 id="objects-behavior" class="prose-h prose-h2"><a class="prose-h__anchor" href="#objects-behavior" aria-label="Link to this section">#</a>Objects Behavior</h2>
+<p>Properties on objects are internally defined and controlled by a &quot;descriptor&quot; metaobject, which includes attributes such as <code class="inline-code">value</code> (the property&#39;s present value) and <code class="inline-code">enumerable</code> (a boolean controlling whether the property is included in enumerable-only listings of properties/property names).</p>
+<p>The way object and their properties work in JS is referred to as the &quot;metaobject protocol&quot; (MOP)[^mop]. We can control the precise behavior of properties via <code class="inline-code">Object.defineProperty(..)</code>, as well as object-wide behaviors with <code class="inline-code">Object.freeze(..)</code>. But even more powerfully, we can hook into and override certain default behaviors on objects using special pre-defined Symbols.</p>
+<p>Prototypes are internal linkages between objects that allow property or method access against one object -- if the property/method requested is absent -- to be handled by &quot;delegating&quot; that access lookup to another object. When the delegation involves a method, the context for the method to run in is shared from the initial object to the target object via the <code class="inline-code">this</code> keyword.</p>
+<p>[^mop]: &quot;Metaobject&quot;, Wikipedia; <a href="https://en.wikipedia.org/wiki/Metaobject" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Metaobject</a> ; Accessed July 2022.</p>
+<p>[^specApB]: &quot;Appendix B: Additional ECMAScript Features for Web Browsers&quot;, ECMAScript 2022 Language Specification; <a href="https://262.ecma-international.org/13.0/#sec-additional-ecmascript-features-for-web-browsers" target="_blank" rel="noopener">https://262.ecma-international.org/13.0/#sec-additional-ecmascript-features-for-web-browsers</a> ; Accessed July 2022</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="ch1.html">
+  <span class="label">← Previous</span>
+  <b>Object Foundations</b>
+</a>
+      <a class="pager__item pager__item--next" href="ch3.html">
+  <span class="label">Next →</span>
+  <b>Classy Objects</b>
+</a>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>14 minutes</b> of Objects &amp; Classes behind you.</p>
+      <a class="btn btn--solid" href="ch3.html">Continue to Classy Objects →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#property-descriptors">Property Descriptors</a></li><li class="mini__item mini__item--d3"><a href="#accessor-properties">Accessor Properties</a></li><li class="mini__item mini__item--d3"><a href="#enumerable-writable-configurable">Enumerable, Writable, Configurable</a></li><li class="mini__item mini__item--d2"><a href="#object-sub-types">Object Sub-Types</a></li><li class="mini__item mini__item--d3"><a href="#arrays">Arrays</a></li><li class="mini__item mini__item--d3"><a href="#functions">Functions</a></li><li class="mini__item mini__item--d2"><a href="#object-characteristics">Object Characteristics</a></li><li class="mini__item mini__item--d3"><a href="#extensible">Extensible</a></li><li class="mini__item mini__item--d3"><a href="#sealed">Sealed</a></li><li class="mini__item mini__item--d3"><a href="#frozen">Frozen</a></li><li class="mini__item mini__item--d2"><a href="#extending-the-mop">Extending The MOP</a></li><li class="mini__item mini__item--d2"><a href="#prototype-chain">[[Prototype]] Chain</a></li><li class="mini__item mini__item--d3"><a href="#creating-an-object-with-a-different-prototype">Creating An Object With A Different [[Prototype]]</a></li><li class="mini__item mini__item--d3"><a href="#prototype-vs-prototype">[[Prototype]] vs prototype</a></li><li class="mini__item mini__item--d2"><a href="#objects-behavior">Objects Behavior</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

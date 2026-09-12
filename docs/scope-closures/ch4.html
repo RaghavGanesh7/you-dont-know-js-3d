@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Around the Global Scope — Scope &amp; Closures — YDKJS Yet</title>
+<meta name="description" content="Scope &amp; Closures: Around the Global Scope. 15 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Around the Global Scope — Scope &amp; Closures — YDKJS Yet">
+<meta property="og:description" content="Scope &amp; Closures: Around the Global Scope. 15 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#4D5BFF" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#4D5BFF;--accent-ink:#FFFFFF"
+  data-chapter-id="scope-closures/ch4" data-book="scope-closures"
+  data-prev="ch3.html" data-next="ch5.html">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#4D5BFF">
+        <span class="label">Book 02</span>
+        <b>Scope &amp; Closures</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="scope-closures/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">What's the Scope?</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch2"><a href="ch2.html" class="">
+  <span class="snav__n">02</span>
+  <span class="snav__t">Illustrating Lexical Scope</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch3"><a href="ch3.html" class="">
+  <span class="snav__n">03</span>
+  <span class="snav__t">The Scope Chain</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch4"><a href="ch4.html" class="is-current">
+  <span class="snav__n">04</span>
+  <span class="snav__t">Around the Global Scope</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch5"><a href="ch5.html" class="">
+  <span class="snav__n">05</span>
+  <span class="snav__t">The (Not So) Secret Lifecycle of Variables</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch6"><a href="ch6.html" class="">
+  <span class="snav__n">06</span>
+  <span class="snav__t">Limiting Scope Exposure</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch7"><a href="ch7.html" class="">
+  <span class="snav__n">07</span>
+  <span class="snav__t">Using Closures</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch8"><a href="ch8.html" class="">
+  <span class="snav__n">08</span>
+  <span class="snav__t">The Module Pattern</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/apA"><a href="apA.html" class="">
+  <span class="snav__n">A</span>
+  <span class="snav__t">Exploring Further</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/apB"><a href="apB.html" class="">
+  <span class="snav__n">B</span>
+  <span class="snav__t">Practice</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Scope &amp; Closures</a></p>
+      <h1 class="page__title">Around the Global Scope</h1>
+      <div class="page__meta">
+        <span class="chip">15 min read</span>
+        <span class="chip">3,203 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><p>Chapter 3 mentioned the &quot;global scope&quot; several times, but you may still be wondering why a program&#39;s outermost scope is all that important in modern JS. The vast majority of work is now done inside of functions and modules rather than globally.</p>
+<p>Is it good enough to just assert, &quot;Avoid using the global scope,&quot; and be done with it?</p>
+<p>The global scope of a JS program is a rich topic, with much more utility and nuance than you would likely assume. This chapter first explores how the global scope is (still) useful and relevant to writing JS programs today, then looks at differences in where and <em>how to access</em> the global scope in different JS environments.</p>
+<p>Fully understanding the global scope is critical in your mastery of using lexical scope to structure your programs.</p>
+<h2 id="why-global-scope" class="prose-h prose-h2"><a class="prose-h__anchor" href="#why-global-scope" aria-label="Link to this section">#</a>Why Global Scope?</h2>
+<p>It&#39;s likely no surprise to readers that most applications are composed of multiple (sometimes many!) individual JS files. So how exactly do all those separate files get stitched together in a single runtime context by the JS engine?</p>
+<p>With respect to browser-executed applications, there are three main ways.</p>
+<p>First, if you&#39;re directly using ES modules (not transpiling them into some other module-bundle format), these files are loaded individually by the JS environment. Each module then <code class="inline-code">import</code>s references to whichever other modules it needs to access. The separate module files cooperate with each other exclusively through these shared imports, without needing any shared outer scope.</p>
+<p>Second, if you&#39;re using a bundler in your build process, all the files are typically concatenated together before delivery to the browser and JS engine, which then only processes one big file. Even with all the pieces of the application co-located in a single file, some mechanism is necessary for each piece to register a <em>name</em> to be referred to by other pieces, as well as some facility for that access to occur.</p>
+<p>In some build setups, the entire contents of the file are wrapped in a single enclosing scope, such as a wrapper function, universal module (UMD—see Appendix A), etc. Each piece can register itself for access from other pieces by way of local variables in that shared scope. For example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">wrappingOuterScope</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token keyword">var</span> moduleOne <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">one</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token comment">// ..</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">var</span> moduleTwo <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">two</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token comment">// ..</span>
+
+        <span class="token keyword">function</span> <span class="token function">callModuleOne</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            moduleOne<span class="token punctuation">.</span><span class="token function">someMethod</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment">// ..</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>As shown, the <code class="inline-code">moduleOne</code> and <code class="inline-code">moduleTwo</code> local variables inside the <code class="inline-code">wrappingOuterScope()</code> function scope are declared so that these modules can access each other for their cooperation.</p>
+<p>While the scope of <code class="inline-code">wrappingOuterScope()</code> is a function and not the full environment global scope, it does act as a sort of &quot;application-wide scope,&quot; a bucket where all the top-level identifiers can be stored, though not in the real global scope. It&#39;s kind of like a stand-in for the global scope in that respect.</p>
+<p>And finally, the third way: whether a bundler tool is used for an application, or whether the (non-ES module) files are simply loaded in the browser individually (via <code class="inline-code">&lt;script&gt;</code> tags or other dynamic JS resource loading), if there is no single surrounding scope encompassing all these pieces, the <strong>global scope</strong> is the only way for them to cooperate with each other:</p>
+<p>A bundled file of this sort often looks something like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> moduleOne <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">one</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> moduleTwo <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">two</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+
+    <span class="token keyword">function</span> <span class="token function">callModuleOne</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        moduleOne<span class="token punctuation">.</span><span class="token function">someMethod</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Here, since there is no surrounding function scope, these <code class="inline-code">moduleOne</code> and <code class="inline-code">moduleTwo</code> declarations are simply dropped into the global scope. This is effectively the same as if the files hadn&#39;t been concatenated, but loaded separately:</p>
+<p>module1.js:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> moduleOne <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">one</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>module2.js:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> moduleTwo <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">two</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+
+    <span class="token keyword">function</span> <span class="token function">callModuleOne</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        moduleOne<span class="token punctuation">.</span><span class="token function">someMethod</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>If these files are loaded separately as normal standalone .js files in a browser environment, each top-level variable declaration will end up as a global variable, since the global scope is the only shared resource between these two separate files—they&#39;re independent programs, from the perspective of the JS engine.</p>
+<p>In addition to (potentially) accounting for where an application&#39;s code resides during runtime, and how each piece is able to access the other pieces to cooperate, the global scope is also where:</p>
+<ul>
+<li><p>JS exposes its built-ins:</p>
+<ul>
+<li>primitives: <code class="inline-code">undefined</code>, <code class="inline-code">null</code>, <code class="inline-code">Infinity</code>, <code class="inline-code">NaN</code></li>
+<li>natives: <code class="inline-code">Date()</code>, <code class="inline-code">Object()</code>, <code class="inline-code">String()</code>, etc.</li>
+<li>global functions: <code class="inline-code">eval()</code>, <code class="inline-code">parseInt()</code>, etc.</li>
+<li>namespaces: <code class="inline-code">Math</code>, <code class="inline-code">Atomics</code>, <code class="inline-code">JSON</code></li>
+<li>friends of JS: <code class="inline-code">Intl</code>, <code class="inline-code">WebAssembly</code></li>
+</ul>
+</li>
+<li><p>The environment hosting the JS engine exposes its own built-ins:</p>
+<ul>
+<li><code class="inline-code">console</code> (and its methods)</li>
+<li>the DOM (<code class="inline-code">window</code>, <code class="inline-code">document</code>, etc)</li>
+<li>timers (<code class="inline-code">setTimeout(..)</code>, etc)</li>
+<li>web platform APIs: <code class="inline-code">navigator</code>, <code class="inline-code">history</code>, geolocation, WebRTC, etc.</li>
+</ul>
+</li>
+</ul>
+<p>These are just some of the many <em>globals</em> your programs will interact with.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Node also exposes several elements &quot;globally,&quot; but they&#39;re technically not in the <code class="inline-code">global</code> scope: <code class="inline-code">require()</code>, <code class="inline-code">__dirname</code>, <code class="inline-code">module</code>, <code class="inline-code">URL</code>, and so on.</p>
+</aside><p>Most developers agree that the global scope shouldn&#39;t just be a dumping ground for every variable in your application. That&#39;s a mess of bugs just waiting to happen. But it&#39;s also undeniable that the global scope is an important <em>glue</em> for practically every JS application.</p>
+<h2 id="where-exactly-is-this-global-scope" class="prose-h prose-h2"><a class="prose-h__anchor" href="#where-exactly-is-this-global-scope" aria-label="Link to this section">#</a>Where Exactly is this Global Scope?</h2>
+<p>It might seem obvious that the global scope is located in the outermost portion of a file; that is, not inside any function or other block. But it&#39;s not quite as simple as that.</p>
+<p>Different JS environments handle the scopes of your programs, especially the global scope, differently. It&#39;s quite common for JS developers to harbor misconceptions without even realizing it.</p>
+<h3 id="browser-window" class="prose-h prose-h3"><a class="prose-h__anchor" href="#browser-window" aria-label="Link to this section">#</a>Browser &quot;Window&quot;</h3>
+<p>With respect to treatment of the global scope, the most <em>pure</em> environment JS can be run in is as a standalone .js file loaded in a web page environment in a browser. I don&#39;t mean &quot;pure&quot; as in nothing automatically added—lots may be added!—but rather in terms of minimal intrusion on the code or interference with its expected global scope behavior.</p>
+<p>Consider this .js file:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> studentName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> studentName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Kyle!</span></code></pre>
+</figure>
+<p>This code may be loaded in a web page environment using an inline <code class="inline-code">&lt;script&gt;</code> tag, a <code class="inline-code">&lt;script src=..&gt;</code> script tag in the markup, or even a dynamically created <code class="inline-code">&lt;script&gt;</code> DOM element. In all three cases, the <code class="inline-code">studentName</code> and <code class="inline-code">hello</code> identifiers are declared in the global scope.</p>
+<p>That means if you access the global object (commonly, <code class="inline-code">window</code> in the browser), you&#39;ll find properties of those same names there:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> studentName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> window<span class="token punctuation">.</span>studentName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+window<span class="token punctuation">.</span><span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Kyle!</span></code></pre>
+</figure>
+<p>That&#39;s the default behavior one would expect from a reading of the JS specification: the outer scope <em>is</em> the global scope and <code class="inline-code">studentName</code> is legitimately created as global variable.</p>
+<p>That&#39;s what I mean by <em>pure</em>. But unfortunately, that won&#39;t always be true of all JS environments you encounter, and that&#39;s often surprising to JS developers.</p>
+<h4 id="globals-shadowing-globals" class="prose-h prose-h4"><a class="prose-h__anchor" href="#globals-shadowing-globals" aria-label="Link to this section">#</a>Globals Shadowing Globals</h4>
+<p>Recall the discussion of shadowing (and global unshadowing) from Chapter 3, where one variable declaration can override and prevent access to a declaration of the same name from an outer scope.</p>
+<p>An unusual consequence of the difference between a global variable and a global property of the same name is that, within just the global scope itself, a global object property can be shadowed by a global variable:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">window<span class="token punctuation">.</span>something <span class="token operator">=</span> <span class="token number">42</span><span class="token punctuation">;</span>
+
+<span class="token keyword">let</span> something <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>something<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Kyle</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>window<span class="token punctuation">.</span>something<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// 42</span></code></pre>
+</figure>
+<p>The <code class="inline-code">let</code> declaration adds a <code class="inline-code">something</code> global variable but not a global object property (see Chapter 3). The effect then is that the <code class="inline-code">something</code> lexical identifier shadows the <code class="inline-code">something</code> global object property.</p>
+<p>It&#39;s almost certainly a bad idea to create a divergence between the global object and the global scope. Readers of your code will almost certainly be tripped up.</p>
+<p>A simple way to avoid this gotcha with global declarations: always use <code class="inline-code">var</code> for globals. Reserve <code class="inline-code">let</code> and <code class="inline-code">const</code> for block scopes (see &quot;Scoping with Blocks&quot; in Chapter 6).</p>
+<h4 id="dom-globals" class="prose-h prose-h4"><a class="prose-h__anchor" href="#dom-globals" aria-label="Link to this section">#</a>DOM Globals</h4>
+<p>I asserted that a browser-hosted JS environment has the most <em>pure</em> global scope behavior we&#39;ll see. However, it&#39;s not entirely <em>pure</em>.</p>
+<p>One surprising behavior in the global scope you may encounter with browser-based JS applications: a DOM element with an <code class="inline-code">id</code> attribute automatically creates a global variable that references it.</p>
+<p>Consider this markup:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">text</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code>&lt;ul id=&quot;my-todo-list&quot;&gt;
+   &lt;li id=&quot;first&quot;&gt;Write a book&lt;/li&gt;
+   ..
+&lt;/ul&gt;</code></pre>
+</figure>
+<p>And the JS for that page could include:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">first<span class="token punctuation">;</span>
+<span class="token comment">// &lt;li id="first">..&lt;/li></span>
+
+window<span class="token punctuation">[</span><span class="token string">"my-todo-list"</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token comment">// &lt;ul id="my-todo-list">..&lt;/ul></span></code></pre>
+</figure>
+<p>If the <code class="inline-code">id</code> value is a valid lexical name (like <code class="inline-code">first</code>), the lexical variable is created. If not, the only way to access that global is through the global object (<code class="inline-code">window[..]</code>).</p>
+<p>The auto-registration of all <code class="inline-code">id</code>-bearing DOM elements as global variables is an old legacy browser behavior that nevertheless must remain because so many old sites still rely on it. My advice is never to use these global variables, even though they will always be silently created.</p>
+<h4 id="what-s-in-a-window-name" class="prose-h prose-h4"><a class="prose-h__anchor" href="#what-s-in-a-window-name" aria-label="Link to this section">#</a>What&#39;s in a (Window) Name?</h4>
+<p>Another global scope oddity in browser-based JS:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> name <span class="token operator">=</span> <span class="token number">42</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>name<span class="token punctuation">,</span> <span class="token keyword">typeof</span> name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// "42" string</span></code></pre>
+</figure>
+<p><code class="inline-code">window.name</code> is a pre-defined &quot;global&quot; in a browser context; it&#39;s a property on the global object, so it seems like a normal global variable (yet it&#39;s anything but &quot;normal&quot;).</p>
+<p>We used <code class="inline-code">var</code> for our declaration, which <strong>does not</strong> shadow the pre-defined <code class="inline-code">name</code> global property. That means, effectively, the <code class="inline-code">var</code> declaration is ignored, since there&#39;s already a global scope object property of that name. As we discussed earlier, had we used <code class="inline-code">let name</code>, we would have shadowed <code class="inline-code">window.name</code> with a separate global <code class="inline-code">name</code> variable.</p>
+<p>But the truly surprising behavior is that even though we assigned the number <code class="inline-code">42</code> to <code class="inline-code">name</code> (and thus <code class="inline-code">window.name</code>), when we then retrieve its value, it&#39;s a string <code class="inline-code">&quot;42&quot;</code>! In this case, the weirdness is because <code class="inline-code">name</code> is actually a pre-defined getter/setter on the <code class="inline-code">window</code> object, which insists on its value being a string value. Yikes!</p>
+<p>With the exception of some rare corner cases like DOM element ID&#39;s and <code class="inline-code">window.name</code>, JS running as a standalone file in a browser page has some of the most <em>pure</em> global scope behavior we will encounter.</p>
+<h3 id="web-workers" class="prose-h prose-h3"><a class="prose-h__anchor" href="#web-workers" aria-label="Link to this section">#</a>Web Workers</h3>
+<p>Web Workers are a web platform extension on top of browser-JS behavior, which allows a JS file to run in a completely separate thread (operating system wise) from the thread that&#39;s running the main JS program.</p>
+<p>Since these Web Worker programs run on a separate thread, they&#39;re restricted in their communications with the main application thread, to avoid/limit race conditions and other complications. Web Worker code does not have access to the DOM, for example. Some web APIs are, however, made available to the worker, such as <code class="inline-code">navigator</code>.</p>
+<p>Since a Web Worker is treated as a wholly separate program, it does not share the global scope with the main JS program. However, the browser&#39;s JS engine is still running the code, so we can expect similar <em>purity</em> of its global scope behavior. Since there is no DOM access, the <code class="inline-code">window</code> alias for the global scope doesn&#39;t exist.</p>
+<p>In a Web Worker, the global object reference is typically made using <code class="inline-code">self</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> studentName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+<span class="token keyword">let</span> studentID <span class="token operator">=</span> <span class="token number">42</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> self<span class="token punctuation">.</span>studentName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+self<span class="token punctuation">.</span><span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Kyle!</span>
+
+self<span class="token punctuation">.</span>studentID<span class="token punctuation">;</span>
+<span class="token comment">// undefined</span></code></pre>
+</figure>
+<p>Just as with main JS programs, <code class="inline-code">var</code> and <code class="inline-code">function</code> declarations create mirrored properties on the global object (aka, <code class="inline-code">self</code>), where other declarations (<code class="inline-code">let</code>, etc) do not.</p>
+<p>So again, the global scope behavior we&#39;re seeing here is about as <em>pure</em> as it gets for running JS programs; perhaps it&#39;s even more <em>pure</em> since there&#39;s no DOM to muck things up!</p>
+<h3 id="developer-tools-console-repl" class="prose-h prose-h3"><a class="prose-h__anchor" href="#developer-tools-console-repl" aria-label="Link to this section">#</a>Developer Tools Console/REPL</h3>
+<p>Recall from Chapter 1 in <em>Get Started</em> that Developer Tools don&#39;t create a completely adherent JS environment. They do process JS code, but they also lean in favor of the UX interaction being most friendly to developers (aka, developer experience, or DX).</p>
+<p>In some cases, favoring DX when typing in short JS snippets, over the normal strict steps expected for processing a full JS program, produces observable differences in code behavior between programs and tools. For example, certain error conditions applicable to a JS program may be relaxed and not displayed when the code is entered into a developer tool.</p>
+<p>With respect to our discussions here about scope, such observable differences in behavior may include:</p>
+<ul>
+<li><p>The behavior of the global scope</p>
+</li>
+<li><p>Hoisting (see Chapter 5)</p>
+</li>
+<li><p>Block-scoping declarators (<code class="inline-code">let</code> / <code class="inline-code">const</code>, see Chapter 6) when used in the outermost scope</p>
+</li>
+</ul>
+<p>Although it might seem, while using the console/REPL, that statements entered in the outermost scope are being processed in the real global scope, that&#39;s not quite accurate. Such tools typically emulate the global scope position to an extent; it&#39;s emulation, not strict adherence. These tool environments prioritize developer convenience, which means that at times (such as with our current discussions regarding scope), observed behavior may deviate from the JS specification.</p>
+<p>The take-away is that Developer Tools, while optimized to be convenient and useful for a variety of developer activities, are <strong>not</strong> suitable environments to determine or verify explicit and nuanced behaviors of an actual JS program context.</p>
+<h3 id="es-modules-esm" class="prose-h prose-h3"><a class="prose-h__anchor" href="#es-modules-esm" aria-label="Link to this section">#</a>ES Modules (ESM)</h3>
+<p>ES6 introduced first-class support for the module pattern (covered in Chapter 8). One of the most obvious impacts of using ESM is how it changes the behavior of the observably top-level scope in a file.</p>
+<p>Recall this code snippet from earlier (which we&#39;ll adjust to ESM format by using the <code class="inline-code">export</code> keyword):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> studentName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> studentName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Kyle!</span>
+
+<span class="token keyword">export</span> hello<span class="token punctuation">;</span></code></pre>
+</figure>
+<p>If that code is in a file that&#39;s loaded as an ES module, it will still run exactly the same. However, the observable effects, from the overall application perspective, will be different.</p>
+<p>Despite being declared at the top level of the (module) file, in the outermost obvious scope, <code class="inline-code">studentName</code> and <code class="inline-code">hello</code> are not global variables. Instead, they are module-wide, or if you prefer, &quot;module-global.&quot;</p>
+<p>However, in a module there&#39;s no implicit &quot;module-wide scope object&quot; for these top-level declarations to be added to as properties, as there is when declarations appear in the top-level of non-module JS files. This is not to say that global variables cannot exist or be accessed in such programs. It&#39;s just that global variables don&#39;t get <em>created</em> by declaring variables in the top-level scope of a module.</p>
+<p>The module&#39;s top-level scope is descended from the global scope, almost as if the entire contents of the module were wrapped in a function. Thus, all variables that exist in the global scope (whether they&#39;re on the global object or not!) are available as lexical identifiers from inside the module&#39;s scope.</p>
+<p>ESM encourages a minimization of reliance on the global scope, where you import whatever modules you may need for the current module to operate. As such, you less often see usage of the global scope or its global object.</p>
+<p>However, as noted earlier, there are still plenty of JS and web globals that you will continue to access from the global scope, whether you realize it or not!</p>
+<h3 id="node" class="prose-h prose-h3"><a class="prose-h__anchor" href="#node" aria-label="Link to this section">#</a>Node</h3>
+<p>One aspect of Node that often catches JS developers off-guard is that Node treats every single .js file that it loads, including the main one you start the Node process with, as a <em>module</em> (ES module or CommonJS module, see Chapter 8). The practical effect is that the top level of your Node programs <strong>is never actually the global scope</strong>, the way it is when loading a non-module file in the browser.</p>
+<p>As of time of this writing, Node has recently added support for ES modules. But additionally, Node has from its beginning supported a module format referred to as &quot;CommonJS&quot;, which looks like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> studentName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> studentName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Kyle!</span>
+
+module<span class="token punctuation">.</span>exports<span class="token punctuation">.</span>hello <span class="token operator">=</span> hello<span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Before processing, Node effectively wraps such code in a function, so that the <code class="inline-code">var</code> and <code class="inline-code">function</code> declarations are contained in that wrapping function&#39;s scope, <strong>not</strong> treated as global variables.</p>
+<p>Envision the preceding code as being seen by Node as this (illustrative, not actual):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">Module</span><span class="token punctuation">(</span><span class="token parameter">module<span class="token punctuation">,</span>require<span class="token punctuation">,</span>__dirname<span class="token punctuation">,</span><span class="token operator">...</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> studentName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">function</span> <span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> studentName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">// Hello, Kyle!</span>
+
+    module<span class="token punctuation">.</span>exports<span class="token punctuation">.</span>hello <span class="token operator">=</span> hello<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>Node then essentially invokes the added <code class="inline-code">Module(..)</code> function to run your module. You can clearly see here why <code class="inline-code">studentName</code> and <code class="inline-code">hello</code> identifiers are not global, but rather declared in the module scope.</p>
+<p>As noted earlier, Node defines a number of &quot;globals&quot; like <code class="inline-code">require()</code>, but they&#39;re not actually identifiers in the global scope (nor properties of the global object). They&#39;re injected in the scope of every module, essentially a bit like the parameters listed in the <code class="inline-code">Module(..)</code> function declaration.</p>
+<p>So how do you define actual global variables in Node? The only way to do so is to add properties to another of Node&#39;s automatically provided &quot;globals,&quot; which is ironically called <code class="inline-code">global</code>. <code class="inline-code">global</code> is a reference to the real global scope object, somewhat like using <code class="inline-code">window</code> in a browser JS environment.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">global<span class="token punctuation">.</span>studentName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> studentName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Kyle!</span>
+
+module<span class="token punctuation">.</span>exports<span class="token punctuation">.</span>hello <span class="token operator">=</span> hello<span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Here we add <code class="inline-code">studentName</code> as a property on the <code class="inline-code">global</code> object, and then in the <code class="inline-code">console.log(..)</code> statement we&#39;re able to access <code class="inline-code">studentName</code> as a normal global variable.</p>
+<p>Remember, the identifier <code class="inline-code">global</code> is not defined by JS; it&#39;s specifically defined by Node.</p>
+<h2 id="global-this" class="prose-h prose-h2"><a class="prose-h__anchor" href="#global-this" aria-label="Link to this section">#</a>Global This</h2>
+<p>Reviewing the JS environments we&#39;ve looked at so far, a program may or may not:</p>
+<ul>
+<li><p>Declare a global variable in the top-level scope with <code class="inline-code">var</code> or <code class="inline-code">function</code> declarations—or <code class="inline-code">let</code>, <code class="inline-code">const</code>, and <code class="inline-code">class</code>.</p>
+</li>
+<li><p>Also add global variables declarations as properties of the global scope object if <code class="inline-code">var</code> or <code class="inline-code">function</code> are used for the declaration.</p>
+</li>
+<li><p>Refer to the global scope object (for adding or retrieving global variables, as properties) with <code class="inline-code">window</code>, <code class="inline-code">self</code>, or <code class="inline-code">global</code>.</p>
+</li>
+</ul>
+<p>I think it&#39;s fair to say that global scope access and behavior is more complicated than most developers assume, as the preceding sections have illustrated. But the complexity is never more obvious than in trying to nail down a universally applicable reference to the global scope object.</p>
+<p>Yet another &quot;trick&quot; for obtaining a reference to the global scope object looks like:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> theGlobalScopeObject <span class="token operator">=</span>
+    <span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Function</span><span class="token punctuation">(</span><span class="token string">"return this"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>A function can be dynamically constructed from code stored in a string value with the <code class="inline-code">Function()</code> constructor, similar to <code class="inline-code">eval(..)</code> (see &quot;Cheating: Runtime Scope Modifications&quot; in Chapter 1). Such a function will automatically be run in non-strict-mode (for legacy reasons) when invoked with the normal <code class="inline-code">()</code> function invocation as shown; its <code class="inline-code">this</code> will point at the global object. See the third book in the series, <em>Objects &amp; Classes</em>, for more information on determining <code class="inline-code">this</code> bindings.</p>
+</aside><p>So, we have <code class="inline-code">window</code>, <code class="inline-code">self</code>, <code class="inline-code">global</code>, and this ugly <code class="inline-code">new Function(..)</code> trick. That&#39;s a lot of different ways to try to get at this global object. Each has its pros and cons.</p>
+<p>Why not introduce yet another!?!?</p>
+<p>As of ES2020, JS has finally defined a standardized reference to the global scope object, called <code class="inline-code">globalThis</code>. So, subject to the recency of the JS engines your code runs in, you can use <code class="inline-code">globalThis</code> in place of any of those other approaches.</p>
+<p>We could even attempt to define a cross-environment polyfill that&#39;s safer across pre-<code class="inline-code">globalThis</code> JS environments, such as:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> theGlobalScopeObject <span class="token operator">=</span>
+    <span class="token punctuation">(</span><span class="token keyword">typeof</span> globalThis <span class="token operator">!=</span> <span class="token string">"undefined"</span><span class="token punctuation">)</span> <span class="token operator">?</span> globalThis <span class="token operator">:</span>
+    <span class="token punctuation">(</span><span class="token keyword">typeof</span> global <span class="token operator">!=</span> <span class="token string">"undefined"</span><span class="token punctuation">)</span> <span class="token operator">?</span> global <span class="token operator">:</span>
+    <span class="token punctuation">(</span><span class="token keyword">typeof</span> window <span class="token operator">!=</span> <span class="token string">"undefined"</span><span class="token punctuation">)</span> <span class="token operator">?</span> window <span class="token operator">:</span>
+    <span class="token punctuation">(</span><span class="token keyword">typeof</span> self <span class="token operator">!=</span> <span class="token string">"undefined"</span><span class="token punctuation">)</span> <span class="token operator">?</span> self <span class="token operator">:</span>
+    <span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Function</span><span class="token punctuation">(</span><span class="token string">"return this"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Phew! That&#39;s certainly not ideal, but it works if you find yourself needing a reliable global scope reference.</p>
+<p>(The proposed name <code class="inline-code">globalThis</code> was fairly controversial while the feature was being added to JS. Specifically, I and many others felt the &quot;this&quot; reference in its name was misleading, since the reason you reference this object is to access to the global scope, never to access some sort of global/default <code class="inline-code">this</code> binding. There were many other names considered, but for a variety of reasons ruled out. Unfortunately, the name chosen ended up as a last resort. If you plan to interact with the global scope object in your programs, to reduce confusion, I strongly recommend choosing a better name, such as (the laughably long but accurate!) <code class="inline-code">theGlobalScopeObject</code> used here.)</p>
+<h2 id="globally-aware" class="prose-h prose-h2"><a class="prose-h__anchor" href="#globally-aware" aria-label="Link to this section">#</a>Globally Aware</h2>
+<p>The global scope is present and relevant in every JS program, even though modern patterns for organizing code into modules de-emphasizes much of the reliance on storing identifiers in that namespace.</p>
+<p>Still, as our code proliferates more and more beyond the confines of the browser, it&#39;s especially important we have a solid grasp on the differences in how the global scope (and global scope object!) behave across different JS environments.</p>
+<p>With the big picture of global scope now sharper in focus, the next chapter again descends into the deeper details of lexical scope, examining how and when variables can be used.</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="ch3.html">
+  <span class="label">← Previous</span>
+  <b>The Scope Chain</b>
+</a>
+      <a class="pager__item pager__item--next" href="ch5.html">
+  <span class="label">Next →</span>
+  <b>The (Not So) Secret Lifecycle of Variables</b>
+</a>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>15 minutes</b> of Scope &amp; Closures behind you.</p>
+      <a class="btn btn--solid" href="ch5.html">Continue to The (Not So) Secret Lifecycle of Variables →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#why-global-scope">Why Global Scope?</a></li><li class="mini__item mini__item--d2"><a href="#where-exactly-is-this-global-scope">Where Exactly is this Global Scope?</a></li><li class="mini__item mini__item--d3"><a href="#browser-window">Browser &quot;Window&quot;</a></li><li class="mini__item mini__item--d3"><a href="#web-workers">Web Workers</a></li><li class="mini__item mini__item--d3"><a href="#developer-tools-console-repl">Developer Tools Console/REPL</a></li><li class="mini__item mini__item--d3"><a href="#es-modules-esm">ES Modules (ESM)</a></li><li class="mini__item mini__item--d3"><a href="#node">Node</a></li><li class="mini__item mini__item--d2"><a href="#global-this">Global This</a></li><li class="mini__item mini__item--d2"><a href="#globally-aware">Globally Aware</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

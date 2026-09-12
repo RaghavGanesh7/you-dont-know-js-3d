@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You Don't Know JS Yet — the 2nd edition, rebuilt for reading</title>
+<meta name="description" content="The deep-dive JavaScript series, rebuilt as a place to actually read it.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="You Don't Know JS Yet — the 2nd edition, rebuilt for reading">
+<meta property="og:description" content="The deep-dive JavaScript series, rebuilt as a place to actually read it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-home" data-rel="">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="index.html#books">Books</a>
+    <a href="index.html#path">Path</a>
+    <a href="preface.html">Preface</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="hero__kicker"><span class="dot"></span> 2nd edition · 4 books · free forever</p>
+    <h1 class="hero__title">
+      <span class="hero__line">YOU</span>
+      <span class="hero__line">DON'T KNOW</span>
+      <span class="hero__line hero__line--fill">JS</span>
+      <span class="hero__line hero__line--outline">YET</span>
+    </h1>
+    <p class="hero__lede">The deep-dive JavaScript series, rebuilt as a place to actually read it. 114,637 words of Kyle Simpson's deep dive, re-cut into a reader with search, progress and a proper table of contents.</p>
+    <div class="hero__cta">
+      <a class="btn btn--lg btn--solid" href="get-started/ch1.html" data-resume-href>Start reading <b>→</b></a>
+      <a class="btn btn--lg" href="#books">Browse the series</a>
+    </div>
+    <div class="hero__resume" data-resume hidden>
+      <span class="label">Pick up where you left off</span>
+      <a class="hero__resume-link" href="#" data-resume-link></a>
+    </div>
+  </div>
+  <div class="hero__ticker" aria-hidden="true">
+    <div class="hero__ticker-track"><span>SCOPE</span><span>◆</span><span>CLOSURES</span><span>◆</span><span>PROTOTYPES</span><span>◆</span><span>THIS</span><span>◆</span><span>COERCION</span><span>◆</span><span>TYPES</span><span>◆</span><span>MODULES</span><span>◆</span><span>SCOPE</span><span>◆</span><span>CLOSURES</span><span>◆</span><span>PROTOTYPES</span><span>◆</span><span>THIS</span><span>◆</span><span>COERCION</span><span>◆</span><span>TYPES</span><span>◆</span><span>MODULES</span><span>◆</span><span>SCOPE</span><span>◆</span><span>CLOSURES</span><span>◆</span><span>PROTOTYPES</span><span>◆</span><span>THIS</span><span>◆</span><span>COERCION</span><span>◆</span><span>TYPES</span><span>◆</span><span>MODULES</span><span>◆</span></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat reveal" style="--i:0"><b class="stat__v">4</b><span class="label">Books</span></div><div class="stat reveal" style="--i:1"><b class="stat__v">21</b><span class="label">Chapters</span></div><div class="stat reveal" style="--i:2"><b class="stat__v">114,637</b><span class="label">Words</span></div><div class="stat reveal" style="--i:3"><b class="stat__v">9</b><span class="label">Reading hours</span></div>
+</section>
+
+<section class="section" id="books">
+  <header class="section__head">
+    <h2 class="section__title">The Series</h2>
+    <p class="section__note">Four books, read in order. Each one goes down a level from the last.</p>
+  </header>
+  <div class="bgrid"><article class="bcard reveal" style="--accent:#FFE500;--accent-ink:#111111" data-book="get-started" data-tilt>
+  <a class="bcard__hit" href="get-started/index.html" aria-label="Open Get Started"></a>
+  <div class="bcard__art"><div class="book3d book3d--md" style="--accent:#FFE500;--accent-ink:#111111" aria-hidden="true">
+  <div class="book3d__body">
+    <div class="book3d__spine"><span>YDKJS · GET STARTED</span></div>
+    <div class="book3d__cover">
+      <span class="book3d__eyebrow">You Don't Know<br>JS <em>Yet</em></span>
+      <span class="book3d__title">Get Started</span>
+      <span class="book3d__num">BOOK<br><b>01</b></span>
+      <span class="book3d__edition">2nd Edition</span>
+    </div>
+    <div class="book3d__pages"></div>
+  </div>
+</div></div>
+  <div class="bcard__meta">
+    <span class="label">Book 01 · complete</span>
+    <h3 class="bcard__title">Get Started</h3>
+    <p class="bcard__sub">The map before the territory</p>
+    <p class="bcard__blurb">What JS actually is, a fast survey of the whole language, and the three pillars the rest of the series digs into.</p>
+    <ul class="chiprow">
+      <li class="chip">4 chapters</li>
+      <li class="chip">88 min</li>
+      <li class="chip">19,452 words</li>
+    </ul>
+    <div class="bcard__progress" data-book-progress="get-started" data-total="7">
+      <div class="pbar"><span class="pbar__fill" style="width:0%"></span></div>
+      <span class="pbar__text">0 / 7 read</span>
+    </div>
+    <span class="bcard__go">Read this book <b>→</b></span>
+  </div>
+</article>
+<article class="bcard reveal" style="--accent:#4D5BFF;--accent-ink:#FFFFFF" data-book="scope-closures" data-tilt>
+  <a class="bcard__hit" href="scope-closures/index.html" aria-label="Open Scope &amp; Closures"></a>
+  <div class="bcard__art"><div class="book3d book3d--md" style="--accent:#4D5BFF;--accent-ink:#FFFFFF" aria-hidden="true">
+  <div class="book3d__body">
+    <div class="book3d__spine"><span>YDKJS · SCOPE &amp; CLOSURES</span></div>
+    <div class="book3d__cover">
+      <span class="book3d__eyebrow">You Don't Know<br>JS <em>Yet</em></span>
+      <span class="book3d__title">Scope &amp; Closures</span>
+      <span class="book3d__num">BOOK<br><b>02</b></span>
+      <span class="book3d__edition">2nd Edition</span>
+    </div>
+    <div class="book3d__pages"></div>
+  </div>
+</div></div>
+  <div class="bcard__meta">
+    <span class="label">Book 02 · complete</span>
+    <h3 class="bcard__title">Scope &amp; Closures</h3>
+    <p class="bcard__sub">Where variables live, and why</p>
+    <p class="bcard__blurb">Lexical scope, hoisting, the global scope, closure and the module pattern — the first pillar, in full depth.</p>
+    <ul class="chiprow">
+      <li class="chip">8 chapters</li>
+      <li class="chip">176 min</li>
+      <li class="chip">38,794 words</li>
+    </ul>
+    <div class="bcard__progress" data-book-progress="scope-closures" data-total="11">
+      <div class="pbar"><span class="pbar__fill" style="width:0%"></span></div>
+      <span class="pbar__text">0 / 11 read</span>
+    </div>
+    <span class="bcard__go">Read this book <b>→</b></span>
+  </div>
+</article>
+<article class="bcard reveal" style="--accent:#FF4FA3;--accent-ink:#111111" data-book="objects-classes" data-tilt>
+  <a class="bcard__hit" href="objects-classes/index.html" aria-label="Open Objects &amp; Classes"></a>
+  <div class="bcard__art"><div class="book3d book3d--md" style="--accent:#FF4FA3;--accent-ink:#111111" aria-hidden="true">
+  <div class="book3d__body">
+    <div class="book3d__spine"><span>YDKJS · OBJECTS &amp; CLASSES</span></div>
+    <div class="book3d__cover">
+      <span class="book3d__eyebrow">You Don't Know<br>JS <em>Yet</em></span>
+      <span class="book3d__title">Objects &amp; Classes</span>
+      <span class="book3d__num">BOOK<br><b>03</b></span>
+      <span class="book3d__edition">2nd Edition</span>
+    </div>
+    <div class="book3d__pages"></div>
+  </div>
+</div></div>
+  <div class="bcard__meta">
+    <span class="label">Book 03 · draft stable</span>
+    <h3 class="bcard__title">Objects &amp; Classes</h3>
+    <p class="bcard__sub">Prototypes, <code class="inline-code">this</code>, delegation</p>
+    <p class="bcard__blurb">How objects really work, what <code class="inline-code">class</code> is built on top of, and how <code class="inline-code">this</code> gets decided — the second pillar.</p>
+    <ul class="chiprow">
+      <li class="chip">5 chapters</li>
+      <li class="chip">122 min</li>
+      <li class="chip">26,912 words</li>
+    </ul>
+    <div class="bcard__progress" data-book-progress="objects-classes" data-total="7">
+      <div class="pbar"><span class="pbar__fill" style="width:0%"></span></div>
+      <span class="pbar__text">0 / 7 read</span>
+    </div>
+    <span class="bcard__go">Read this book <b>→</b></span>
+  </div>
+</article>
+<article class="bcard reveal" style="--accent:#00D4A0;--accent-ink:#111111" data-book="types-grammar" data-tilt>
+  <a class="bcard__hit" href="types-grammar/index.html" aria-label="Open Types &amp; Grammar"></a>
+  <div class="bcard__art"><div class="book3d book3d--md" style="--accent:#00D4A0;--accent-ink:#111111" aria-hidden="true">
+  <div class="book3d__body">
+    <div class="book3d__spine"><span>YDKJS · TYPES &amp; GRAMMAR</span></div>
+    <div class="book3d__cover">
+      <span class="book3d__eyebrow">You Don't Know<br>JS <em>Yet</em></span>
+      <span class="book3d__title">Types &amp; Grammar</span>
+      <span class="book3d__num">BOOK<br><b>04</b></span>
+      <span class="book3d__edition">2nd Edition</span>
+    </div>
+    <div class="book3d__pages"></div>
+  </div>
+</div></div>
+  <div class="bcard__meta">
+    <span class="label">Book 04 · rough draft</span>
+    <h3 class="bcard__title">Types &amp; Grammar</h3>
+    <p class="bcard__sub">Values, coercion, and the rules</p>
+    <p class="bcard__blurb">Primitives, object values and the coercion system everyone loves to hate — the third pillar of the language.</p>
+    <ul class="chiprow">
+      <li class="chip">4 chapters</li>
+      <li class="chip">134 min</li>
+      <li class="chip">29,479 words</li>
+    </ul>
+    <div class="bcard__progress" data-book-progress="types-grammar" data-total="6">
+      <div class="pbar"><span class="pbar__fill" style="width:0%"></span></div>
+      <span class="pbar__text">0 / 6 read</span>
+    </div>
+    <span class="bcard__go">Read this book <b>→</b></span>
+  </div>
+</article></div>
+  <aside class="canceled">
+    <span class="label">Not written</span>
+    <ul><li><b>Sync &amp; Async</b> — canceled — read the 1st edition instead</li><li><b>ES.Next &amp; Beyond</b> — canceled — the language moves too fast for a book</li></ul>
+  </aside>
+</section>
+
+<section class="section section--ink" id="path">
+  <header class="section__head">
+    <h2 class="section__title">The Learning Path</h2>
+    <p class="section__note">The order matters more than the speed. Here's the route through the material.</p>
+  </header>
+  <ol class="path">
+    <li class="path__step reveal"><span class="path__n">00</span><div><h3>Read the Preface</h3><p>Ten minutes that explain why this series argues with the rest of the JS canon.</p><a class="tlink" href="preface.html">Preface →</a></div></li>
+    <li class="path__step reveal" style="--accent:#FFE500"><span class="path__n">01</span><div><h3>Get Started</h3><p>What JS actually is, a fast survey of the whole language, and the three pillars the rest of the series digs into.</p><a class="tlink" href="get-started/index.html">Get Started →</a></div></li><li class="path__step reveal" style="--accent:#4D5BFF"><span class="path__n">02</span><div><h3>Scope &amp; Closures</h3><p>Lexical scope, hoisting, the global scope, closure and the module pattern — the first pillar, in full depth.</p><a class="tlink" href="scope-closures/index.html">Scope &amp; Closures →</a></div></li><li class="path__step reveal" style="--accent:#FF4FA3"><span class="path__n">03</span><div><h3>Objects &amp; Classes</h3><p>How objects really work, what <code class="inline-code">class</code> is built on top of, and how <code class="inline-code">this</code> gets decided — the second pillar.</p><a class="tlink" href="objects-classes/index.html">Objects &amp; Classes →</a></div></li><li class="path__step reveal" style="--accent:#00D4A0"><span class="path__n">04</span><div><h3>Types &amp; Grammar</h3><p>Primitives, object values and the coercion system everyone loves to hate — the third pillar of the language.</p><a class="tlink" href="types-grammar/index.html">Types &amp; Grammar →</a></div></li>
+  </ol>
+  <div class="pillars">
+    <h3 class="pillars__title">Three pillars, one language</h3>
+    <div class="pillars__row">
+      <a class="pillar" href="scope-closures/index.html" data-tilt><span class="pillar__n">01</span><h4>Scope &amp; Closures</h4><p>Where variables live, how lookups resolve, and why closure is not magic.</p><span class="pillar__go">→</span></a><a class="pillar" href="objects-classes/index.html" data-tilt><span class="pillar__n">02</span><h4>Prototypes &amp; Objects</h4><p>Objects linked to objects, what <code>class</code> sits on top of, and how <code>this</code> is decided.</p><span class="pillar__go">→</span></a><a class="pillar" href="types-grammar/index.html" data-tilt><span class="pillar__n">03</span><h4>Types &amp; Coercion</h4><p>Values, primitives, and the conversion rules behind JS's most-memed behaviour.</p><span class="pillar__go">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <header class="section__head">
+    <h2 class="section__title">Built To Be Read</h2>
+    <p class="section__note">The features that make a 114,637-word series survivable.</p>
+  </header>
+  <div class="fgrid">
+    <article class="feat reveal"><span class="feat__icon" aria-hidden="true">⌕</span><h3>Search everything</h3><p>One index across every chapter. Headings rank first, so you land on the section, not the page.</p></article><article class="feat reveal"><span class="feat__icon" aria-hidden="true">◱</span><h3>Real table of contents</h3><p>Every chapter carries a live outline that tracks where you are as you scroll.</p></article><article class="feat reveal"><span class="feat__icon" aria-hidden="true">◉</span><h3>Progress that sticks</h3><p>Chapters mark themselves read at the end and resume where you stopped — stored locally, never uploaded.</p></article><article class="feat reveal"><span class="feat__icon" aria-hidden="true">⌘</span><h3>Keyboard-first</h3><p>Bracket keys turn pages, <kbd>c</kbd> opens contents, <kbd>m</kbd> marks read. Never touch the mouse.</p></article><article class="feat reveal"><span class="feat__icon" aria-hidden="true">❖</span><h3>Copy-ready code</h3><p>Every snippet is syntax-highlighted at build time with a one-click copy button.</p></article><article class="feat reveal"><span class="feat__icon" aria-hidden="true">◐</span><h3>Light and dark</h3><p>A paper mode for daylight and a high-contrast night mode, both honouring your system setting.</p></article>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta__inner">
+    <h2>Start at the beginning.</h2>
+    <p>Chapter 1 of <em>Get Started</em> asks the only question that matters: what <b>is</b> JavaScript?</p>
+    <a class="btn btn--lg btn--solid" href="get-started/ch1.html">Open Chapter 1 <b>→</b></a>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="assets/app.js" defer></script>
+
+<script type="module" src="assets/hero.js"></script>
+</body>
+</html>

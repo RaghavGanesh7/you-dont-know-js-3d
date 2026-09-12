@@ -1,0 +1,22 @@
+{
+  "name": "you-dont-know-js-3d",
+  "version": "1.0.0",
+  "description": "Brutalist 3D reading edition of You Don't Know JS Yet",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node build/build.mjs",
+    "serve": "node --run build && npx --yes serve docs",
+    "shots": "node .shots/shoot.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "marked": "^18.0.12",
+    "prismjs": "^1.30.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.10.0"
+  }
+}

@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primitive Behaviors — Types &amp; Grammar — YDKJS Yet</title>
+<meta name="description" content="Types &amp; Grammar: Primitive Behaviors. 34 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Primitive Behaviors — Types &amp; Grammar — YDKJS Yet">
+<meta property="og:description" content="Types &amp; Grammar: Primitive Behaviors. 34 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#00D4A0" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#00D4A0;--accent-ink:#111111"
+  data-chapter-id="types-grammar/ch2" data-book="types-grammar"
+  data-prev="ch1.html" data-next="ch3.html">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#00D4A0">
+        <span class="label">Book 04</span>
+        <b>Types &amp; Grammar</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="types-grammar/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="types-grammar/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">Primitive Values</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="types-grammar/ch2"><a href="ch2.html" class="is-current">
+  <span class="snav__n">02</span>
+  <span class="snav__t">Primitive Behaviors</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="types-grammar/ch3"><a href="ch3.html" class="">
+  <span class="snav__n">03</span>
+  <span class="snav__t">Object Values</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="types-grammar/ch4"><a href="ch4.html" class="">
+  <span class="snav__n">04</span>
+  <span class="snav__t">Coercing Values</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="types-grammar/thanks"><a href="thanks.html" class="">
+  <span class="snav__n">TY</span>
+  <span class="snav__t">Thank You</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Types &amp; Grammar</a></p>
+      <h1 class="page__title">Primitive Behaviors</h1>
+      <div class="page__meta">
+        <span class="chip">34 min read</span>
+        <span class="chip">7,453 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><aside class="callout callout--note" data-tag="NOTE"><p>Work in progress</p>
+</aside><p>So far, we&#39;ve explored seven built-in primitive value types in JS: <code class="inline-code">null</code>, <code class="inline-code">undefined</code>, <code class="inline-code">boolean</code>, <code class="inline-code">string</code>, <code class="inline-code">number</code>, <code class="inline-code">bigint</code>, and <code class="inline-code">symbol</code>.</p>
+<p>Chapter 1 was quite a lot to take in, much more involved than I bet most readers expected. If you&#39;re still catching your breath after reading all that, don&#39;t worry about taking a bit of a break before continuing on here!</p>
+<p>Once you&#39;re clear headed and ready to move on, let&#39;s dig into certain behaviors implied by value types for all their respective values. We&#39;ll take a careful and  closer look at all of these various behaviors.</p>
+<h2 id="primitive-immutability" class="prose-h prose-h2"><a class="prose-h__anchor" href="#primitive-immutability" aria-label="Link to this section">#</a>Primitive Immutability</h2>
+<p>All primitive values are immutable, meaning nothing in a JS program can reach into the contents of the value and modify it in any way.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myAge <span class="token operator">=</span> <span class="token number">42</span><span class="token punctuation">;</span>
+
+<span class="token comment">// later:</span>
+
+myAge <span class="token operator">=</span> <span class="token number">43</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>The <code class="inline-code">myAge = 43</code> statement doesn&#39;t change the value. It reassigns a different value <code class="inline-code">43</code> to <code class="inline-code">myAge</code>, completely replacing the previous value of <code class="inline-code">42</code>.</p>
+<p>New values are also created through various operations, but again these do not modify the original value:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">42</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>             <span class="token comment">// 43</span>
+
+<span class="token string">"Hello"</span> <span class="token operator">+</span> <span class="token string">"!"</span><span class="token punctuation">;</span>      <span class="token comment">// "Hello!"</span></code></pre>
+</figure>
+<p>The values <code class="inline-code">43</code> and <code class="inline-code">&quot;Hello!&quot;</code> are new, distinct values from the previous <code class="inline-code">42</code> and <code class="inline-code">&quot;Hello&quot;</code> values, respectively.</p>
+<p>Even a string value, which looks like merely an array of characters -- and array contents are typically mutable -- is immutable:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">greeting <span class="token operator">=</span> <span class="token string">"Hello."</span><span class="token punctuation">;</span>
+
+greeting<span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"!"</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>greeting<span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// Hello.</span></code></pre>
+</figure>
+<aside class="callout callout--warning" data-tag="WARNING"><p>In non-strict mode, assigning to a read-only property (like <code class="inline-code">greeting[5] = ..</code>) silently fails. In strict-mode, the disallowed assignment will throw an exception.</p>
+</aside><p>The nature of primitive values being immutable is not affected <em>in any way</em> by how the variable or object property holding the value is declared. For example, whether <code class="inline-code">const</code>, <code class="inline-code">let</code>, or <code class="inline-code">var</code> are used to declare the <code class="inline-code">greeting</code> variable above, the string value it holds is immutable.</p>
+<p><code class="inline-code">const</code> doesn&#39;t create immutable values, it declares variables that cannot be reassigned (aka, immutable assignments) -- see the &quot;Scope &amp; Closures&quot; title of this series for more information.</p>
+<p>A property on an object may be marked as read-only -- with the <code class="inline-code">writable: false</code> descriptor attribute, as discussed in the &quot;Objects &amp; Classes&quot; title of this series. But that still has no affect on the nature of the value, only on preventing the reassignment of the property.</p>
+<h3 id="primitives-with-properties" class="prose-h prose-h3"><a class="prose-h__anchor" href="#primitives-with-properties" aria-label="Link to this section">#</a>Primitives With Properties?</h3>
+<p>Additionally, properties <em>cannot</em> be added to any primitive values:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">greeting <span class="token operator">=</span> <span class="token string">"Hello."</span><span class="token punctuation">;</span>
+
+greeting<span class="token punctuation">.</span>isRendered <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+
+greeting<span class="token punctuation">.</span>isRendered<span class="token punctuation">;</span>        <span class="token comment">// undefined</span></code></pre>
+</figure>
+<p>This snippet looks like it&#39;s adding a property <code class="inline-code">isRendered</code> to the value in <code class="inline-code">greeting</code>, but this assignment silently fails (even in strict-mode).</p>
+<p>Property access is not allowed in any way on nullish primitive values <code class="inline-code">null</code> and <code class="inline-code">undefined</code>. But properties <em>can</em> be accessed on all other primitive values -- yes, that sounds counter-intuitive.</p>
+<p>For example, all string values have a read-only <code class="inline-code">length</code> property:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">greeting <span class="token operator">=</span> <span class="token string">"Hello."</span><span class="token punctuation">;</span>
+
+greeting<span class="token punctuation">.</span>length<span class="token punctuation">;</span>            <span class="token comment">// 6</span></code></pre>
+</figure>
+<p><code class="inline-code">length</code> can not be set, but it can be accesses, and it exposes the number of code-units stored in the value (see &quot;JS Character Encodings&quot; in Chapter 1), which often means the number of characters in the string.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Sort of. For most standard characters, that&#39;s true; one character is one code-point, which is one code-unit. However, as explained in Chapter 1, extended Unicode characters above code-point <code class="inline-code">65535</code> will be stored as two code-units (surrogate halves). Thus, for each such character, <code class="inline-code">length</code> will include <code class="inline-code">2</code> in its count, even though the character visually prints as one symbol.</p>
+</aside><p>Non-nullish primitive values also have a couple of standard built-in methods that can be accessed:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">greeting <span class="token operator">=</span> <span class="token string">"Hello."</span><span class="token punctuation">;</span>
+
+greeting<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// "Hello." &lt;-- redundant</span>
+greeting<span class="token punctuation">.</span><span class="token function">valueOf</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// "Hello."</span></code></pre>
+</figure>
+<p>Additionally, most of the primitive value-types define their own methods with specific behaviors inherent to that type. We&#39;ll cover these later in this chapter.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>As already briefly mentioned in Chapter 1, technically, these sorts of property/method accesses on primitive values are facilitated by an implicit coercive behavior called <em>auto-boxing</em>. We&#39;ll cover this in detail in &quot;Automatic Objects&quot; in Chapter 3.</p>
+</aside><h2 id="primitive-assignments" class="prose-h prose-h2"><a class="prose-h__anchor" href="#primitive-assignments" aria-label="Link to this section">#</a>Primitive Assignments</h2>
+<p>Any assignment of a primitive value from one variable/container to another is a <em>value-copy</em>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myAge <span class="token operator">=</span> <span class="token number">42</span><span class="token punctuation">;</span>
+
+yourAge <span class="token operator">=</span> myAge<span class="token punctuation">;</span>        <span class="token comment">// assigned by value-copy</span>
+
+myAge<span class="token punctuation">;</span>                  <span class="token comment">// 42</span>
+yourAge<span class="token punctuation">;</span>                <span class="token comment">// 42</span></code></pre>
+</figure>
+<p>Here, the <code class="inline-code">myAge</code> and <code class="inline-code">yourAge</code> variables each have their own copy of the number value <code class="inline-code">42</code>.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Inside the JS engine, it <em>may</em> be the case that only one <code class="inline-code">42</code> value exists in memory, and the engine points both <code class="inline-code">myAge</code> and <code class="inline-code">yourAge</code> variables at the shared value. Since primitive values are immutable, there&#39;s no danger in a JS engine doing so. But what&#39;s important to us as JS developers is, in our programs, <code class="inline-code">myAge</code> and <code class="inline-code">yourAge</code> act as if they have their own copy of that value, rather than sharing it.</p>
+</aside><p>If we later reassign <code class="inline-code">myAge</code> to <code class="inline-code">43</code> (when I have a birthday), it doesn&#39;t affect the <code class="inline-code">42</code> that&#39;s still assigned to <code class="inline-code">yourAge</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myAge<span class="token operator">++</span><span class="token punctuation">;</span>            <span class="token comment">// sort of like: myAge = myAge + 1</span>
+
+myAge<span class="token punctuation">;</span>              <span class="token comment">// 43</span>
+yourAge<span class="token punctuation">;</span>            <span class="token comment">// 42 &lt;-- unchanged</span></code></pre>
+</figure>
+<h2 id="string-behaviors" class="prose-h prose-h2"><a class="prose-h__anchor" href="#string-behaviors" aria-label="Link to this section">#</a>String Behaviors</h2>
+<p>String values have a number of specific behaviors that every JS developer should be aware of.</p>
+<h3 id="string-character-access" class="prose-h prose-h3"><a class="prose-h__anchor" href="#string-character-access" aria-label="Link to this section">#</a>String Character Access</h3>
+<p>Though strings are not actually arrays, JS allows <code class="inline-code">[ .. ]</code> array-style access of a character at a numeric (<code class="inline-code">0</code>-based) index:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">greeting <span class="token operator">=</span> <span class="token string">"Hello!"</span><span class="token punctuation">;</span>
+
+greeting<span class="token punctuation">[</span><span class="token number">4</span><span class="token punctuation">]</span><span class="token punctuation">;</span>            <span class="token comment">// "o"</span></code></pre>
+</figure>
+<p>If the value/expression between the <code class="inline-code">[ .. ]</code> doesn&#39;t resolve to a number, the value will be implicitly coerced to its whole/integer numeric representation (if possible).</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">greeting<span class="token punctuation">[</span><span class="token string">"4"</span><span class="token punctuation">]</span><span class="token punctuation">;</span>          <span class="token comment">// "o"</span></code></pre>
+</figure>
+<p>If the value/expression resolves to a number outside the integer range of <code class="inline-code">0</code> - <code class="inline-code">length - 1</code> (or <code class="inline-code">NaN</code>), or if it&#39;s not a <code class="inline-code">number</code> value-type, the access will instead be treated as a property access with the string equivalent property name. If the property access thus fails, the result is <code class="inline-code">undefined</code>.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>We&#39;ll cover coercion in-depth later in the book.</p>
+</aside><h3 id="character-iteration" class="prose-h prose-h3"><a class="prose-h__anchor" href="#character-iteration" aria-label="Link to this section">#</a>Character Iteration</h3>
+<p>Strings are not arrays, but they certainly mimic arrays closely in many ways. One such behavior is that, like arrays, strings are iterables. This means that the characters (code-units) of a string can be iterated individually:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> char <span class="token keyword">of</span> myName<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>char<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment">// K</span>
+<span class="token comment">// y</span>
+<span class="token comment">// l</span>
+<span class="token comment">// e</span>
+
+chars <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token operator">...</span>myName <span class="token punctuation">]</span><span class="token punctuation">;</span>
+chars<span class="token punctuation">;</span>
+<span class="token comment">// [ "K", "y", "l", "e" ]</span></code></pre>
+</figure>
+<p>Values, such as strings and arrays, are iterables (via <code class="inline-code">...</code>, <code class="inline-code">for..of</code>, and <code class="inline-code">Array.from(..)</code>), if they expose an iterator-producing method at the special symbol property location <code class="inline-code">Symbol.iterator</code> (see &quot;Well-Known Symbols&quot; in Chapter 1):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+it <span class="token operator">=</span> myName<span class="token punctuation">[</span>Symbol<span class="token punctuation">.</span>iterator<span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+it<span class="token punctuation">.</span><span class="token function">next</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// { value: "K", done: false }</span>
+it<span class="token punctuation">.</span><span class="token function">next</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// { value: "y", done: false }</span>
+it<span class="token punctuation">.</span><span class="token function">next</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// { value: "l", done: false }</span>
+it<span class="token punctuation">.</span><span class="token function">next</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// { value: "e", done: false }</span>
+it<span class="token punctuation">.</span><span class="token function">next</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// { value: undefined, done: true }</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>The specifics of the iterator protocol, including the fact that the <code class="inline-code">{ value: &quot;e&quot; .. }</code> result still shows <code class="inline-code">done: false</code>, are covered in detail in the &quot;Sync &amp; Async&quot; title of this series.</p>
+</aside><h3 id="length-computation" class="prose-h prose-h3"><a class="prose-h__anchor" href="#length-computation" aria-label="Link to this section">#</a>Length Computation</h3>
+<p>As mentioned in Chapter 1, string values have a <code class="inline-code">length</code> property that automatically exposes the length of the string; this property can only be accessed; attempts to set it are silently ignored.</p>
+<p>The reported <code class="inline-code">length</code> value somewhat corresponds to the number of characters in the string (actually, code-units), but as we saw in Chapter 1, it&#39;s more complex when Unicode characters are involved.</p>
+<p>Most people visually distinguish symbols as separate characters; this notion of an independent visual symbol is referred to as a <em>grapheme</em>, or a <em>grapheme cluster</em>. So when counting the &quot;length&quot; of a string, we typically mean that we&#39;re counting the number of graphemes.</p>
+<p>But that&#39;s not how the computer deals with characters.</p>
+<p>In JS, each <em>character</em> is a code-unit (16 bits), with a code-point value at or below <code class="inline-code">65535</code>. The <code class="inline-code">length</code> property of a string always counts the number of code-units in the string value, not code-points. A code-unit might represent a single character by itself, or it may be part of a surrogate pair, or it may be combined with an adjacent <em>combining</em> symbol, or part of a grapheme cluster. As such, <code class="inline-code">length</code> doesn&#39;t match the typical notion of counting visual characters/graphemes.</p>
+<p>To get closer to an expected/intuitive <em>grapheme length</em> for a string, the string value first needs to be normalized with <code class="inline-code">normalize(&quot;NFC&quot;)</code> (see &quot;Normalizing Unicode&quot; in Chapter 1) to produce any <em>composed</em> code-units (where possible), in case any characters were originally stored <em>decomposed</em> as separate code-units.</p>
+<p>For example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">favoriteItem <span class="token operator">=</span> <span class="token string">"teléfono"</span><span class="token punctuation">;</span>
+favoriteItem<span class="token punctuation">.</span>length<span class="token punctuation">;</span>            <span class="token comment">// 9 -- uh oh!</span>
+
+favoriteItem <span class="token operator">=</span> favoriteItem<span class="token punctuation">.</span><span class="token function">normalize</span><span class="token punctuation">(</span><span class="token string">"NFC"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+favoriteItem<span class="token punctuation">.</span>length<span class="token punctuation">;</span>            <span class="token comment">// 8 -- phew!</span></code></pre>
+</figure>
+<p>Unfortunately, as we saw in Chapter 1, we&#39;ll still have the possibility of characters of code-point greater the <code class="inline-code">65535</code>, and thus needing a surrogate pair to be represented. Such characters will count double in the <code class="inline-code">length</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// "☎" === "\u260E"</span>
+oldTelephone <span class="token operator">=</span> <span class="token string">"☎"</span><span class="token punctuation">;</span>
+oldTelephone<span class="token punctuation">.</span>length<span class="token punctuation">;</span>            <span class="token comment">// 1</span>
+
+<span class="token comment">// "📱" === "\u{1F4F1}" === "\uD83D\uDCF1"</span>
+cellphone <span class="token operator">=</span> <span class="token string">"📱"</span><span class="token punctuation">;</span>
+cellphone<span class="token punctuation">.</span>length<span class="token punctuation">;</span>               <span class="token comment">// 2 -- oops!</span></code></pre>
+</figure>
+<p>So what do we do?</p>
+<p>One fix is to use character iteration (via <code class="inline-code">...</code> operator) as we saw in the previous section, since it automatically returns each combined character from a surrogate pair:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">cellphone <span class="token operator">=</span> <span class="token string">"📱"</span><span class="token punctuation">;</span>
+cellphone<span class="token punctuation">.</span>length<span class="token punctuation">;</span>               <span class="token comment">// 2 -- oops!</span>
+<span class="token punctuation">[</span> <span class="token operator">...</span>cellphone <span class="token punctuation">]</span><span class="token punctuation">.</span>length<span class="token punctuation">;</span>        <span class="token comment">// 1 -- phew!</span></code></pre>
+</figure>
+<p>But, unfortunately, grapheme clusters (as explained in Chapter 1) throw yet another wrench into a string&#39;s length computation. For example, if we take the thumbs down emoji (<code class="inline-code">&quot;\u{1F44E}&quot;</code> and add to it the skin-tone modifier for medium-dark skin (<code class="inline-code">&quot;\u{1F3FE}&quot;</code>), we get:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// "👎🏾" = "\u{1F44E}\u{1F3FE}"</span>
+thumbsDown <span class="token operator">=</span> <span class="token string">"👎🏾"</span><span class="token punctuation">;</span>
+
+thumbsDown<span class="token punctuation">.</span>length<span class="token punctuation">;</span>              <span class="token comment">// 4 -- oops!</span>
+<span class="token punctuation">[</span> <span class="token operator">...</span>thumbsDown <span class="token punctuation">]</span><span class="token punctuation">.</span>length<span class="token punctuation">;</span>       <span class="token comment">// 2 -- oops!</span></code></pre>
+</figure>
+<p>As you can see, these are two distinct code-points (not a surrogate pair) that, by virtue of their ordering and adjacency, cause the computer&#39;s Unicode rendering to draw the thumbs-down symbol but with a darker skin tone than its default. The computed string length is thus <code class="inline-code">2</code>.</p>
+<p>It would take replicating most of a platform&#39;s complex Unicode rendering logic to be able to recognize such clusters of code-points as a single &quot;character&quot; for length-counting sake. There are libraries that purport to do so, but they&#39;re not necessarily perfect, and they come at a hefty cost in terms of extra code.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>As a Twitter user, you might expect to be able to put 280 thumbs-down emojis into a single tweet, since it looks like a single character. Twitter counts the <code class="inline-code">&quot;👎&quot;</code> (default thumbs-down), the <code class="inline-code">&quot;👎🏾&quot;</code> (medium-dark-skintone thumbs-down), and even the <code class="inline-code">&quot;👩‍👩‍👦‍👦&quot;</code> (family emoji grapheme cluster) all as 2 characters each, even though their respective string lengths (from JS&#39;s perspective) are <code class="inline-code">2</code>, <code class="inline-code">4</code>, and <code class="inline-code">7</code>; thus, you can only fit half the number of emojis (140 instead of 280) in a tweet. In fact, Twitter implemented this change in 2018 to specifically level the counting of all Unicode characters, at 2 characters per symbol. [^TwitterUnicode] That was a welcomed change for Twitter users, especially those who want to use emoji characters that are most representative of intended gender, skintone, etc. Still, it <em>is</em> curious that Twitter chose to count all Unicode/emoji symbols as 2 characters each, instead of the more intuitive 1 character (grapheme) each.</p>
+</aside><p>Counting the <em>length</em> of a string to match our human intuitions is a remarkably challenging task, perhaps more of an art than a science. We can get acceptable approximations in many cases, but there&#39;s plenty of other cases that may confound our programs.</p>
+<h3 id="internationalization-i18n-and-localization-l10n" class="prose-h prose-h3"><a class="prose-h__anchor" href="#internationalization-i18n-and-localization-l10n" aria-label="Link to this section">#</a>Internationalization (i18n) and Localization (l10n)</h3>
+<p>To serve the growing need for JS programs to operate as expected in any international language/culture context, the ECMAScript committee also publishes the ECMAScript Internationalization API. [^INTLAPI]</p>
+<p>A JS program defaults to a locale/language according to the environment running the program (web browser page, Node instance, etc). The in-effect locale affects sorting (and value comparisons), formatting, and several other assumed behaviors. Such altered behaviors are perhaps a bit more obvious with strings, but they can also be seen with numbers (and dates!).</p>
+<p>But string characters also can have language/locale information embedded in them, which takes precedence over the environment default. If the string character is ambiguous/shared in terms of its language/locale (such as <code class="inline-code">&quot;a&quot;</code>), the default environment setting is used.</p>
+<p>Depending on the contents of the string, it may be interpreted as being ordered from left-to-right (LTR) or right-to-left (RTL). As such, many of the string methods we&#39;ll cover later use logical descriptors in their names, like &quot;start&quot;, &quot;end&quot;, &quot;begin&quot;, &quot;end&quot;, and &quot;last&quot;, rather than directional terms like &quot;left&quot; and &quot;right&quot;.</p>
+<p>For example, Hebrew and Arabic are both common RTL languages:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">hebrewHello <span class="token operator">=</span> <span class="token string">"\u{5e9}\u{5dc}\u{5d5}\u{5dd}"</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>hebrewHello<span class="token punctuation">)</span><span class="token punctuation">;</span>                       <span class="token comment">// שלום</span></code></pre>
+</figure>
+<p>Notice that the first listed character in the string literal (<code class="inline-code">&quot;\u{5e9}&quot;</code>) is actually the right-most character when the string is rendered?</p>
+<p>Even though Hebrew is an RTL language, you don&#39;t actually type the characters in the string literal in reversed (RTL) order the way they should be rendered. You enter the characters in logical order, where position <code class="inline-code">0</code> is the first character, position <code class="inline-code">1</code> is the second character, etc. The rendering layer is where RTL characters are reversed to be shown in their correct order.</p>
+<p>That also means that if you access <code class="inline-code">hebrewHello[0]</code> (or <code class="inline-code">hebrewHello.charAt(0)</code>) -- to get the character as position <code class="inline-code">0</code> -- you get <code class="inline-code">&quot;ש&quot;</code> because that&#39;s logically the first character of the string, not <code class="inline-code">&quot;ם&quot;</code> (logically the last character of the string). Index-positional access follows the logical position, not the rendered position.</p>
+<p>Here&#39;s the same example in another RTL language, Arabic:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">arabicHello <span class="token operator">=</span> <span class="token string">"\u{631}\u{62d}\u{628}\u{627}"</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>arabicHello<span class="token punctuation">)</span><span class="token punctuation">;</span>                       <span class="token comment">// رحبا</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>arabicHello<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                    <span class="token comment">// ر</span></code></pre>
+</figure>
+<p>JS programs can force a specific language/locale, using various <code class="inline-code">Intl</code> APIs such as <code class="inline-code">Intl.Collator</code>: [^INTLCollator]</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">germanStringSorter <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Intl<span class="token punctuation">.</span>Collator</span><span class="token punctuation">(</span><span class="token string">"de"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+listOfGermanWords <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token comment">/* .. */</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+germanStringSorter<span class="token punctuation">.</span><span class="token function">compare</span><span class="token punctuation">(</span><span class="token string">"Hallo"</span><span class="token punctuation">,</span><span class="token string">"Welt"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// -1 (or negative number)</span>
+
+<span class="token comment">// examples adapted from MDN:</span>
+<span class="token comment">//</span>
+germanStringSorter<span class="token punctuation">.</span><span class="token function">compare</span><span class="token punctuation">(</span><span class="token string">"Z"</span><span class="token punctuation">,</span><span class="token string">"z"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// 1 (or positive number)</span>
+
+caseFirstSorter <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Intl<span class="token punctuation">.</span>Collator</span><span class="token punctuation">(</span><span class="token string">"de"</span><span class="token punctuation">,</span><span class="token punctuation">{</span> <span class="token literal-property property">caseFirst</span><span class="token operator">:</span> <span class="token string">"upper"</span><span class="token punctuation">,</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+caseFirstSorter<span class="token punctuation">.</span><span class="token function">compare</span><span class="token punctuation">(</span><span class="token string">"Z"</span><span class="token punctuation">,</span><span class="token string">"z"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// -1 (or negative number)</span></code></pre>
+</figure>
+<p>Multiple-word strings can be segmented using <code class="inline-code">Intl.Segmenter</code>: [^INTLSegmenter]</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">arabicHelloWorld <span class="token operator">=</span> <span class="token string">"\u{645}\u{631}\u{62d}\u{628}\u{627} \
+\u{628}\u{627}\u{644}\u{639}\u{627}\u{644}\u{645}"</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>arabicHelloWorld<span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// مرحبا بالعالم</span>
+
+arabicSegmenter <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Intl<span class="token punctuation">.</span>Segmenter</span><span class="token punctuation">(</span><span class="token string">"ar"</span><span class="token punctuation">,</span><span class="token punctuation">{</span> <span class="token literal-property property">granularity</span><span class="token operator">:</span> <span class="token string">"word"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span>
+    <span class="token keyword">let</span> <span class="token punctuation">{</span> <span class="token literal-property property">segment</span><span class="token operator">:</span> word<span class="token punctuation">,</span> isWordLike <span class="token punctuation">}</span> <span class="token keyword">of</span>
+    arabicSegmenter<span class="token punctuation">.</span><span class="token function">segment</span><span class="token punctuation">(</span>arabicHelloWorld<span class="token punctuation">)</span>
+<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>isWordLike<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>word<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token comment">// مرحبا</span>
+<span class="token comment">//لعالم</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>The <code class="inline-code">segment(..)</code> method (from instances of<code class="inline-code">Intl.Segmenter</code>) returns a standard JS iterator, which the <code class="inline-code">for..of</code> loop here consumes. More on iteration protocols in the &quot;Sync &amp; Async&quot; title of this series.</p>
+</aside><h3 id="string-comparison" class="prose-h prose-h3"><a class="prose-h__anchor" href="#string-comparison" aria-label="Link to this section">#</a>String Comparison</h3>
+<p>String values can be compared (for both equality and relational ordering) to other string values, using various built-in operators. It&#39;s important to keep in mind that such comparisons are sensitive to the actual string contents, including especially the underlying code-points from non-BPM Unicode characters.</p>
+<p>Both equality and relational comparison are case-sensitive, for any characters where uppercase and lowercase are well-defined. To make case-insensitive comparisons, normalize the casing of both values first (with <code class="inline-code">toUpperCase()</code> or <code class="inline-code">toLowerCase()</code>).</p>
+<h4 id="string-equality" class="prose-h prose-h4"><a class="prose-h__anchor" href="#string-equality" aria-label="Link to this section">#</a>String Equality</h4>
+<p>The <code class="inline-code">===</code> and <code class="inline-code">==</code> operators (along with their negated counterparts <code class="inline-code">!==</code> and <code class="inline-code">!=</code>, respectively) are the most common way equality comparisons are made for primitive values, including string values:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token string">"my name"</span> <span class="token operator">===</span> <span class="token string">"my n\x61me"</span><span class="token punctuation">;</span>               <span class="token comment">// true</span>
+
+<span class="token string">"my name"</span> <span class="token operator">!==</span> String<span class="token punctuation">.</span>raw<span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">my n\x61me</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>     <span class="token comment">// true</span></code></pre>
+</figure>
+<p>The <code class="inline-code">===</code> operator[^StrictEquality] -- often referred to as &quot;strict equality&quot; -- first checks to see if the types match, and if not, returns <code class="inline-code">false</code> right away. If the types match, then it checks to see if the values are the same; for strings, this is a per-code-unit comparison, from start to end.</p>
+<p>Despite the &quot;strict&quot; naming, there are nuances to <code class="inline-code">===</code> (such as <code class="inline-code">-0</code> and <code class="inline-code">NaN</code> handling), but we&#39;ll cover those later.</p>
+<h5 id="coercive-equality" class="prose-h prose-h5"><a class="prose-h__anchor" href="#coercive-equality" aria-label="Link to this section">#</a>Coercive Equality</h5>
+<p>By contrast, the <code class="inline-code">==</code> operator[^LooseEquality] -- often referred to as &quot;loose equality&quot; -- performs <em>coercive equality</em>: if the value-types of the two operands do not match, <code class="inline-code">==</code> first coerces one or both operands until the value-types <em>do</em> match, and then it hands off the comparison internally to <code class="inline-code">===</code>.</p>
+<p>Coercion is an extremely important topic -- it&#39;s an inherent part of the JS types system, one of the language&#39;s 3 pillars -- but we&#39;re only going to briefly introduce it here in this chapter, and revisit it in detail later.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>You may have heard the oft-quoted, but nevertheless inaccurate, explanation that the difference between <code class="inline-code">==</code> and <code class="inline-code">===</code> is that <code class="inline-code">==</code> compares the values while <code class="inline-code">==</code> compares both the values and the types. Not true, and you can read the spec yourself to verify -- both <code class="inline-code">isStrictlyEqual(..)</code> and <code class="inline-code">isLooselyEqual(..)</code> specification algorithms are linked as footnotes in the preceding paragraphs. To summarize, though: both <code class="inline-code">==</code> and <code class="inline-code">===</code> are aware of and sensitive to the types of the operands. If the operand types are the same, both operators do literally the exact same thing; if the types differ, <code class="inline-code">==</code> forces coercion until the types match, whereas <code class="inline-code">===</code> returns <code class="inline-code">false</code> immediately.</p>
+</aside><p>It&#39;s extremely common for developers to assert that the <code class="inline-code">==</code> operator is confusing and too hard to use without surprises (thus the near universal preference for <code class="inline-code">===</code>). I think that&#39;s totally bogus, and in fact, JS developers should be defaulting to <code class="inline-code">==</code> (and avoiding <code class="inline-code">===</code> if possible). But we need a lot more discussion to back such a controversial statement; hold onto your objections until we revisit it later.</p>
+<p>For now, to gain some intuition about the coercive nature of <code class="inline-code">==</code>, the most illuminating observation is that if the types don&#39;t match, <code class="inline-code">==</code> <em>prefers</em> numeric comparison. That means it will attempt to convert both operands to numbers, and then perform the equality check (the same as <code class="inline-code">===</code>).</p>
+<p>So, as it relates to our present discussion, actual string equality can <em>only be</em> checked if both operands are already strings:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// actual string equality check (via === internally):</span>
+<span class="token string">"42"</span> <span class="token operator">==</span> <span class="token string">"42"</span><span class="token punctuation">;</span>           <span class="token comment">// true</span></code></pre>
+</figure>
+<p><code class="inline-code">==</code> does not really perform string equality checks itself. If the operand value-types are both strings, <code class="inline-code">==</code> just hands off the comparison to <code class="inline-code">===</code>. If they&#39;re not both strings, the coercive steps in <code class="inline-code">==</code> will reduce the comparison matching to numeric instead of string:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// numeric (not string!) equality check:</span>
+<span class="token number">42</span> <span class="token operator">==</span> <span class="token string">"42"</span><span class="token punctuation">;</span>             <span class="token comment">// true</span></code></pre>
+</figure>
+<p>We&#39;ll cover numeric equality later in this chapter.</p>
+<h5 id="really-strict-equality" class="prose-h prose-h5"><a class="prose-h__anchor" href="#really-strict-equality" aria-label="Link to this section">#</a><em>Really</em> Strict Equality</h5>
+<p>In addition to <code class="inline-code">==</code> and <code class="inline-code">===</code>, JS provides the <code class="inline-code">Object.is(..)</code> utility, which returns <code class="inline-code">true</code> if both arguments are <em>exactly identical</em>, and <code class="inline-code">false</code> otherwise (no exceptions or nuances):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">Object<span class="token punctuation">.</span><span class="token function">is</span><span class="token punctuation">(</span><span class="token string">"42"</span><span class="token punctuation">,</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">;</span>             <span class="token comment">// false</span>
+
+Object<span class="token punctuation">.</span><span class="token function">is</span><span class="token punctuation">(</span><span class="token string">"42"</span><span class="token punctuation">,</span><span class="token string">"\x34\x32"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// true</span></code></pre>
+</figure>
+<p>Since <code class="inline-code">===</code> adds a <code class="inline-code">=</code> onto the end of <code class="inline-code">==</code> to make it more strict in behavior, I kind of half-joke that the <code class="inline-code">Object.is(..)</code> utility is like a <code class="inline-code">====</code> (a fourth <code class="inline-code">=</code> added) operator, for the really-truly-strict-no-exceptions kind of equality checking!</p>
+<p>That said, <code class="inline-code">===</code> (and <code class="inline-code">==</code> by virtue of its internal delegation to <code class="inline-code">===</code>) are <em>extremely predictable</em>, with no weird exceptions, when it comes to comparing two actually-already-string values. I strongly recommend using <code class="inline-code">==</code> for such checks (or <code class="inline-code">===</code>), and reserve <code class="inline-code">Object.is(..)</code> for the corner cases (which are numeric).</p>
+<h4 id="string-relational-comparisons" class="prose-h prose-h4"><a class="prose-h__anchor" href="#string-relational-comparisons" aria-label="Link to this section">#</a>String Relational Comparisons</h4>
+<p>In addition to equality checks between strings, JS supports relational comparisons between primitive values, like strings: <code class="inline-code">&lt;</code>, <code class="inline-code">&lt;=</code>, <code class="inline-code">&gt;</code>, and <code class="inline-code">&gt;=</code>.</p>
+<p>The <code class="inline-code">&lt;</code> (less-than) and <code class="inline-code">&gt;</code> (greater-than) operations compare two string values lexicographically -- like you would sort words in a dictionary -- and should thus be fairly self explanatory:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token string">"hello"</span> <span class="token operator">&lt;</span> <span class="token string">"world"</span><span class="token punctuation">;</span>          <span class="token comment">// true</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>As mentioned earlier, the running JS program has a default locale, and these operators compare according to that locale.</p>
+</aside><p>Like <code class="inline-code">==</code>, the <code class="inline-code">&lt;</code> and <code class="inline-code">&gt;</code> operators are numerically coercive. Any non-number values are coerced to numbers. So the only way to do a relational comparison with strings is to ensure both operands are already string values.</p>
+<p>Perhaps somewhat surprisingly, the <code class="inline-code">&lt;</code> and <code class="inline-code">&gt;</code> have no strict-comparison equivalent, the way <code class="inline-code">===</code> avoids the coercion of <code class="inline-code">==</code>. These operators are always coercive (when the types don&#39;t match), and there&#39;s no way in JS to avoid that.</p>
+<p>So what happens when both values are <em>numeric-looking</em> strings?</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token string">"100"</span> <span class="token operator">&lt;</span> <span class="token string">"11"</span><span class="token punctuation">;</span>               <span class="token comment">// true</span></code></pre>
+</figure>
+<p>Numerically, of course, <code class="inline-code">100</code> should <em>not be</em> less than <code class="inline-code">11</code>.</p>
+<p>But relational comparisons between two strings use the lexicographic ordering. So the second <code class="inline-code">&quot;0&quot;</code> character (in <code class="inline-code">&quot;100&quot;</code>) is less than the second <code class="inline-code">&quot;1&quot;</code> (in <code class="inline-code">&quot;11&quot;</code>), and thus <code class="inline-code">&quot;100&quot;</code> would be sorted in a <em>dictionary</em> before <code class="inline-code">&quot;11&quot;</code>. The relational operators only coerce to numbers if the operand types are not already strings.</p>
+<p>The <code class="inline-code">&lt;=</code> (less-than-or-equal) and <code class="inline-code">&gt;=</code> (greater-than-or-equal) operators are effectively a shorthand for a compound check.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token string">"hello"</span> <span class="token operator">&lt;=</span> <span class="token string">"hello"</span><span class="token punctuation">;</span>                             <span class="token comment">// true</span>
+<span class="token punctuation">(</span><span class="token string">"hello"</span> <span class="token operator">&lt;</span> <span class="token string">"hello"</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token punctuation">(</span><span class="token string">"hello"</span> <span class="token operator">==</span> <span class="token string">"hello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// true</span>
+
+<span class="token string">"hello"</span> <span class="token operator">>=</span> <span class="token string">"hello"</span><span class="token punctuation">;</span>                             <span class="token comment">// true</span>
+<span class="token punctuation">(</span><span class="token string">"hello"</span> <span class="token operator">></span> <span class="token string">"hello"</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token punctuation">(</span><span class="token string">"hello"</span> <span class="token operator">==</span> <span class="token string">"hello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// true</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>Here&#39;s an interesting bit of specification nuance: JS doesn&#39;t actually define the underlying greater-than (for <code class="inline-code">&gt;</code>) or greater-than-or-equal (for <code class="inline-code">&gt;=</code>) operations. Instead, it defines them by reversing the arguments to their <em>less-than</em> complement counterparts. So <code class="inline-code">x &gt; y</code> is treated by JS essentially as <code class="inline-code">y &lt;= x</code>, and <code class="inline-code">x &gt;= y</code> is treated by JS essentially as <code class="inline-code">y &lt; x</code>. So JS only needs to specify how <code class="inline-code">&lt;</code> and <code class="inline-code">==</code> work, and thus gets <code class="inline-code">&gt;</code> and <code class="inline-code">&gt;=</code> for free!</p>
+</aside><h5 id="locale-aware-relational-comparisons" class="prose-h prose-h5"><a class="prose-h__anchor" href="#locale-aware-relational-comparisons" aria-label="Link to this section">#</a>Locale-Aware Relational Comparisons</h5>
+<p>As I mentioned a moment ago, the relational operators assume and use the current in-effect locale. However, it can sometimes be useful to force a specific locale for comparisons (such as when sorting a list of strings).</p>
+<p>JS provides the method <code class="inline-code">localCompare(..)</code> on JS strings for this purpose:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token string">"hello"</span><span class="token punctuation">.</span><span class="token function">localeCompare</span><span class="token punctuation">(</span><span class="token string">"world"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// -1 (or negative number)</span>
+
+<span class="token string">"world"</span><span class="token punctuation">.</span><span class="token function">localeCompare</span><span class="token punctuation">(</span><span class="token string">"hello"</span><span class="token punctuation">,</span><span class="token string">"en"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// 1 (or positive number)</span>
+
+<span class="token string">"hello"</span><span class="token punctuation">.</span><span class="token function">localeCompare</span><span class="token punctuation">(</span><span class="token string">"hello"</span><span class="token punctuation">,</span><span class="token string">"en"</span><span class="token punctuation">,</span><span class="token punctuation">{</span> <span class="token literal-property property">ignorePunctuation</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// 0</span>
+
+<span class="token comment">// examples from MDN:</span>
+<span class="token comment">//</span>
+<span class="token comment">// in German, ä sorts before z</span>
+<span class="token string">"ä"</span><span class="token punctuation">.</span><span class="token function">localeCompare</span><span class="token punctuation">(</span><span class="token string">"z"</span><span class="token punctuation">,</span><span class="token string">"de"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// -1 (or negative number) // a negative value</span>
+
+<span class="token comment">// in Swedish, ä sorts after z</span>
+<span class="token string">"ä"</span><span class="token punctuation">.</span><span class="token function">localeCompare</span><span class="token punctuation">(</span><span class="token string">"z"</span><span class="token punctuation">,</span><span class="token string">"sv"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// 1 (or positive number)</span></code></pre>
+</figure>
+<p>The optional second and third arguments to <code class="inline-code">localeCompare(..)</code> control which locale to use, via the <code class="inline-code">Intl.Collator</code> API[^INTLCollatorApi], as covered earlier.</p>
+<p>You might use <code class="inline-code">localeCompare(..)</code> when sorting an array of strings:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">studentNames <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token string">"Lisa"</span><span class="token punctuation">,</span>
+    <span class="token string">"Kyle"</span><span class="token punctuation">,</span>
+    <span class="token string">"Jason"</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Array::sort() mutates the array in place</span>
+studentNames<span class="token punctuation">.</span><span class="token function">sort</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">alphabetizeNames</span><span class="token punctuation">(</span><span class="token parameter">name1<span class="token punctuation">,</span>name2</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token keyword">return</span> name1<span class="token punctuation">.</span><span class="token function">localeCompare</span><span class="token punctuation">(</span>name2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+studentNames<span class="token punctuation">;</span>
+<span class="token comment">// [ "Jason", "Kyle", "Lisa" ]</span></code></pre>
+</figure>
+<p>But as discussed earlier, a more straightforward way (and slightly more performant when sorting many strings) is using <code class="inline-code">Intl.Collator</code> directly:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">studentNames <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token string">"Lisa"</span><span class="token punctuation">,</span>
+    <span class="token string">"Kyle"</span><span class="token punctuation">,</span>
+    <span class="token string">"Jason"</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+nameSorter <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Intl<span class="token punctuation">.</span>Collator</span><span class="token punctuation">(</span><span class="token string">"en"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Array::sort() mutates the array in place</span>
+studentNames<span class="token punctuation">.</span><span class="token function">sort</span><span class="token punctuation">(</span>nameSorter<span class="token punctuation">.</span>compare<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+studentNames<span class="token punctuation">;</span>
+<span class="token comment">// [ "Jason", "Kyle", "Lisa" ]</span></code></pre>
+</figure>
+<h3 id="string-concatenation" class="prose-h prose-h3"><a class="prose-h__anchor" href="#string-concatenation" aria-label="Link to this section">#</a>String Concatenation</h3>
+<p>Two or more string values can be concatenated (combined) into a new string value, using the <code class="inline-code">+</code> operator:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">greeting <span class="token operator">=</span> <span class="token string">"Hello, "</span> <span class="token operator">+</span> <span class="token string">"Kyle!"</span><span class="token punctuation">;</span>
+
+greeting<span class="token punctuation">;</span>               <span class="token comment">// Hello, Kyle!</span></code></pre>
+</figure>
+<p>The <code class="inline-code">+</code> operator will act as a string concatenation if either of the two operands (values on left or right sides of the operator) are already a string (even an empty string <code class="inline-code">&quot;&quot;</code>).</p>
+<p>If one operand is a string and the other is not, the one that&#39;s not a string will be coerced to its string representation for the purposes of the concatenation:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">userCount <span class="token operator">=</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+status <span class="token operator">=</span> <span class="token string">"There are "</span> <span class="token operator">+</span> userCount <span class="token operator">+</span> <span class="token string">" users online"</span><span class="token punctuation">;</span>
+
+status<span class="token punctuation">;</span>         <span class="token comment">// There are 7 users online</span></code></pre>
+</figure>
+<p>String concatenation of this sort is essentially interpolation of data into the string, which is the main purpose of template literals (see Chapter 1). So the following code will have the same outcome but is generally considered to be the more preferred approach:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">userCount <span class="token operator">=</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+status <span class="token operator">=</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">There are </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>userCount<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> users online</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+
+status<span class="token punctuation">;</span>         <span class="token comment">// There are 7 users online</span></code></pre>
+</figure>
+<p>Other options for string concatenation include <code class="inline-code">&quot;one&quot;.concat(&quot;two&quot;,&quot;three&quot;)</code> and <code class="inline-code">[ &quot;one&quot;, &quot;two&quot;, &quot;three&quot; ].join(&quot;&quot;)</code>, but these kinds of approaches are only preferable when the number of strings to concatenate is dependent on runtime conditions/computation. If the string has a fixed/known set of content, as above, template literals are the better option.</p>
+<h3 id="string-value-methods" class="prose-h prose-h3"><a class="prose-h__anchor" href="#string-value-methods" aria-label="Link to this section">#</a>String Value Methods</h3>
+<p>String values provide a whole slew of additional string-specific methods (as properties):</p>
+<ul>
+<li><p><code class="inline-code">charAt(..)</code>: produces a new string value at the numeric index, similar to <code class="inline-code">[ .. ]</code>; unlike <code class="inline-code">[ .. ]</code>, the result is always a string, either the character at position <code class="inline-code">0</code> (if a valid number outside the indices range), or the empty string <code class="inline-code">&quot;&quot;</code> (if missing/invalid index)</p>
+</li>
+<li><p><code class="inline-code">at(..)</code> is similar to <code class="inline-code">charAt(..)</code>, but negative indices count backwards from the end of the string</p>
+</li>
+<li><p><code class="inline-code">charCodeAt(..)</code>: returns the numeric code-unit (see &quot;JS Character Encodings&quot; in Chapter 1) at the specified index</p>
+</li>
+<li><p><code class="inline-code">codePointAt(..)</code>: returns the whole code-point starting at the specified index; if a surrogate pair is found there, the whole character (code-point) s returned</p>
+</li>
+<li><p><code class="inline-code">substr(..)</code> / <code class="inline-code">substring(..)</code> / <code class="inline-code">slice(..)</code>: produces a new string value that represents a range of characters from the original string; these differ in how the range&#39;s start/end indices are specified or determined</p>
+</li>
+<li><p><code class="inline-code">toUpperCase()</code>: produces a new string value that&#39;s all uppercase characters</p>
+</li>
+<li><p><code class="inline-code">toLowerCase()</code>: produces a new string value that&#39;s all lowercase characters</p>
+</li>
+<li><p><code class="inline-code">toLocaleUpperCase()</code> / <code class="inline-code">toLocaleLowerCase()</code>: uses locale mappings for uppercase or lowercase operations</p>
+</li>
+<li><p><code class="inline-code">concat(..)</code>: produces a new string value that&#39;s the concatenation of the original string and all of the string value arguments passed in</p>
+</li>
+<li><p><code class="inline-code">indexOf(..)</code>: searches for a string value argument in the original string, optionally starting from the position specified in the second argument; returns the <code class="inline-code">0</code>-based index position if found, or <code class="inline-code">-1</code> if not found</p>
+</li>
+<li><p><code class="inline-code">lastIndexOf(..)</code>: like <code class="inline-code">indexOf(..)</code> but, from the end of the string (right in LTR locales, left in RTL locales)</p>
+</li>
+<li><p><code class="inline-code">includes(..)</code>: similar to <code class="inline-code">indexOf(..)</code> but returns a boolean result</p>
+</li>
+<li><p><code class="inline-code">search(..)</code>: similar to <code class="inline-code">indexOf(..)</code> but with a regular-expression matching as specified</p>
+</li>
+<li><p><code class="inline-code">trimStart()</code> / <code class="inline-code">trimEnd()</code> / <code class="inline-code">trim()</code>: produces a new string value with whitespace trimmed from the start of the string (left in LTR locales, right in RTL locales), or the end of the string (right in LTR locales, left in RTL locales), or both</p>
+</li>
+<li><p><code class="inline-code">repeat(..)</code>: produces a new string with the original string value repeated the specified number of times</p>
+</li>
+<li><p><code class="inline-code">split(..)</code>: produces an array of string values as split at the specified string or regular-expression boundaries</p>
+</li>
+<li><p><code class="inline-code">padStart(..)</code> / <code class="inline-code">padEnd(..)</code>: produces a new string value with padding (default &quot; &quot; whitespace, but can be overridden) applied to either the start (left in LTR locales, right in RTL locales) or the end (right in LTR locales), left in RTL locales), so that the final string result is at least of a specified length</p>
+</li>
+<li><p><code class="inline-code">startsWith(..)</code> / <code class="inline-code">endsWith(..)</code>: checks either the start (left in LTR locales, right in RTL locales) or the end (right in LTR locales) of the original string for the string value argument; returns a boolean result</p>
+</li>
+<li><p><code class="inline-code">match(..)</code> / <code class="inline-code">matchAll(..)</code>: returns an array-like regular-expression matching result against the original string</p>
+</li>
+<li><p><code class="inline-code">replace(..)</code>: returns a new string with a replacement from the original string, of one or more matching occurrences of the specified regular-expression match</p>
+</li>
+<li><p><code class="inline-code">normalize(..)</code>: produces a new string with Unicode normalization (see &quot;Unicode Normalization&quot; in Chapter 1) having been performed on the contents</p>
+</li>
+<li><p><code class="inline-code">localCompare(..)</code>: function that compares two strings according to the current locale (useful for sorting); returns a negative number (usually <code class="inline-code">-1</code> but not guaranteed) if the original string value is comes before the argument string value lexicographically, a positive number (usually <code class="inline-code">1</code> but not guaranteed) if the original string value comes after the argument string value lexicographically, and <code class="inline-code">0</code> if the two strings are identical</p>
+</li>
+<li><p><code class="inline-code">anchor()</code>, <code class="inline-code">big()</code>, <code class="inline-code">blink()</code>, <code class="inline-code">bold()</code>, <code class="inline-code">fixed()</code>, <code class="inline-code">fontcolor()</code>, <code class="inline-code">fontsize()</code>, <code class="inline-code">italics()</code>, <code class="inline-code">link()</code>, <code class="inline-code">small()</code>, <code class="inline-code">strike()</code>, <code class="inline-code">sub()</code>, and <code class="inline-code">sup()</code>: historically, these were useful in generating HTML string snippets; they&#39;re now deprecated and should be avoided</p>
+</li>
+</ul>
+<aside class="callout callout--warning" data-tag="WARNING"><p>Many of the methods described above rely on position indices. As mentioned earlier in the &quot;Length Computation&quot; section, these positions are dependent on the internal contents of the string value, which means that if an extended Unicode character is present and takes up two code-unit slots, that will count as two index positions instead of one. Failing to account for <em>decomposed</em> code-units, surrogate pairs, and grapheme cluseters is a common source of bugs in JS string handling.</p>
+</aside><p>These string methods can all be called directly on a literal value, or on a variable/property that&#39;s holding a string value. When applicable, they produce a new string value rather than modifying the existing string value (since strings are immutable):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token string">"all these letters"</span><span class="token punctuation">.</span><span class="token function">toUpperCase</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// ALL THESE LETTERS</span>
+
+greeting <span class="token operator">=</span> <span class="token string">"Hello!"</span><span class="token punctuation">;</span>
+greeting<span class="token punctuation">.</span><span class="token function">repeat</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                     <span class="token comment">// Hello!Hello!</span>
+greeting<span class="token punctuation">;</span>                               <span class="token comment">// Hello!</span></code></pre>
+</figure>
+<h3 id="static-string-helpers" class="prose-h prose-h3"><a class="prose-h__anchor" href="#static-string-helpers" aria-label="Link to this section">#</a>Static <code class="inline-code">String</code> Helpers</h3>
+<p>The following string utility functions are provided directly on the <code class="inline-code">String</code> object, rather than as methods on individual string values:</p>
+<ul>
+<li><p><code class="inline-code">String.fromCharCode(..)</code> / <code class="inline-code">String.fromCodePoint(..)</code>: produce a string from one or more arguments representing the code-units (<code class="inline-code">fromCharCode(..)</code>) or whole code-points (<code class="inline-code">fromCodePoint(..)</code>)</p>
+</li>
+<li><p><code class="inline-code">String.raw(..)</code>: a default template-tag function that allows interpolation on a template literal but prevents character escape sequences from being parsed, so they remain in their <em>raw</em> individual input characters from the literal</p>
+</li>
+</ul>
+<p>Moreover, most values (especially primitives) can be explicitly coerced to their string equivalent by passing them to the <code class="inline-code">String(..)</code> function (no <code class="inline-code">new</code> keyword). For example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token function">String</span><span class="token punctuation">(</span><span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// "true"</span>
+<span class="token function">String</span><span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">;</span>             <span class="token comment">// "42"</span>
+<span class="token function">String</span><span class="token punctuation">(</span><span class="token number">Infinity</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// "Infinity"</span>
+<span class="token function">String</span><span class="token punctuation">(</span><span class="token keyword">undefined</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "undefined"</span></code></pre>
+</figure>
+<p>We&#39;ll cover much more detail about such type coercions in a later chapter.</p>
+<h2 id="number-behaviors" class="prose-h prose-h2"><a class="prose-h__anchor" href="#number-behaviors" aria-label="Link to this section">#</a>Number Behaviors</h2>
+<p>Numbers are used for a variety of tasks in our programs, but mostly for mathematical computations. Pay close attention to how JS numbers behave, to ensure the outcomes are as expected.</p>
+<h3 id="floating-point-imprecision" class="prose-h prose-h3"><a class="prose-h__anchor" href="#floating-point-imprecision" aria-label="Link to this section">#</a>Floating Point Imprecision</h3>
+<p>We need to revisit our discussion of IEEE-754 from Chapter 1.</p>
+<p>One of the classic gotchas of any IEEE-754 number system in any programming language -- NOT UNIQUELY JS! -- is that not all operations and values can fit neatly into the IEEE-754 representations.</p>
+<p>The most common illustration is:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">point3a <span class="token operator">=</span> <span class="token number">0.1</span> <span class="token operator">+</span> <span class="token number">0.2</span><span class="token punctuation">;</span>
+point3b <span class="token operator">=</span> <span class="token number">0.3</span><span class="token punctuation">;</span>
+
+point3a<span class="token punctuation">;</span>                        <span class="token comment">// 0.30000000000000004</span>
+point3b<span class="token punctuation">;</span>                        <span class="token comment">// 0.3</span>
+
+point3a <span class="token operator">===</span> point3b<span class="token punctuation">;</span>            <span class="token comment">// false &lt;-- oops!</span></code></pre>
+</figure>
+<p>The operation <code class="inline-code">0.1 + 0.2</code> ends up creating floating-point error (drift), where the value stored is actually <code class="inline-code">0.30000000000000004</code>.</p>
+<p>The respective bit representations are:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">text</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code>// 0.30000000000000004
+00111111110100110011001100110011
+00110011001100110011001100110100
+
+// 0.3
+00111111110100110011001100110011
+00110011001100110011001100110011</code></pre>
+</figure>
+<p>If you look closely at those bit patterns, only the last 2 bits differ, from <code class="inline-code">00</code> to <code class="inline-code">11</code>. But that&#39;s enough for those two numbers to be unequal!</p>
+<p>Again, just to reinforce: this behavior is <strong>NOT IN ANY WAY</strong> unique to JS. This is exactly how any IEEE-754 conforming programming language will work in the same scenario. As I asserted above, the majority of all programming languages use IEEE-754, and thus they will all suffer this same fate.</p>
+<p>The temptation to make fun of JS for <code class="inline-code">0.1 + 0.2 !== 0.3</code> is strong, I know. But here it&#39;s completely bogus.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Pretty much all programmers need to be aware of IEEE-754 and make sure they are careful about these kinds of gotchas. It&#39;s somewhat amazing, in a disappointing way, how few of them have any idea how IEEE-754 works. If you&#39;ve taken your time reading and understanding these concepts so far, you&#39;re now in that rare tiny percentage who actually put in the effort to understand the numbers in their programs!</p>
+</aside><h4 id="epsilon-threshold" class="prose-h prose-h4"><a class="prose-h__anchor" href="#epsilon-threshold" aria-label="Link to this section">#</a>Epsilon Threshold</h4>
+<p>A common piece of advice to work around such floating-point imprecision uses this <em>very small</em> <code class="inline-code">number</code> value defined by JS:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">Number<span class="token punctuation">.</span><span class="token constant">EPSILON</span><span class="token punctuation">;</span>                 <span class="token comment">// 2.220446049250313e-16</span></code></pre>
+</figure>
+<p><em>Epsilon</em> is the smallest difference JS can represent between <code class="inline-code">1</code> and the next value greater than <code class="inline-code">1</code>. While this value is technically implementation/platform dependent, it&#39;s generally about <code class="inline-code">2.2E-16</code>, or <code class="inline-code">2^-52</code>.</p>
+<p>To those not paying close enough attention to the details here -- including my past self! -- it&#39;s generally assumed that any skew in floating point precision from a single operation should never be greater than <code class="inline-code">Number.EPSILON</code>. Thus, in theory, we can use <code class="inline-code">Number.EPSILON</code> as a <em>very small</em> tolerance value to ensure number equality comparisons are <em>safe</em>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">safeNumberEquals</span><span class="token punctuation">(</span><span class="token parameter">a<span class="token punctuation">,</span>b</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> Math<span class="token punctuation">.</span><span class="token function">abs</span><span class="token punctuation">(</span>a <span class="token operator">-</span> b<span class="token punctuation">)</span> <span class="token operator">&lt;</span> Number<span class="token punctuation">.</span><span class="token constant">EPSILON</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+point3a <span class="token operator">=</span> <span class="token number">0.1</span> <span class="token operator">+</span> <span class="token number">0.2</span><span class="token punctuation">;</span>
+point3b <span class="token operator">=</span> <span class="token number">0.3</span><span class="token punctuation">;</span>
+
+<span class="token comment">// are these safely "equal"?</span>
+<span class="token function">safeNumberEquals</span><span class="token punctuation">(</span>point3a<span class="token punctuation">,</span>point3b<span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// true</span></code></pre>
+</figure>
+<aside class="callout callout--warning" data-tag="WARNING"><p>In the first edition &quot;Types &amp; Grammar&quot; book, I indeed recommended exactly this approach. I was wrong. I should have researched the topic more closely.</p>
+</aside><p>But, it turns out, this approach isn&#39;t safe at all:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">point3a <span class="token operator">=</span> <span class="token number">10.1</span> <span class="token operator">+</span> <span class="token number">0.2</span><span class="token punctuation">;</span>
+point3b <span class="token operator">=</span> <span class="token number">10.3</span><span class="token punctuation">;</span>
+
+<span class="token function">safeNumberEquals</span><span class="token punctuation">(</span>point3a<span class="token punctuation">,</span>point3b<span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// false :(</span></code></pre>
+</figure>
+<p>Well... that&#39;s a bummer!</p>
+<p>Unfortunately, <code class="inline-code">Number.EPSILON</code> only works as a &quot;safely equal&quot; error threshold for certain small numbers/operations, and in other cases, it&#39;s far too small, and yields false negatives.</p>
+<p>You could scale <code class="inline-code">Number.EPSILON</code> by some factor to produce a larger threshold that avoids false negatives but still filters out all the floating point skew in your program. But what factor to use is entirely a manual judgement call based on what magnitude of values, and operations on them, your program will entail. There&#39;s no automatic way to compute a reliable, universal threshold.</p>
+<p>Unless you really know what you&#39;re doing, you should just <em>not</em> use this <code class="inline-code">Number.EPSILON</code> threshold approach at all.</p>
+<aside class="callout callout--tip" data-tag="TIP"><p>If you&#39;d like to read more details and solid advice on this topic, I highly recommend reading this post. [^EpsilonBad] But if we can&#39;t use <code class="inline-code">Number.EPSILON</code> to avoid the perils of floating-point skew, what do we do? If you can avoid floating-point altogether by scaling all your numbers up so they&#39;re all whole number integers (or bigints) while performing math, do so. Only deal with decimal values when you have to output/represent a final value after all the math is done. If that&#39;s not possible/practical, use an arbitrary precision decimal emulation library and avoid <code class="inline-code">number</code> values entirely. Or do your math in another external programming environment that&#39;s not based on IEEE-754.</p>
+</aside><h3 id="numeric-comparison" class="prose-h prose-h3"><a class="prose-h__anchor" href="#numeric-comparison" aria-label="Link to this section">#</a>Numeric Comparison</h3>
+<p>Like strings, number values can be compared (for both equality and relational ordering) using the same operators.</p>
+<p>Remember that no matter what form the number value takes when being specified as a literal (base-10, octal, hexadecimal, exponential, etc), the underlying value stored is what will be compared. Also keep in mind the floating point imprecision issues discussed in the previous section, as the comparisons will be sensitive to the exact binary contents.</p>
+<h4 id="numeric-equality" class="prose-h prose-h4"><a class="prose-h__anchor" href="#numeric-equality" aria-label="Link to this section">#</a>Numeric Equality</h4>
+<p>Just like strings, equality comparisons for numbers use either the <code class="inline-code">==</code> / <code class="inline-code">===</code> operators or <code class="inline-code">Object.is(..)</code>. Also recall that if the types of both operands are the same, <code class="inline-code">==</code> performs identically to <code class="inline-code">===</code>.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">42</span> <span class="token operator">==</span> <span class="token number">42</span><span class="token punctuation">;</span>                   <span class="token comment">// true</span>
+<span class="token number">42</span> <span class="token operator">===</span> <span class="token number">42</span><span class="token punctuation">;</span>                  <span class="token comment">// true</span>
+
+<span class="token number">42</span> <span class="token operator">==</span> <span class="token number">43</span><span class="token punctuation">;</span>                   <span class="token comment">// false</span>
+<span class="token number">42</span> <span class="token operator">===</span> <span class="token number">43</span><span class="token punctuation">;</span>                  <span class="token comment">// false</span>
+
+Object<span class="token punctuation">.</span><span class="token function">is</span><span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">,</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// true</span>
+Object<span class="token punctuation">.</span><span class="token function">is</span><span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">,</span><span class="token number">43</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// false</span></code></pre>
+</figure>
+<p>For <code class="inline-code">==</code> coercive equality (when the operand types don&#39;t match), if either operand is not a string value, <code class="inline-code">==</code> prefers a numeric equality check (meaning both operands are coerced to numbers).</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// numeric (not string!) comparison</span>
+<span class="token number">42</span> <span class="token operator">==</span> <span class="token string">"42"</span><span class="token punctuation">;</span>                 <span class="token comment">// true</span></code></pre>
+</figure>
+<p>In this snippet, the coercive equality coerces <code class="inline-code">&quot;42&quot;</code> to <code class="inline-code">42</code>, not vice versa (<code class="inline-code">42</code> to <code class="inline-code">&quot;42&quot;</code>). Once both types are <code class="inline-code">number</code>, then their values are compared for exact equality, the same as <code class="inline-code">===</code> would.</p>
+<p>Recall that JS doesn&#39;t distinguish between values like <code class="inline-code">42</code>, <code class="inline-code">42.0</code>, and <code class="inline-code">42.000000</code>; under the covers, they&#39;re all the same. Unsurpisingly, the <code class="inline-code">==</code> and <code class="inline-code">===</code> equality checks verify that:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">42</span> <span class="token operator">==</span> <span class="token number">42.0</span><span class="token punctuation">;</span>                 <span class="token comment">// true</span>
+<span class="token number">42.0</span> <span class="token operator">==</span> <span class="token number">42.00000</span><span class="token punctuation">;</span>           <span class="token comment">// true</span>
+<span class="token number">42.00</span> <span class="token operator">===</span> <span class="token number">42.000</span><span class="token punctuation">;</span>           <span class="token comment">// true</span></code></pre>
+</figure>
+<p>The intuition you likely have is, if two numbers are literally the same, they&#39;re equal. And that&#39;s how JS interprets it. But <code class="inline-code">0.3</code> is not literally the same as the result of <code class="inline-code">0.1 + 0.2</code>, because (as we saw earlier), the latter produces an underlying value that&#39;s <em>very close</em> to <code class="inline-code">0.3</code>, but is not exactly identical.</p>
+<p>What&#39;s interesting is, the two values are <em>so close</em> that their difference is less than the <code class="inline-code">Number.EPSILON</code> threshold, so JS can&#39;t actually represent that difference <em>accurately</em>.</p>
+<p>You might then think, at least informally, that such JS numbers should be &quot;equal&quot;, since the difference between them is too small to represent. But notice: JS <em>can</em> represent that there <em>is</em> a difference, which is why you see that <code class="inline-code">4</code> at the very end of the decimal when JS evaluates <code class="inline-code">0.1 + 0.2</code>. And you <em>could</em> type out the number literal <code class="inline-code">0.00000000000000004</code> (aka, <code class="inline-code">4e-17</code>), being that difference between <code class="inline-code">0.3</code> and <code class="inline-code">0.1 + 0.2</code>.</p>
+<p>What JS cannot do, with its IEEE-754 floating point numbers, is represent a number that small in an <em>accurate</em> enough way that operations on it produce expected results. It&#39;s too small to be fully and properly represented in the <code class="inline-code">number</code> type JS provides.</p>
+<p>So <code class="inline-code">0.1 + 0.2 == 0.3</code> resolves to <code class="inline-code">false</code>, because there&#39;s a difference between the two values, even though JS can&#39;t accurately represent or do anything with a value as small as that difference.</p>
+<p>Also like we saw with strings, the <code class="inline-code">!=</code> (coercive not-equal) and <code class="inline-code">!==</code> (strict-not-equal) operators work with numbers. <code class="inline-code">x != y</code> is basically <code class="inline-code">!(x == y)</code>, and <code class="inline-code">x !== y</code> is basically <code class="inline-code">!(x === y)</code>.</p>
+<p>There are two frustrating exceptions in numeric equality (whether you use <code class="inline-code">==</code> or <code class="inline-code">===</code>):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">NaN</span> <span class="token operator">===</span> <span class="token number">NaN</span><span class="token punctuation">;</span>                <span class="token comment">// false -- ugh!</span>
+<span class="token operator">-</span><span class="token number">0</span> <span class="token operator">===</span> <span class="token number">0</span><span class="token punctuation">;</span>                   <span class="token comment">// true -- ugh!</span></code></pre>
+</figure>
+<p><code class="inline-code">NaN</code> is never equal to itself (even with <code class="inline-code">===</code>), and <code class="inline-code">-0</code> is always equal to <code class="inline-code">0</code> (even with <code class="inline-code">===</code>). It sometimes surprises folks that even <code class="inline-code">===</code> has these two exceptions in it.</p>
+<p>However, the <code class="inline-code">Object.is(..)</code> equality check has neither of these exceptions, so for equality comparisons with <code class="inline-code">NaN</code> and <code class="inline-code">-0</code>, avoid the <code class="inline-code">==</code> / <code class="inline-code">===</code> operators and use <code class="inline-code">Object.is(..)</code> -- or for <code class="inline-code">NaN</code> specifically, <code class="inline-code">Number.isNaN(..)</code>.</p>
+<h4 id="numeric-relational-comparisons" class="prose-h prose-h4"><a class="prose-h__anchor" href="#numeric-relational-comparisons" aria-label="Link to this section">#</a>Numeric Relational Comparisons</h4>
+<p>Just like with string values, the JS relational operators (<code class="inline-code">&lt;</code>, <code class="inline-code">&lt;=</code>, <code class="inline-code">&gt;</code>, and <code class="inline-code">&gt;=</code>) operate with numbers. The <code class="inline-code">&lt;</code> (less-than) and <code class="inline-code">&gt;</code> (greater-than) operations should be fairly self explanatory:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">41</span> <span class="token operator">&lt;</span> <span class="token number">42</span><span class="token punctuation">;</span>                    <span class="token comment">// true</span>
+
+<span class="token number">0.1</span> <span class="token operator">+</span> <span class="token number">0.2</span> <span class="token operator">></span> <span class="token number">0.3</span><span class="token punctuation">;</span>            <span class="token comment">// true (ugh, IEEE-754)</span></code></pre>
+</figure>
+<p>Remember: just like <code class="inline-code">==</code>, the <code class="inline-code">&lt;</code> and <code class="inline-code">&gt;</code> operators are also coercive, meaning that any non-number values are coerced to numbers -- unless both operands are already strings, as we saw earlier. There are no strict relational comparison operators.</p>
+<p>If you&#39;re doing relational comparisons between numbers, the only way to avoid coercion is to ensure that the comparisons always have two numbers. Otherwise, these operators will do <em>coercive relational</em> comparisons similar to how <code class="inline-code">==</code> performs <em>coercive equality</em> comparisons.</p>
+<h3 id="mathematical-operators" class="prose-h prose-h3"><a class="prose-h__anchor" href="#mathematical-operators" aria-label="Link to this section">#</a>Mathematical Operators</h3>
+<p>As I asserted earlier, the main reason to have numbers in a programming language is to perform mathematical operations with them. So let&#39;s talk about how we do so.</p>
+<p>The basic arithmetic operators are <code class="inline-code">+</code> (addition), <code class="inline-code">-</code> (subtraction), <code class="inline-code">*</code> (multiplication), and <code class="inline-code">/</code> (division). Also available are the operators <code class="inline-code">**</code> (exponentiation) and <code class="inline-code">%</code> (modulo, aka <em>division remainder</em>). There are also <code class="inline-code">+=</code>, <code class="inline-code">-=</code>, <code class="inline-code">*=</code>, <code class="inline-code">/=</code>, <code class="inline-code">**=</code>, and <code class="inline-code">%=</code> forms of the operators, which additionally assign the result back to the left operand -- must be a valid assignment target like a variable or property.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>As we&#39;ve already seen, the <code class="inline-code">+</code> operator is overloaded to work with both numbers and strings. When one or both operands is a string, the result is a string concatenation (including coercing either operand to a string if necessary). But if neither operand is a string, the result is a numeric addition, as expected.</p>
+</aside><p>All these mathematical operators are <em>binary</em>, meaning they expect two value operands, one on either side of the operator; they all expect the operands to be number values. If either or both operands are non-numbers, the non-number operand(s) is/are coerced to numbers to perform the operation. We&#39;ll cover coercion in detail in a later chapter.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">40</span> <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">;</span>                 <span class="token comment">// 42</span>
+<span class="token number">44</span> <span class="token operator">-</span> <span class="token number">2</span><span class="token punctuation">;</span>                 <span class="token comment">// 42</span>
+<span class="token number">21</span> <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">;</span>                 <span class="token comment">// 42</span>
+<span class="token number">84</span> <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">;</span>                 <span class="token comment">// 42</span>
+<span class="token number">7</span> <span class="token operator">**</span> <span class="token number">2</span><span class="token punctuation">;</span>                 <span class="token comment">// 49</span>
+<span class="token number">49</span> <span class="token operator">%</span> <span class="token number">2</span><span class="token punctuation">;</span>                 <span class="token comment">// 1</span>
+
+<span class="token number">40</span> <span class="token operator">+</span> <span class="token string">"2"</span><span class="token punctuation">;</span>               <span class="token comment">// "402" (string concatenation)</span>
+<span class="token number">44</span> <span class="token operator">-</span> <span class="token string">"2"</span><span class="token punctuation">;</span>               <span class="token comment">// 42 (because "2" is coerced to 2)</span>
+<span class="token number">21</span> <span class="token operator">*</span> <span class="token string">"2"</span><span class="token punctuation">;</span>               <span class="token comment">// 42 (..ditto..)</span>
+<span class="token number">84</span> <span class="token operator">/</span> <span class="token string">"2"</span><span class="token punctuation">;</span>               <span class="token comment">// 42 (..ditto..)</span>
+<span class="token string">"7"</span> <span class="token operator">**</span> <span class="token string">"2"</span><span class="token punctuation">;</span>             <span class="token comment">// 49 (both operands are coerced to numbers)</span>
+<span class="token string">"49"</span> <span class="token operator">%</span> <span class="token string">"2"</span><span class="token punctuation">;</span>             <span class="token comment">// 1 (..ditto..)</span></code></pre>
+</figure>
+<p>The <code class="inline-code">+</code> and <code class="inline-code">-</code> operators also come in a <em>unary</em> form, meaning they only have one operand; again, the operand is expected to be a number, and coerced to a number if not:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token operator">+</span><span class="token number">42</span><span class="token punctuation">;</span>                    <span class="token comment">// 42</span>
+<span class="token operator">-</span><span class="token number">42</span><span class="token punctuation">;</span>                    <span class="token comment">// -42</span>
+
+<span class="token operator">+</span><span class="token string">"42"</span><span class="token punctuation">;</span>                  <span class="token comment">// 42</span>
+<span class="token operator">-</span><span class="token string">"42"</span><span class="token punctuation">;</span>                  <span class="token comment">// -42</span></code></pre>
+</figure>
+<p>You might have noticed that <code class="inline-code">-42</code> looks like it&#39;s just a &quot;negative forty-two&quot; numeric literal. That&#39;s not quite right. A nuance of JS syntax is that it doesn&#39;t recognize negative numeric literals. Instead, JS treats this as a positive numeric literal <code class="inline-code">42</code> that&#39;s preceded, and negated, by the unary <code class="inline-code">-</code> operator in front of it.</p>
+<p>Somewhat surprisingly, then:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token operator">-</span><span class="token number">42</span><span class="token punctuation">;</span>                    <span class="token comment">// -42</span>
+<span class="token operator">-</span> <span class="token number">42</span><span class="token punctuation">;</span>                   <span class="token comment">// -42</span>
+<span class="token operator">-</span>
+    <span class="token number">42</span><span class="token punctuation">;</span>                 <span class="token comment">// -42</span></code></pre>
+</figure>
+<p>As you can see, whitespace (and even new lines) are allowed between the <code class="inline-code">-</code> unary operator and its operand; actually, this is true of all operators and operands.</p>
+<h4 id="increment-and-decrement" class="prose-h prose-h4"><a class="prose-h__anchor" href="#increment-and-decrement" aria-label="Link to this section">#</a>Increment and Decrement</h4>
+<p>There are two other unary numeric operators: <code class="inline-code">++</code> (increment) and <code class="inline-code">--</code> decrement. They both perform their respective operation and then reassign the result to the operand -- must be a valid assignment target like a variable or property.</p>
+<p>You may sort of think of <code class="inline-code">++</code> as equivalent to <code class="inline-code">+= 1</code>, and <code class="inline-code">--</code> as equivalent to <code class="inline-code">-= 1</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myAge <span class="token operator">=</span> <span class="token number">42</span><span class="token punctuation">;</span>
+
+myAge<span class="token operator">++</span><span class="token punctuation">;</span>
+myAge<span class="token punctuation">;</span>                  <span class="token comment">// 43</span>
+
+numberOfHeadHairs<span class="token operator">--</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>However, these are special operators in that they can appear in a postfix (after the operand) position, as above, or in a prefix (before the operand) position:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myAge <span class="token operator">=</span> <span class="token number">42</span><span class="token punctuation">;</span>
+
+<span class="token operator">++</span>myAge<span class="token punctuation">;</span>
+myAge<span class="token punctuation">;</span>                  <span class="token comment">// 43</span>
+
+<span class="token operator">--</span>numberofHeadHairs<span class="token punctuation">;</span></code></pre>
+</figure>
+<p>It may seem peculiar that prefix and postfix positions seem to give the same result (incrementing or decrementing) in such examples. The difference is subtle, and isn&#39;t related to the final reassigned result. We&#39;ll revisit these particular operators in a later chapter to dig into the positional differences.</p>
+<h3 id="bitwise-operators" class="prose-h prose-h3"><a class="prose-h__anchor" href="#bitwise-operators" aria-label="Link to this section">#</a>Bitwise Operators</h3>
+<p>JS provides several bitwise operators to perform bit-level operations on number values.</p>
+<p>However, these bit operations are not performed against the packed bit-pattern of IEEE-754 numbers (see Chapter 1). Instead, the operand number is first converted to a 32-bit signed <em>integer</em>, the bit operation is performed, and then the result is converted back into an IEEE-754 number.</p>
+<p>Keep in mind, just like any other primitive operators, these just compute new values, not actually modifying a value in place.</p>
+<ul>
+<li><p><code class="inline-code">&amp;</code> (bitwise AND): Performs an AND operation with each corresponding bit from the two operands; <code class="inline-code">42 &amp; 36 === 32</code> (i.e., <code class="inline-code">0b00...101010 &amp; 0b00...100100 === 0b00..100000</code>)</p>
+</li>
+<li><p><code class="inline-code">|</code> (bitwise OR): Performs an OR operation with each corresponding bit from the two operands; <code class="inline-code">42 | 36 === 46</code> (i.e., <code class="inline-code">0b00...101010 | 0b00...100100 === 0b00...101110</code>)</p>
+</li>
+<li><p><code class="inline-code">^</code> (bitwise XOR): Performs an XOR (eXclusive-OR) operation with each corresponding bit from the two operands; <code class="inline-code">42 ^ 36 === 14</code> (i.e., <code class="inline-code">0b00...101010 ^ 0b00...100100 === 0b00...001110</code>)</p>
+</li>
+<li><p><code class="inline-code">~</code> (bitwise NOT): Performs a NOT operation against the bits of a single operand; <code class="inline-code">~42 === -43</code> (i.e., <code class="inline-code">~0b00...101010 === 0b11...010101</code>); using 2&#39;s complement, the signed integer has the first bit set to <code class="inline-code">1</code> meaning negative, and the rest of the bits (when flipped back, according to 2&#39;s complement, which is 1&#39;s complement bit flipping and then adding <code class="inline-code">1</code>) would be <code class="inline-code">43</code> (<code class="inline-code">0b10...101011</code>); the equivalent of <code class="inline-code">~</code> in decimal number arithmetic is <code class="inline-code">~x === -(x + 1)</code>, so <code class="inline-code">~42 === -43</code></p>
+</li>
+<li><p><code class="inline-code">&lt;&lt;</code> (left shift): Performs a left-shift of the bits of the left operand by the count of bits specified by the right operand; <code class="inline-code">42 &lt;&lt; 3 == 336</code> (i.e., <code class="inline-code">0b00...101010 &lt;&lt; 3 === 0b00...101010000</code>)</p>
+</li>
+<li><p><code class="inline-code">&gt;&gt;</code> (right shift): Performs a sign-propagating right-shift of the bits of the left operand by the count of bits specified by the right operand, discarding the bits that fall off the right side; whatever the leftmost bit is (<code class="inline-code">0</code>, or <code class="inline-code">1</code> is negative) is copied in as bits on the left (thereby preserving the sign of the original value in the result); <code class="inline-code">42 &gt;&gt; 3 === 5</code> (i.e., <code class="inline-code">0b00..101010 &gt;&gt; 3 === 0b00...000101</code>)</p>
+</li>
+<li><p><code class="inline-code">&gt;&gt;&gt;</code> (zero-fill right shift, aka unsigned right shift): Performs the same right-shift as <code class="inline-code">&gt;&gt;</code>, but <code class="inline-code">0</code> fills on the bits shifted in from the left side instead of copying the leftmost bit (thereby ignoring the sign of the original value in the result); <code class="inline-code">42 &gt;&gt;&gt; 3 === 5</code> but <code class="inline-code">-43 &gt;&gt;&gt; 3 === 536870906</code> (i.e., <code class="inline-code">0b11...010101 &gt;&gt;&gt; 3 === 0b0001...111010</code>)</p>
+</li>
+<li><p><code class="inline-code">&amp;=</code>, <code class="inline-code">|=</code>, <code class="inline-code">&lt;&lt;=</code>, <code class="inline-code">&gt;&gt;=</code>, and <code class="inline-code">&gt;&gt;&gt;=</code> (bitwise operators with assignment): Performs the corresponding bitwise operation, but then assigns the result to the left operand (which must be a valid assignment target, like a variable or property, not just a literal value); note that <code class="inline-code">~=</code> is missing from the list, because there is no such &quot;binary negate with assignment&quot; operator</p>
+</li>
+</ul>
+<p>In all honesty, bitwise operations are not very common in JS. But you may sometimes see a statement like:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myGPA <span class="token operator">=</span> <span class="token number">3.54</span><span class="token punctuation">;</span>
+
+myGPA <span class="token operator">|</span> <span class="token number">0</span><span class="token punctuation">;</span>              <span class="token comment">// 3</span></code></pre>
+</figure>
+<p>Since the bitwise operators act only on 32-bit integers, the <code class="inline-code">| 0</code> operation truncates (i.e., <code class="inline-code">Math.trunc(..)</code>) any decimal value, leaving only the integer.</p>
+<aside class="callout callout--warning" data-tag="WARNING"><p>A common misconception is that <code class="inline-code">| 0</code> is like <em>floor</em> (i.e., <code class="inline-code">Math.floor(..)</code>). The result of <code class="inline-code">| 0</code> agrees with <code class="inline-code">Math.floor(..)</code> on positive numbers, but differs on negative numbers, because by standard definition, <em>floor</em> is an operation that rounds-down towards <code class="inline-code">-Infinity</code>. <code class="inline-code">| 0</code> merely discards the decimal bits, which is in fact truncation.</p>
+</aside><h3 id="number-value-methods" class="prose-h prose-h3"><a class="prose-h__anchor" href="#number-value-methods" aria-label="Link to this section">#</a>Number Value Methods</h3>
+<p>Number values provide the following methods (as properties) for number-specific operations:</p>
+<ul>
+<li><p><code class="inline-code">toExponential(..)</code>: produces a string representation of the number using scientific notation (e.g., <code class="inline-code">&quot;4.2e+1&quot;</code>)</p>
+</li>
+<li><p><code class="inline-code">toFixed(..)</code>: produces a non-scientific-notation string representation of the number with the specified number of decimal places (rounding or zero-padding as necessary)</p>
+</li>
+<li><p><code class="inline-code">toPrecision(..)</code>: like <code class="inline-code">toFixed(..)</code>, except it applies the numeric argument as the number of significant digits (i.e., precision) including both the whole number and decimal places if any</p>
+</li>
+<li><p><code class="inline-code">toLocaleString(..)</code>: produces a string representation of the number according to the current locale</p>
+</li>
+</ul>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myAge <span class="token operator">=</span> <span class="token number">42</span><span class="token punctuation">;</span>
+
+myAge<span class="token punctuation">.</span><span class="token function">toExponential</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// "4.200e+1"</span></code></pre>
+</figure>
+<p>One particular nuance of JS syntax is that <code class="inline-code">.</code> can be ambiguous when dealing with number literals and property/method access.</p>
+<p>If a <code class="inline-code">.</code> comes immediately (no whitespace) after a numeric literal digit, and there&#39;s not already a <code class="inline-code">.</code> decimal in the number value, the <code class="inline-code">.</code> is assumed to be a starting the decimal portion of the number. But if the position of the <code class="inline-code">.</code> is unambiguously <em>not</em> part of the numeric literal, then it&#39;s always treated as a property access.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">42</span> <span class="token punctuation">.</span><span class="token function">toExponential</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// "4.200e+1"</span></code></pre>
+</figure>
+<p>Here, the whitespace disambiguates the <code class="inline-code">.</code>, designating it as a property/method access. It&#39;s perhaps more common/preferred to use <code class="inline-code">(..)</code> instead of whitespace for such disambiguation:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">toExponential</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">;</span>          <span class="token comment">// "4.200e+1"</span></code></pre>
+</figure>
+<p>An unusual-looking effect of this JS parsing grammar rule:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">42.</span><span class="token punctuation">.</span><span class="token function">toExponential</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// "4.200e+1"</span></code></pre>
+</figure>
+<p>So called the &quot;double-dot&quot; idiom, the first <code class="inline-code">.</code> in this expression is a decimal, and thus the second <code class="inline-code">.</code> is unambiguously <em>not</em> a decimal, but rather a property/method access.</p>
+<p>Also, notice there&#39;s no digits after the first <code class="inline-code">.</code>; it&#39;s perfectly legal syntax to leave a trailing <code class="inline-code">.</code> on a numeric literal:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myAge <span class="token operator">=</span> <span class="token number">41.</span> <span class="token operator">+</span> <span class="token number">1.</span><span class="token punctuation">;</span>
+
+myAge<span class="token punctuation">;</span>                          <span class="token comment">// 42</span></code></pre>
+</figure>
+<p>Values of <code class="inline-code">bigint</code> type cannot have decimals, so the parsing is unambiguous that a <code class="inline-code">.</code> after a literal (with the trailing <code class="inline-code">n</code>) is always a property access:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">42n</span><span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                 <span class="token comment">// 42</span></code></pre>
+</figure>
+<h3 id="static-number-properties" class="prose-h prose-h3"><a class="prose-h__anchor" href="#static-number-properties" aria-label="Link to this section">#</a>Static <code class="inline-code">Number</code> Properties</h3>
+<ul>
+<li><p><code class="inline-code">Number.EPSILON</code>: The smallest value possible between <code class="inline-code">1</code> and the next highest number</p>
+</li>
+<li><p><code class="inline-code">Number.NaN</code>: The same as the global <code class="inline-code">NaN</code> symbol, the special invalid number</p>
+</li>
+<li><p><code class="inline-code">Number.MIN_SAFE_INTEGER</code> / <code class="inline-code">Number.MAX_SAFE_INTEGER</code>: The positive and negative integers with the largest absolute value (furthest from <code class="inline-code">0</code>)</p>
+</li>
+<li><p><code class="inline-code">Number.MIN_VALUE</code> / <code class="inline-code">Number.MAX_VALUE</code>: The minimum (positive value closest to <code class="inline-code">0</code>) and the maximum (positive value furthest from <code class="inline-code">0</code>) representable by the <code class="inline-code">number</code> type</p>
+</li>
+<li><p><code class="inline-code">Number.NEGATIVE_INFINITY</code> / <code class="inline-code">Number.POSITIVE_INFINITY</code>: Same as global <code class="inline-code">-Infinity</code> and <code class="inline-code">Infinity</code>, the values that represent the largest (non-finite) values furthest from <code class="inline-code">0</code></p>
+</li>
+</ul>
+<h3 id="static-number-helpers" class="prose-h prose-h3"><a class="prose-h__anchor" href="#static-number-helpers" aria-label="Link to this section">#</a>Static <code class="inline-code">Number</code> Helpers</h3>
+<ul>
+<li><p><code class="inline-code">Number.isFinite(..)</code>: returns a boolean indicating if the value is finite -- a <code class="inline-code">number</code> that&#39;s not <code class="inline-code">NaN</code>, nor one of the two infinities</p>
+</li>
+<li><p><code class="inline-code">Number.isInteger(..)</code> / <code class="inline-code">Number.isSafeInteger(..)</code>: both return booleans indicating if the value is a whole <code class="inline-code">number</code> with no decimal places, and if it&#39;s within the <em>safe</em> range for integers (<code class="inline-code">-2^53 + 1</code> - <code class="inline-code">2^53 - 1</code>)</p>
+</li>
+<li><p><code class="inline-code">Number.isNaN(..)</code>: The bug-fixed version of the global <code class="inline-code">isNaN(..)</code> utility, which identifies if the argument provided is the special <code class="inline-code">NaN</code> value</p>
+</li>
+<li><p><code class="inline-code">Number.parseFloat(..)</code> / <code class="inline-code">Number.parseInt(..)</code>: utilities to parse string values for numeric digits, left-to-right, until the end of the string or the first non-float (or non-integer) character is encountered</p>
+</li>
+</ul>
+<h3 id="static-math-namespace" class="prose-h prose-h3"><a class="prose-h__anchor" href="#static-math-namespace" aria-label="Link to this section">#</a>Static <code class="inline-code">Math</code> Namespace</h3>
+<p>Since the main usage of <code class="inline-code">number</code> values is for performing mathematical operations, JS includes many standard mathematical constants and operation utilities on the <code class="inline-code">Math</code> namespace.</p>
+<p>There&#39;s a bunch of these, so I&#39;ll omit listing every single one. But here&#39;s a few for illustration purposes:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">Math<span class="token punctuation">.</span><span class="token constant">PI</span><span class="token punctuation">;</span>                        <span class="token comment">// 3.141592653589793</span>
+
+<span class="token comment">// absolute value</span>
+Math<span class="token punctuation">.</span><span class="token function">abs</span><span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">32.6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                <span class="token comment">// 32.6</span>
+
+<span class="token comment">// rounding</span>
+Math<span class="token punctuation">.</span><span class="token function">round</span><span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">32.6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>              <span class="token comment">// -33</span>
+
+<span class="token comment">// min/max selection</span>
+Math<span class="token punctuation">.</span><span class="token function">min</span><span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">,</span>Math<span class="token punctuation">.</span><span class="token function">max</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 42</span></code></pre>
+</figure>
+<p>Unlike <code class="inline-code">Number</code>, which is also the <code class="inline-code">Number(..)</code> function (for number coercion), <code class="inline-code">Math</code> is just an object that holds these properties and static function utilities; it cannot be called as a function.</p>
+<aside class="callout callout--warning" data-tag="WARNING"><p>One peculiar member of the <code class="inline-code">Math</code> namespace is <code class="inline-code">Math.random()</code>, for producing a random floating point value between <code class="inline-code">0</code> and <code class="inline-code">1.0</code>. It&#39;s unusual to consider random number generation -- a task that&#39;s inherently stateful/side-effect&#39;ing -- as a mathematical operation. It&#39;s also long been a footgun security-wise, as the pseudo-random number generator (PRNG) that JS uses is <em>not</em> secure (can be predicted) from a cryptography perspective. The web platform stepped in several years ago with the safer <code class="inline-code">crypto.getRandomValues(..)</code> API (based on a better PRNG), which fills a typed-array with random bits that can be interpreted as one or more integers (of type-specified maximum magnitude). Using <code class="inline-code">Math.random()</code> is universally discouraged now.</p>
+</aside><h3 id="bigints-and-numbers-don-t-mix" class="prose-h prose-h3"><a class="prose-h__anchor" href="#bigints-and-numbers-don-t-mix" aria-label="Link to this section">#</a>BigInts and Numbers Don&#39;t Mix</h3>
+<p>As we covered in Chapter 1, values of <code class="inline-code">number</code> type and <code class="inline-code">bigint</code> type cannot mix in the same operations. That can trip you up even if you&#39;re doing a simple increment of the value (like in a loop):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myAge <span class="token operator">=</span> <span class="token number">42n</span><span class="token punctuation">;</span>
+
+myAge <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>                  <span class="token comment">// TypeError thrown!</span>
+myAge <span class="token operator">+=</span> <span class="token number">1</span><span class="token punctuation">;</span>                 <span class="token comment">// TypeError thrown!</span>
+
+myAge <span class="token operator">+</span> <span class="token number">1n</span><span class="token punctuation">;</span>                 <span class="token comment">// 43n</span>
+myAge <span class="token operator">+=</span> <span class="token number">1n</span><span class="token punctuation">;</span>                <span class="token comment">// 43n</span>
+
+myAge<span class="token operator">++</span><span class="token punctuation">;</span>
+myAge<span class="token punctuation">;</span>                      <span class="token comment">// 44n</span></code></pre>
+</figure>
+<p>As such, if you&#39;re using both <code class="inline-code">number</code> and <code class="inline-code">bigint</code> values in your programs, you&#39;ll need to manually coerce one value-type to the other somewhat regularly. The <code class="inline-code">BigInt(..)</code> function (no <code class="inline-code">new</code> keyword) can coerce a <code class="inline-code">number</code> value to <code class="inline-code">bigint</code>. Vice versa, to go the other direction from <code class="inline-code">bigint</code> to <code class="inline-code">number</code>, use the <code class="inline-code">Number(..)</code> function (again, no <code class="inline-code">new</code> keyword):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token function">BigInt</span><span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                 <span class="token comment">// 42n</span>
+
+<span class="token function">Number</span><span class="token punctuation">(</span><span class="token number">42n</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                <span class="token comment">// 42</span></code></pre>
+</figure>
+<p>Keep in mind though: coercing between these types has some risk:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token function">BigInt</span><span class="token punctuation">(</span><span class="token number">4.2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                <span class="token comment">// RangeError thrown!</span>
+<span class="token function">BigInt</span><span class="token punctuation">(</span><span class="token number">NaN</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                <span class="token comment">// RangeError thrown!</span>
+<span class="token function">BigInt</span><span class="token punctuation">(</span><span class="token number">Infinity</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// RangeError thrown!</span>
+
+<span class="token function">Number</span><span class="token punctuation">(</span><span class="token number">2n</span> <span class="token operator">**</span> <span class="token number">1024n</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment">// Infinity</span></code></pre>
+</figure>
+<h2 id="primitives-are-foundational" class="prose-h prose-h2"><a class="prose-h__anchor" href="#primitives-are-foundational" aria-label="Link to this section">#</a>Primitives Are Foundational</h2>
+<p>Over the last two chapters, we&#39;ve dug deep into how primitive values behave in JS. I bet more than a few readers were, like me, ready to skip over these topics. But now, hopefully, you see the importance of understanding these concepts.</p>
+<p>The story doesn&#39;t end here, though. Far from it! In the next chapter, we&#39;ll turn our attention to understanding JS&#39;s object types (objects, arrays, etc).</p>
+<p>[^TwitterUnicode]: &quot;New update to the Twitter-Text library: Emoji character count&quot;; Andy Piper; Oct 2018; <a href="https://twittercommunity.com/t/new-update-to-the-twitter-text-library-emoji-character-count/114607" target="_blank" rel="noopener">https://twittercommunity.com/t/new-update-to-the-twitter-text-library-emoji-character-count/114607</a> ; Accessed July 2022</p>
+<p>[^INTLAPI]: ECMAScript 2022 Internationalization API Specification; <a href="https://402.ecma-international.org/9.0/" target="_blank" rel="noopener">https://402.ecma-international.org/9.0/</a> ; Accessed August 2022</p>
+<p>[^INTLCollator]: &quot;Intl.Collator&quot;, MDN; <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator</a> ; Accessed August 2022</p>
+<p>[^INTLSegmenter]: &quot;Intl.Segmenter&quot;, MDN; <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter</a> ; Accessed August 2022</p>
+<p>[^StrictEquality]: &quot;7.2.16 IsStrictlyEqual(x,y)&quot;, ECMAScript 2022 Language Specification; <a href="https://262.ecma-international.org/13.0/#sec-isstrictlyequal" target="_blank" rel="noopener">https://262.ecma-international.org/13.0/#sec-isstrictlyequal</a> ; Accessed August 2022</p>
+<p>[^LooseEquality]: &quot;7.2.15 IsLooselyEqual(x,y)&quot;, ECMAScript 2022 Language Specification; <a href="https://262.ecma-international.org/13.0/#sec-islooselyequal" target="_blank" rel="noopener">https://262.ecma-international.org/13.0/#sec-islooselyequal</a> ; Accessed August 2022</p>
+<p>[^EpsilonBad]: &quot;PLEASE don&#39;t follow the code recipe in the accepted answer&quot;, Stack Overflow; Daniel Scott; July 2019; <a href="https://stackoverflow.com/a/56967003/228852" target="_blank" rel="noopener">https://stackoverflow.com/a/56967003/228852</a> ; Accessed August 2022</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="ch1.html">
+  <span class="label">← Previous</span>
+  <b>Primitive Values</b>
+</a>
+      <a class="pager__item pager__item--next" href="ch3.html">
+  <span class="label">Next →</span>
+  <b>Object Values</b>
+</a>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>34 minutes</b> of Types &amp; Grammar behind you.</p>
+      <a class="btn btn--solid" href="ch3.html">Continue to Object Values →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#primitive-immutability">Primitive Immutability</a></li><li class="mini__item mini__item--d3"><a href="#primitives-with-properties">Primitives With Properties?</a></li><li class="mini__item mini__item--d2"><a href="#primitive-assignments">Primitive Assignments</a></li><li class="mini__item mini__item--d2"><a href="#string-behaviors">String Behaviors</a></li><li class="mini__item mini__item--d3"><a href="#string-character-access">String Character Access</a></li><li class="mini__item mini__item--d3"><a href="#character-iteration">Character Iteration</a></li><li class="mini__item mini__item--d3"><a href="#length-computation">Length Computation</a></li><li class="mini__item mini__item--d3"><a href="#internationalization-i18n-and-localization-l10n">Internationalization (i18n) and Localization (l10n)</a></li><li class="mini__item mini__item--d3"><a href="#string-comparison">String Comparison</a></li><li class="mini__item mini__item--d3"><a href="#string-concatenation">String Concatenation</a></li><li class="mini__item mini__item--d3"><a href="#string-value-methods">String Value Methods</a></li><li class="mini__item mini__item--d3"><a href="#static-string-helpers">Static String Helpers</a></li><li class="mini__item mini__item--d2"><a href="#number-behaviors">Number Behaviors</a></li><li class="mini__item mini__item--d3"><a href="#floating-point-imprecision">Floating Point Imprecision</a></li><li class="mini__item mini__item--d3"><a href="#numeric-comparison">Numeric Comparison</a></li><li class="mini__item mini__item--d3"><a href="#mathematical-operators">Mathematical Operators</a></li><li class="mini__item mini__item--d3"><a href="#bitwise-operators">Bitwise Operators</a></li><li class="mini__item mini__item--d3"><a href="#number-value-methods">Number Value Methods</a></li><li class="mini__item mini__item--d3"><a href="#static-number-properties">Static Number Properties</a></li><li class="mini__item mini__item--d3"><a href="#static-number-helpers">Static Number Helpers</a></li><li class="mini__item mini__item--d3"><a href="#static-math-namespace">Static Math Namespace</a></li><li class="mini__item mini__item--d3"><a href="#bigints-and-numbers-don-t-mix">BigInts and Numbers Don't Mix</a></li><li class="mini__item mini__item--d2"><a href="#primitives-are-foundational">Primitives Are Foundational</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

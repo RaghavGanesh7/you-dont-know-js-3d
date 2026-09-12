@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object Values — Types &amp; Grammar — YDKJS Yet</title>
+<meta name="description" content="Types &amp; Grammar: Object Values. 6 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Object Values — Types &amp; Grammar — YDKJS Yet">
+<meta property="og:description" content="Types &amp; Grammar: Object Values. 6 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#00D4A0" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#00D4A0;--accent-ink:#111111"
+  data-chapter-id="types-grammar/ch3" data-book="types-grammar"
+  data-prev="ch2.html" data-next="ch4.html">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#00D4A0">
+        <span class="label">Book 04</span>
+        <b>Types &amp; Grammar</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="types-grammar/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="types-grammar/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">Primitive Values</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="types-grammar/ch2"><a href="ch2.html" class="">
+  <span class="snav__n">02</span>
+  <span class="snav__t">Primitive Behaviors</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="types-grammar/ch3"><a href="ch3.html" class="is-current">
+  <span class="snav__n">03</span>
+  <span class="snav__t">Object Values</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="types-grammar/ch4"><a href="ch4.html" class="">
+  <span class="snav__n">04</span>
+  <span class="snav__t">Coercing Values</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="types-grammar/thanks"><a href="thanks.html" class="">
+  <span class="snav__n">TY</span>
+  <span class="snav__t">Thank You</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Types &amp; Grammar</a></p>
+      <h1 class="page__title">Object Values</h1>
+      <div class="page__meta">
+        <span class="chip">6 min read</span>
+        <span class="chip">1,267 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><aside class="callout callout--note" data-tag="NOTE"><p>Work in progress</p>
+</aside><p>Now that we&#39;re comfortable with the built-in primitive types, we turn our attention to the <code class="inline-code">object</code> types in JS.</p>
+<p>I could write a whole book talking about objects in-depth; in fact, I already did! The &quot;Objects &amp; Classes&quot; title of this series covers objects in-depth already, so make sure you&#39;ve read that before continuing with this chapter.</p>
+<p>Rather than repeat that book&#39;s content, here we&#39;ll focus our attention on how the <code class="inline-code">object</code> value-type behaves and interacts with other values in JS.</p>
+<h2 id="types-of-objects" class="prose-h prose-h2"><a class="prose-h__anchor" href="#types-of-objects" aria-label="Link to this section">#</a>Types of Objects</h2>
+<p>The <code class="inline-code">object</code> value-type comprises several sub-types, each with specialized behaviors, including:</p>
+<ul>
+<li>plain objects</li>
+<li>fundamental objects (boxed primitives)</li>
+<li>built-in objects</li>
+<li>arrays</li>
+<li>regular expressions</li>
+<li>functions (aka, &quot;callable objects&quot;)</li>
+</ul>
+<p>Beyond the specialized behaviors, one shared characteristic is that all objects can act as collections (of properties) holding values (including functions/methods).</p>
+<h2 id="plain-objects" class="prose-h prose-h2"><a class="prose-h__anchor" href="#plain-objects" aria-label="Link to this section">#</a>Plain Objects</h2>
+<p>The general object value-type is sometimes referred to as <em>plain ol&#39; javascript objects</em> (POJOs).</p>
+<p>Plain objects have a literal form:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">address <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">street</span><span class="token operator">:</span> <span class="token string">"12345 Market St"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">city</span><span class="token operator">:</span> <span class="token string">"San Francisco"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">state</span><span class="token operator">:</span> <span class="token string">"CA"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">zip</span><span class="token operator">:</span> <span class="token string">"94114"</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>This plain object (POJO), as defined with the <code class="inline-code">{ .. }</code> curly braces, is a collection of named properties (<code class="inline-code">street</code>, <code class="inline-code">city</code>, <code class="inline-code">state</code>, and <code class="inline-code">zip</code>). Properties can hold any values, primitives or other objects (including arrays, functions, etc).</p>
+<p>The same object could also have been defined imperatively using the <code class="inline-code">new Object()</code> constructor:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">address <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Object</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+address<span class="token punctuation">.</span>street <span class="token operator">=</span> <span class="token string">"12345 Market St"</span><span class="token punctuation">;</span>
+address<span class="token punctuation">.</span>city <span class="token operator">=</span> <span class="token string">"San Francisco"</span><span class="token punctuation">;</span>
+address<span class="token punctuation">.</span>state <span class="token operator">=</span> <span class="token string">"CA"</span><span class="token punctuation">;</span>
+address<span class="token punctuation">.</span>zip <span class="token operator">=</span> <span class="token string">"94114"</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Plain objects are by default <code class="inline-code">[[Prototype]]</code> linked to <code class="inline-code">Object.prototype</code>, giving them delegated access to several general object methods, such as:</p>
+<ul>
+<li><code class="inline-code">toString()</code> / <code class="inline-code">toLocaleString()</code></li>
+<li><code class="inline-code">valueOf()</code></li>
+<li><code class="inline-code">isPrototypeOf(..)</code></li>
+<li><code class="inline-code">hasOwnProperty(..)</code> (recently deprecated -- alternative: static <code class="inline-code">Object.hasOwn(..)</code> utility)</li>
+<li><code class="inline-code">propertyIsEnumerable(..)</code></li>
+<li><code class="inline-code">__proto__</code> (getter function)</li>
+</ul>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">address<span class="token punctuation">.</span><span class="token function">isPrototypeOf</span><span class="token punctuation">(</span><span class="token class-name">Object</span><span class="token punctuation">.</span>prototype<span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// true</span>
+address<span class="token punctuation">.</span><span class="token function">isPrototypeOf</span><span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                  <span class="token comment">// false</span></code></pre>
+</figure>
+<h2 id="fundamental-objects" class="prose-h prose-h2"><a class="prose-h__anchor" href="#fundamental-objects" aria-label="Link to this section">#</a>Fundamental Objects</h2>
+<p>JS defines several <em>fundamental</em> object types, which are instances of various built-in constructors, including:</p>
+<ul>
+<li><code class="inline-code">new String()</code></li>
+<li><code class="inline-code">new Number()</code></li>
+<li><code class="inline-code">new Boolean()</code></li>
+</ul>
+<p>Note that these constructors must be used with the <code class="inline-code">new</code> keyword to construct instances of the fundamental objects. Otherwise, these functions actually perform type coercion (see Chapter 4).</p>
+<p>These fundamental object constructors create object value-types instead of a primitives:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+<span class="token keyword">typeof</span> myName<span class="token punctuation">;</span>                      <span class="token comment">// "string"</span>
+
+myNickname <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">String</span><span class="token punctuation">(</span><span class="token string">"getify"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">typeof</span> myNickname<span class="token punctuation">;</span>                  <span class="token comment">// "object"</span></code></pre>
+</figure>
+<p>In other words, an instance of a fundamental object constructor can actually be seen as a wrapper around the corresponding underlying primitive value.</p>
+<aside class="callout callout--warning" data-tag="WARNING"><p>It&#39;s nearly universally regarded as <em>bad practice</em> to ever directly instantiate these fundamental objects. The primitive counterparts are generally more predictable, more performant, and offer <em>auto-boxing</em> (see &quot;Automatic Objects&quot; section below) whenever the underlying object-wrapper form is needed for property/method access.</p>
+</aside><p>The <code class="inline-code">Symbol(..)</code> and <code class="inline-code">BigInt(..)</code> functions are referred to in the specification as &quot;constructors&quot;, though they&#39;re not used with the <code class="inline-code">new</code> keyword, and the values they produce in a JS program are indeed primitives.</p>
+<p>How, there are internal <em>fundamental objects</em> for these two types, used for prototype delegation and <em>auto-boxing</em>.</p>
+<p>By contrast, for <code class="inline-code">null</code> and <code class="inline-code">undefined</code> primitive values, there aren&#39;t <code class="inline-code">Null()</code> or <code class="inline-code">Undefined()</code> &quot;constructors&quot;, nor corresponding fundamental objects or prototypes.</p>
+<h3 id="prototypes" class="prose-h prose-h3"><a class="prose-h__anchor" href="#prototypes" aria-label="Link to this section">#</a>Prototypes</h3>
+<p>Instances of the fundamental object constructors are <code class="inline-code">[[Prototype]]</code> linked to their constructors&#39; <code class="inline-code">prototype</code> objects:</p>
+<ul>
+<li><p><code class="inline-code">String.prototype</code>: defines <code class="inline-code">length</code> property, as well as string-specific methods, like <code class="inline-code">toUpperCase()</code>, etc.</p>
+</li>
+<li><p><code class="inline-code">Number.prototype</code>: defines number-specific methods, like <code class="inline-code">toPrecision(..)</code>, <code class="inline-code">toFixed(..)</code>, etc.</p>
+</li>
+<li><p><code class="inline-code">Boolean.prototype</code>: defines default <code class="inline-code">toString()</code> and <code class="inline-code">valueOf()</code> methods.</p>
+</li>
+<li><p><code class="inline-code">Symbol.prototype</code>: defines <code class="inline-code">description</code> (getter), as well as default <code class="inline-code">toString()</code> and <code class="inline-code">valueOf()</code> methods.</p>
+</li>
+<li><p><code class="inline-code">BigInt.prototype</code>: defines default <code class="inline-code">toString()</code>, <code class="inline-code">toLocaleString()</code>, and <code class="inline-code">valueOf()</code> methods.</p>
+</li>
+</ul>
+<p>Any direct instance of the built-in constructors have <code class="inline-code">[[Prototype]]</code> delegated access to its respective <code class="inline-code">prototype</code> properties/methods. Moreover, corresponding primitive values also have such delegated access, by way of <em>auto-boxing</em>.</p>
+<h3 id="automatic-objects" class="prose-h prose-h3"><a class="prose-h__anchor" href="#automatic-objects" aria-label="Link to this section">#</a>Automatic Objects</h3>
+<p>I&#39;ve mentioned <em>auto-boxing</em> several times (including Chapters 1 and 2, and a few times so far in this chapter). It&#39;s finally time for us to explain that concept.</p>
+<p>Accessing a property or method on a value requires that the value be an object. As we&#39;ve already seen in Chapter 1, primitives <em>are not</em> objects, so JS needs to then temporarily convert/wrap such a primitive to its fundamental object counterpart[^AutoBoxing] to perform that access.</p>
+<p>For example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">myName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+
+myName<span class="token punctuation">.</span>length<span class="token punctuation">;</span>              <span class="token comment">// 4</span>
+
+myName<span class="token punctuation">.</span><span class="token function">toUpperCase</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// "KYLE"</span></code></pre>
+</figure>
+<p>Accessing the <code class="inline-code">length</code> property or the <code class="inline-code">toUpperCase()</code> method, is only allowed on a primitive string value because JS <em>auto-boxes</em> the primitive <code class="inline-code">string</code> into a wrapper fundamental object, an instance of <code class="inline-code">new String(..)</code>. Otherwise, all such accesses would have to fail, since primitives do not have any properties.</p>
+<p>More importantly, when the primitive value is <em>auto-boxed</em> to its fundamental object counterpart, those internally created objects have access to predefined properties/methods (like <code class="inline-code">length</code> and <code class="inline-code">toUpperCase()</code>) via a <code class="inline-code">[[Prototype]]</code> link to their respective fundamental object&#39;s prototype.</p>
+<p>So an <em>auto-boxed</em> <code class="inline-code">string</code> is an instance of <code class="inline-code">new String()</code>, and is thus linked to <code class="inline-code">String.prototype</code>. Further, the same is true of <code class="inline-code">number</code> (wrapped as an instance of <code class="inline-code">new Number()</code>) and <code class="inline-code">boolean</code> (wrapped as an instance of <code class="inline-code">new Boolean()</code>).</p>
+<p>Even though the <code class="inline-code">Symbol(..)</code> and <code class="inline-code">BigInt(..)</code> &quot;constructors&quot; (used without <code class="inline-code">new</code>produce primitive values, these primitive values can also be <em>auto-boxed</em> to their internal fundamental object wrapper forms, for the purposes of delegated access to properties/methods.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>See the &quot;Objects &amp; Classes&quot; book of this series for more on <code class="inline-code">[[Prototype]]</code> linkages and delegated/inherited access to the fundamental object constructors&#39; prototype objects.</p>
+</aside><p>Since <code class="inline-code">null</code> and <code class="inline-code">undefined</code> have no corresponding fundamental objects, there is no <em>auto-boxing</em> of these values.</p>
+<p>A subjective question to consider: is <em>auto-boxing</em> a form of coercion? I say it is, though some disagree. Internally, a primitive is converted to an object, meaning a change in value-type has occurred. Yes, it&#39;s temporary, but plenty of coercions are temporary. Moreover, the conversion is rather <em>implicit</em> (implied by the property/method access, but only happens internally). We&#39;ll revisit the nature of coercion in Chapter 4.</p>
+<h2 id="other-built-in-objects" class="prose-h prose-h2"><a class="prose-h__anchor" href="#other-built-in-objects" aria-label="Link to this section">#</a>Other Built-in Objects</h2>
+<p>In addition to fundamental object constructors, JS defines a number of other built-in constructors that create further specialized object sub-types:</p>
+<ul>
+<li><code class="inline-code">new Date(..)</code></li>
+<li><code class="inline-code">new Error(..)</code></li>
+<li><code class="inline-code">new Map(..)</code>, <code class="inline-code">new Set(..)</code>, <code class="inline-code">new WeakMap(..)</code>, <code class="inline-code">new WeakSet(..)</code> -- keyed collections</li>
+<li><code class="inline-code">new Int8Array(..)</code>, <code class="inline-code">new Uint32Array(..)</code>, etc -- indexed, typed-array collections</li>
+<li><code class="inline-code">new ArrayBuffer(..)</code>, <code class="inline-code">new SharedArrayBuffer(..)</code>, etc -- structured data collections</li>
+</ul>
+<h2 id="arrays" class="prose-h prose-h2"><a class="prose-h__anchor" href="#arrays" aria-label="Link to this section">#</a>Arrays</h2>
+<p>Arrays are objects that are specialized to behave as numerically indexed collections of values, as opposed to holding values at named properties like plain objects do.</p>
+<p>Arrays have a literal form:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">favoriteNumbers <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">12</span><span class="token punctuation">,</span> <span class="token number">42</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+favoriteNumbers<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">;</span>                 <span class="token comment">// 42</span></code></pre>
+</figure>
+<p>The same array could also have been defined imperatively using the <code class="inline-code">new Array()</code> constructor:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">favoriteNumbers <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Array</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+favoriteNumbers<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">;</span>
+favoriteNumbers<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">12</span><span class="token punctuation">;</span>
+favoriteNumbers<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">42</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Arrays are <code class="inline-code">[[Prototype]]</code> linked to <code class="inline-code">Array.prototype</code>, giving them delegated access to a variety of array-oriented methods, such as <code class="inline-code">map(..)</code>, <code class="inline-code">includes(..)</code>, etc:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">favoriteNumbers<span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span><span class="token parameter">v</span> <span class="token operator">=></span> v <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// [ 6, 24, 84 ]</span>
+
+favoriteNumbers<span class="token punctuation">.</span><span class="token function">includes</span><span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// true</span></code></pre>
+</figure>
+<p>Some of the methods defined on <code class="inline-code">Array.prototype</code> -- for example, <code class="inline-code">push(..)</code>, <code class="inline-code">pop(..)</code>, <code class="inline-code">sort(..)</code>, etc -- behave by modifying the array value in place. Other methods -- for example, <code class="inline-code">concat(..)</code>, <code class="inline-code">map(..)</code>, <code class="inline-code">slice(..)</code> -- behave by creating a new array to return, leaving the original array intact. A third category of array functions -- for example, <code class="inline-code">indexOf(..)</code>, <code class="inline-code">includes(..)</code>, etc -- merely computes and returns a (non-array) result.</p>
+<h2 id="regular-expressions" class="prose-h prose-h2"><a class="prose-h__anchor" href="#regular-expressions" aria-label="Link to this section">#</a>Regular Expressions</h2>
+<p>// TODO</p>
+<h2 id="functions" class="prose-h prose-h2"><a class="prose-h__anchor" href="#functions" aria-label="Link to this section">#</a>Functions</h2>
+<p>// TODO</p>
+<h2 id="proposed-records-tuples" class="prose-h prose-h2"><a class="prose-h__anchor" href="#proposed-records-tuples" aria-label="Link to this section">#</a>Proposed: Records/Tuples</h2>
+<p>At the time of this writing, a (stage-2) proposal[^RecordsTuplesProposal] exists to add a new set of features to JS, which correspond closely to plain objects and arrays, but with some notable differences.</p>
+<p>Records are similar to plain objects, but are immutable (sealed, read-only), and (unlike objects) are treated as primitive values, for the purposes of value assignment and equality comparison. The syntax difference is a <code class="inline-code">#</code> before the <code class="inline-code">{ }</code> delimiter. Records can only contain primitive values (including records and tuples).</p>
+<p>Tuples have exactly the same relationship, but to arrays, including the <code class="inline-code">#</code> before the <code class="inline-code">[ ]</code> delimiters.</p>
+<p>It&#39;s important to note that while these look and seem like objects/arrays, they are indeed primitive (non-object) values.</p>
+<p>[^FundamentalObjects]: &quot;20 Fundamental Objects&quot;, EcamScript 2022 Language Specification; <a href="https://262.ecma-international.org/13.0/#sec-fundamental-objects" target="_blank" rel="noopener">https://262.ecma-international.org/13.0/#sec-fundamental-objects</a> ; Accessed August 2022</p>
+<p>[^AutoBoxing]: &quot;6.2.4.6 PutValue(V,W)&quot;, Step 5.a, ECMAScript 2022 Language Specification; <a href="https://262.ecma-international.org/13.0/#sec-putvalue" target="_blank" rel="noopener">https://262.ecma-international.org/13.0/#sec-putvalue</a> ; Accessed August 2022</p>
+<p>[^RecordsTuplesProposal]: &quot;JavaScript Records &amp; Tuples Proposal&quot;; Robin Ricard, Rick Button, Nicolò Ribaudo;
+<a href="https://github.com/tc39/proposal-record-tuple" target="_blank" rel="noopener">https://github.com/tc39/proposal-record-tuple</a> ; Accessed August 2022</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="ch2.html">
+  <span class="label">← Previous</span>
+  <b>Primitive Behaviors</b>
+</a>
+      <a class="pager__item pager__item--next" href="ch4.html">
+  <span class="label">Next →</span>
+  <b>Coercing Values</b>
+</a>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>6 minutes</b> of Types &amp; Grammar behind you.</p>
+      <a class="btn btn--solid" href="ch4.html">Continue to Coercing Values →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#types-of-objects">Types of Objects</a></li><li class="mini__item mini__item--d2"><a href="#plain-objects">Plain Objects</a></li><li class="mini__item mini__item--d2"><a href="#fundamental-objects">Fundamental Objects</a></li><li class="mini__item mini__item--d3"><a href="#prototypes">Prototypes</a></li><li class="mini__item mini__item--d3"><a href="#automatic-objects">Automatic Objects</a></li><li class="mini__item mini__item--d2"><a href="#other-built-in-objects">Other Built-in Objects</a></li><li class="mini__item mini__item--d2"><a href="#arrays">Arrays</a></li><li class="mini__item mini__item--d2"><a href="#regular-expressions">Regular Expressions</a></li><li class="mini__item mini__item--d2"><a href="#functions">Functions</a></li><li class="mini__item mini__item--d2"><a href="#proposed-records-tuples">Proposed: Records/Tuples</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

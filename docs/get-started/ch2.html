@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surveying JS — Get Started — YDKJS Yet</title>
+<meta name="description" content="Get Started: Surveying JS. 18 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Surveying JS — Get Started — YDKJS Yet">
+<meta property="og:description" content="Get Started: Surveying JS. 18 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#FFE500" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#FFE500;--accent-ink:#111111"
+  data-chapter-id="get-started/ch2" data-book="get-started"
+  data-prev="ch1.html" data-next="ch3.html">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#FFE500">
+        <span class="label">Book 01</span>
+        <b>Get Started</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="get-started/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">What Is JavaScript?</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/ch2"><a href="ch2.html" class="is-current">
+  <span class="snav__n">02</span>
+  <span class="snav__t">Surveying JS</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/ch3"><a href="ch3.html" class="">
+  <span class="snav__n">03</span>
+  <span class="snav__t">Digging to the Roots of JS</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/ch4"><a href="ch4.html" class="">
+  <span class="snav__n">04</span>
+  <span class="snav__t">The Bigger Picture</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/apA"><a href="apA.html" class="">
+  <span class="snav__n">A</span>
+  <span class="snav__t">Exploring Further</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="get-started/apB"><a href="apB.html" class="">
+  <span class="snav__n">B</span>
+  <span class="snav__t">Practice, Practice, Practice!</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Get Started</a></p>
+      <h1 class="page__title">Surveying JS</h1>
+      <div class="page__meta">
+        <span class="chip">18 min read</span>
+        <span class="chip">3,980 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><p>The best way to learn JS is to start writing JS.</p>
+<p>To do that, you need to know how the language works, and that&#39;s what we&#39;ll focus on here. Even if you&#39;ve programmed in other languages before, take your time getting comfortable with JS, and make sure to practice each piece.</p>
+<p>This chapter is not an exhaustive reference on every bit of syntax of the JS language. It&#39;s also not intended to be a complete &quot;intro to JS&quot; primer.</p>
+<p>Instead, we&#39;re just going to survey some of the major topic areas of the language. Our goal is to get a better <em>feel</em> for it, so that we can move forward writing our own programs with more confidence. We&#39;ll revisit many of these topics in successively more detail as you go through the rest of this book, and the rest of the series.</p>
+<p>Please don&#39;t expect this chapter to be a quick read. It&#39;s long and there&#39;s plenty of detail to chew on. Take your time.</p>
+<aside class="callout callout--tip" data-tag="TIP"><p>If you&#39;re still getting familiar with JS, I suggest you reserve plenty of extra time to work through this chapter. Take each section and ponder and explore the topic for awhile. Look through existing JS programs and compare what you see in them to the code and explanations (and opinions!) presented here. You will get a lot more out of the rest of the book and series with a solid foundation of JS&#39;s <em>nature</em>.</p>
+</aside><h2 id="each-file-is-a-program" class="prose-h prose-h2"><a class="prose-h__anchor" href="#each-file-is-a-program" aria-label="Link to this section">#</a>Each File is a Program</h2>
+<p>Almost every website (web application) you use is comprised of many different JS files (typically with the .js file extension). It&#39;s tempting to think of the whole thing (the application) as one program. But JS sees it differently.</p>
+<p>In JS, each standalone file is its own separate program.</p>
+<p>The reason this matters is primarily around error handling. Since JS treats files as programs, one file may fail (during parse/compile or execution) and that will not necessarily prevent the next file from being processed. Obviously, if your application depends on five .js files, and one of them fails, the overall application will probably only partially operate, at best. It&#39;s important to ensure that each file works properly, and that to whatever extent possible, they handle failure in other files as gracefully as possible.</p>
+<p>It may surprise you to consider separate .js files as separate JS programs. From the perspective of your usage of an application, it sure seems like one big program. That&#39;s because the execution of the application allows these individual <em>programs</em> to cooperate and act as one program.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Many projects use build process tools that end up combining separate files from the project into a single file to be delivered to a web page. When this happens, JS treats this single combined file as the entire program.</p>
+</aside><p>The only way multiple standalone .js files act as a single program is by sharing their state (and access to their public functionality) via the &quot;global scope.&quot; They mix together in this global scope namespace, so at runtime they act as a whole.</p>
+<p>Since ES6, JS has also supported a module format in addition to the typical standalone JS program format. Modules are also file-based. If a file is loaded via module-loading mechanism such as an <code class="inline-code">import</code> statement or a <code class="inline-code">&lt;script type=module&gt;</code> tag, all its code is treated as a single module.</p>
+<p>Though you wouldn&#39;t typically think about a module—a collection of state and publicly exposed methods to operate on that state—as a standalone program, JS does in fact still treat each module separately. Similar to how &quot;global scope&quot; allows standalone files to mix together at runtime, importing a module into another allows runtime interoperation between them.</p>
+<p>Regardless of which code organization pattern (and loading mechanism) is used for a file (standalone or module), you should still think of each file as its own (mini) program, which may then cooperate with other (mini) programs to perform the functions of your overall application.</p>
+<h2 id="values" class="prose-h prose-h2"><a class="prose-h__anchor" href="#values" aria-label="Link to this section">#</a>Values</h2>
+<p>The most fundamental unit of information in a program is a value. Values are data. They&#39;re how the program maintains state. Values come in two forms in JS: <strong>primitive</strong> and <strong>object</strong>.</p>
+<p>Values are embedded in programs using <em>literals</em>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token function">greeting</span><span class="token punctuation">(</span><span class="token string">"My name is Kyle."</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>In this program, the value <code class="inline-code">&quot;My name is Kyle.&quot;</code> is a primitive string literal; strings are ordered collections of characters, usually used to represent words and sentences.</p>
+<p>I used the double-quote <code class="inline-code">&quot;</code> character to <em>delimit</em> (surround, separate, define) the string value. But I could have used the single-quote <code class="inline-code">'</code> character as well. The choice of which quote character is entirely stylistic. The important thing, for the sake of code readability and maintainability, is to pick one and to use it consistently throughout the program.</p>
+<p>Another option to delimit a string literal is to use the back-tick <code class="inline-code">`</code> character. However, this choice is not merely stylistic; there&#39;s a behavioral difference as well. Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"My name is ${ firstName }."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// My name is ${ firstName }.</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'My name is ${ firstName }.'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// My name is ${ firstName }.</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">My name is </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> firstName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">.</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// My name is Kyle.</span></code></pre>
+</figure>
+<p>Assuming this program has already defined a variable <code class="inline-code">firstName</code> with the string value <code class="inline-code">&quot;Kyle&quot;</code>, the <code class="inline-code">`</code>-delimited string then resolves the variable expression (indicated with <code class="inline-code">${ .. }</code>) to its current value. This is called <strong>interpolation</strong>.</p>
+<p>The back-tick <code class="inline-code">`</code>-delimited string can be used without including interpolated expressions, but that defeats the whole purpose of that alternate string literal syntax:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+    <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Am I confusing you by omitting interpolation?</span><span class="token template-punctuation string">`</span></span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Am I confusing you by omitting interpolation?</span></code></pre>
+</figure>
+<p>The better approach is to use <code class="inline-code">&quot;</code> or <code class="inline-code">'</code> (again, pick one and stick to it!) for strings <em>unless you need</em> interpolation; reserve <code class="inline-code">`</code> only for strings that will include interpolated expressions.</p>
+<p>Other than strings, JS programs often contain other primitive literal values such as booleans and numbers:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token number">3.141592</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p><code class="inline-code">while</code> represents a loop type, a way to repeat operations <em>while</em> its condition is true.</p>
+<p>In this case, the loop will never run (and nothing will be printed), because we used the <code class="inline-code">false</code> boolean value as the loop conditional. <code class="inline-code">true</code> would have resulted in a loop that keeps going forever, so be careful!</p>
+<p>The number <code class="inline-code">3.141592</code> is, as you may know, an approximation of mathematical PI to the first six digits. Rather than embed such a value, however, you would typically use the predefined <code class="inline-code">Math.PI</code> value for that purpose. Another variation on numbers is the <code class="inline-code">bigint</code> (big-integer) primitive type, which is used for storing arbitrarily large numbers.</p>
+<p>Numbers are most often used in programs for counting steps, such as loop iterations, and accessing information in numeric positions (i.e., an array index). We&#39;ll cover arrays/objects in a little bit, but as an example, if there was an array called <code class="inline-code">names</code>, we could access the element in its second position like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">My name is </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> names<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">.</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// My name is Kyle.</span></code></pre>
+</figure>
+<p>We used <code class="inline-code">1</code> for the element in the second position, instead of <code class="inline-code">2</code>, because like in most programming languages, JS array indices are 0-based (<code class="inline-code">0</code> is the first position).</p>
+<p>In addition to strings, numbers, and booleans, two other <em>primitive</em> values in JS programs are <code class="inline-code">null</code> and <code class="inline-code">undefined</code>. While there are differences between them (some historic and some contemporary), for the most part both values serve the purpose of indicating <em>emptiness</em> (or absence) of a value.</p>
+<p>Many developers prefer to treat them both consistently in this fashion, which is to say that the values are assumed to be indistinguishable. If care is taken, this is often possible. However, it&#39;s safest and best to use only <code class="inline-code">undefined</code> as the single empty value, even though <code class="inline-code">null</code> seems attractive in that it&#39;s shorter to type!</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">while</span> <span class="token punctuation">(</span>value <span class="token operator">!=</span> <span class="token keyword">undefined</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Still got something!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>The final primitive value to be aware of is a symbol, which is a special-purpose value that behaves as a hidden unguessable value. Symbols are almost exclusively used as special keys on objects:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">hitchhikersGuide<span class="token punctuation">[</span> <span class="token function">Symbol</span><span class="token punctuation">(</span><span class="token string">"meaning of life"</span><span class="token punctuation">)</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token comment">// 42</span></code></pre>
+</figure>
+<p>You won&#39;t encounter direct usage of symbols very often in typical JS programs. They&#39;re mostly used in low-level code such as in libraries and frameworks.</p>
+<h3 id="arrays-and-objects" class="prose-h prose-h3"><a class="prose-h__anchor" href="#arrays-and-objects" aria-label="Link to this section">#</a>Arrays And Objects</h3>
+<p>Besides primitives, the other value type in JS is an object value.</p>
+<p>As mentioned earlier, arrays are a special type of object that&#39;s comprised of an ordered and numerically indexed list of data:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> names <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token string">"Frank"</span><span class="token punctuation">,</span> <span class="token string">"Kyle"</span><span class="token punctuation">,</span> <span class="token string">"Peter"</span><span class="token punctuation">,</span> <span class="token string">"Susan"</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+names<span class="token punctuation">.</span>length<span class="token punctuation">;</span>
+<span class="token comment">// 4</span>
+
+names<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token comment">// Frank</span>
+
+names<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token comment">// Kyle</span></code></pre>
+</figure>
+<p>JS arrays can hold any value type, either primitive or object (including other arrays). As we&#39;ll see toward the end of Chapter 3, even functions are values that can be held in arrays or objects.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Functions, like arrays, are a special kind (aka, sub-type) of object. We&#39;ll cover functions in more detail in a bit.</p>
+</aside><p>Objects are more general: an unordered, keyed collection of any various values. In other words, you access the element by a string location name (aka &quot;key&quot; or &quot;property&quot;) rather than by its numeric position (as with arrays). For example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> me <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">first</span><span class="token operator">:</span> <span class="token string">"Kyle"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">last</span><span class="token operator">:</span> <span class="token string">"Simpson"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">39</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">specialties</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token string">"JS"</span><span class="token punctuation">,</span> <span class="token string">"Table Tennis"</span> <span class="token punctuation">]</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">My name is </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> me<span class="token punctuation">.</span>first <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">.</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Here, <code class="inline-code">me</code> represents an object, and <code class="inline-code">first</code> represents the name of a location of information in that object (value collection). Another syntax option that accesses information in an object by its property/key uses the square-brackets <code class="inline-code">[ ]</code>, such as  <code class="inline-code">me[&quot;first&quot;]</code>.</p>
+<h3 id="value-type-determination" class="prose-h prose-h3"><a class="prose-h__anchor" href="#value-type-determination" aria-label="Link to this section">#</a>Value Type Determination</h3>
+<p>For distinguishing values, the <code class="inline-code">typeof</code> operator tells you its built-in type, if primitive, or <code class="inline-code">&quot;object&quot;</code> otherwise:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">typeof</span> <span class="token number">42</span><span class="token punctuation">;</span>                  <span class="token comment">// "number"</span>
+<span class="token keyword">typeof</span> <span class="token string">"abc"</span><span class="token punctuation">;</span>               <span class="token comment">// "string"</span>
+<span class="token keyword">typeof</span> <span class="token boolean">true</span><span class="token punctuation">;</span>                <span class="token comment">// "boolean"</span>
+<span class="token keyword">typeof</span> <span class="token keyword">undefined</span><span class="token punctuation">;</span>           <span class="token comment">// "undefined"</span>
+<span class="token keyword">typeof</span> <span class="token keyword">null</span><span class="token punctuation">;</span>                <span class="token comment">// "object" -- oops, bug!</span>
+<span class="token keyword">typeof</span> <span class="token punctuation">{</span> <span class="token string-property property">"a"</span><span class="token operator">:</span> <span class="token number">1</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>          <span class="token comment">// "object"</span>
+<span class="token keyword">typeof</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">;</span>             <span class="token comment">// "object"</span>
+<span class="token keyword">typeof</span> <span class="token keyword">function</span> <span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>  <span class="token comment">// "function"</span></code></pre>
+</figure>
+<aside class="callout callout--warning" data-tag="WARNING"><p><code class="inline-code">typeof null</code> unfortunately returns <code class="inline-code">&quot;object&quot;</code> instead of the expected <code class="inline-code">&quot;null&quot;</code>. Also, <code class="inline-code">typeof</code> returns the specific <code class="inline-code">&quot;function&quot;</code> for functions, but not the expected <code class="inline-code">&quot;array&quot;</code> for arrays.</p>
+</aside><p>Converting from one value type to another, such as from string to number, is referred to in JS as &quot;coercion.&quot; We&#39;ll cover this in more detail later in this chapter.</p>
+<p>Primitive values and object values behave differently when they&#39;re assigned or passed around. We&#39;ll cover these details in Appendix A, &quot;Values vs References.&quot;</p>
+<h2 id="declaring-and-using-variables" class="prose-h prose-h2"><a class="prose-h__anchor" href="#declaring-and-using-variables" aria-label="Link to this section">#</a>Declaring and Using Variables</h2>
+<p>To be explicit about something that may not have been obvious in the previous section: in JS programs, values can either appear as literal values (as many of the preceding examples illustrate), or they can be held in variables; think of variables as just containers for values.</p>
+<p>Variables have to be declared (created) to be used. There are various syntax forms that declare variables (aka, &quot;identifiers&quot;), and each form has different implied behaviors.</p>
+<p>For example, consider the <code class="inline-code">var</code> statement:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> myName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> age<span class="token punctuation">;</span></code></pre>
+</figure>
+<p>The <code class="inline-code">var</code> keyword declares a variable to be used in that part of the program, and optionally allows an initial assignment of a value.</p>
+<p>Another similar keyword is <code class="inline-code">let</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">let</span> myName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+<span class="token keyword">let</span> age<span class="token punctuation">;</span></code></pre>
+</figure>
+<p>The <code class="inline-code">let</code> keyword has some differences to <code class="inline-code">var</code>, with the most obvious being that <code class="inline-code">let</code> allows a more limited access to the variable than <code class="inline-code">var</code>. This is called &quot;block scoping&quot; as opposed to regular or function scoping.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> adult <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span>adult<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> myName <span class="token operator">=</span> <span class="token string">"Kyle"</span><span class="token punctuation">;</span>
+    <span class="token keyword">let</span> age <span class="token operator">=</span> <span class="token number">39</span><span class="token punctuation">;</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Shhh, this is a secret!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>myName<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Kyle</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>age<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Error!</span></code></pre>
+</figure>
+<p>The attempt to access <code class="inline-code">age</code> outside of the <code class="inline-code">if</code> statement results in an error, because <code class="inline-code">age</code> was block-scoped to the <code class="inline-code">if</code>, whereas <code class="inline-code">myName</code> was not.</p>
+<p>Block-scoping is very useful for limiting how widespread variable declarations are in our programs, which helps prevent accidental overlap of their names.</p>
+<p>But <code class="inline-code">var</code> is still useful in that it communicates &quot;this variable will be seen by a wider scope (of the whole function)&quot;. Both declaration forms can be appropriate in any given part of a program, depending on the circumstances.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>It&#39;s very common to suggest that <code class="inline-code">var</code> should be avoided in favor of <code class="inline-code">let</code> (or <code class="inline-code">const</code>!), generally because of perceived confusion over how the scoping behavior of <code class="inline-code">var</code> has worked since the beginning of JS. I believe this to be overly restrictive advice and ultimately unhelpful. It&#39;s assuming you are unable to learn and use a feature properly in combination with other features. I believe you <em>can</em> and <em>should</em> learn any features available, and use them where appropriate!</p>
+</aside><p>A third declaration form is <code class="inline-code">const</code>. It&#39;s like <code class="inline-code">let</code> but has an additional limitation that it must be given a value at the moment it&#39;s declared, and cannot be re-assigned a different value later.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> myBirthday <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<span class="token keyword">let</span> age <span class="token operator">=</span> <span class="token number">39</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span>myBirthday<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    age <span class="token operator">=</span> age <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>    <span class="token comment">// OK!</span>
+    myBirthday <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>  <span class="token comment">// Error!</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>The <code class="inline-code">myBirthday</code> constant is not allowed to be re-assigned.</p>
+<p><code class="inline-code">const</code> declared variables are not &quot;unchangeable&quot;, they just cannot be re-assigned. It&#39;s ill-advised to use <code class="inline-code">const</code> with object values, because those values can still be changed even though the variable can&#39;t be re-assigned. This leads to potential confusion down the line, so I think it&#39;s wise to avoid situations like:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> actors <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token string">"Morgan Freeman"</span><span class="token punctuation">,</span> <span class="token string">"Jennifer Aniston"</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+actors<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"Tom Cruise"</span><span class="token punctuation">;</span>   <span class="token comment">// OK :(</span>
+actors <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>                <span class="token comment">// Error!</span></code></pre>
+</figure>
+<p>The best semantic use of a <code class="inline-code">const</code> is when you have a simple primitive value that you want to give a useful name to, such as using <code class="inline-code">myBirthday</code> instead of <code class="inline-code">true</code>. This makes programs easier to read.</p>
+<aside class="callout callout--tip" data-tag="TIP"><p>If you stick to using <code class="inline-code">const</code> only with primitive values, you avoid any confusion of re-assignment (not allowed) vs. mutation (allowed)! That&#39;s the safest and best way to use <code class="inline-code">const</code>.</p>
+</aside><p>Besides <code class="inline-code">var</code> / <code class="inline-code">let</code> / <code class="inline-code">const</code>, there are other syntactic forms that declare identifiers (variables) in various scopes. For example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">hello</span><span class="token punctuation">(</span><span class="token parameter">myName</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> myName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">.</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token string">"Kyle"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Kyle.</span></code></pre>
+</figure>
+<p>The identifier <code class="inline-code">hello</code> is created in the outer scope, and it&#39;s also automatically associated so that it references the function. But the named parameter <code class="inline-code">myName</code> is created only inside the function, and thus is only accessible inside that function&#39;s scope. <code class="inline-code">hello</code> and <code class="inline-code">myName</code> generally behave as <code class="inline-code">var</code>-declared.</p>
+<p>Another syntax that declares a variable is a <code class="inline-code">catch</code> clause:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token function">someError</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">catch</span> <span class="token punctuation">(</span>err<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>The <code class="inline-code">err</code> is a block-scoped variable that exists only inside the <code class="inline-code">catch</code> clause, as if it had been declared with <code class="inline-code">let</code>.</p>
+<h2 id="functions" class="prose-h prose-h2"><a class="prose-h__anchor" href="#functions" aria-label="Link to this section">#</a>Functions</h2>
+<p>The word &quot;function&quot; has a variety of meanings in programming. For example, in the world of Functional Programming, &quot;function&quot; has a precise mathematical definition and implies a strict set of rules to abide by.</p>
+<p>In JS, we should consider &quot;function&quot; to take the broader meaning of another related term: &quot;procedure.&quot; A procedure is a collection of statements that can be invoked one or more times, may be provided some inputs, and may give back one or more outputs.</p>
+<p>From the early days of JS, function definition looked like:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">awesomeFunction</span><span class="token punctuation">(</span><span class="token parameter">coolThings</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+    <span class="token keyword">return</span> amazingStuff<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>This is called a function declaration because it appears as a statement by itself, not as an expression in another statement. The association between the identifier <code class="inline-code">awesomeFunction</code> and the function value happens during the compile phase of the code, before that code is executed.</p>
+<p>In contrast to a function declaration statement, a function expression can be defined and assigned like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// let awesomeFunction = ..</span>
+<span class="token comment">// const awesomeFunction = ..</span>
+<span class="token keyword">var</span> <span class="token function-variable function">awesomeFunction</span> <span class="token operator">=</span> <span class="token keyword">function</span><span class="token punctuation">(</span><span class="token parameter">coolThings</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+    <span class="token keyword">return</span> amazingStuff<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>This function is an expression that is assigned to the variable <code class="inline-code">awesomeFunction</code>. Different from the function declaration form, a function expression is not associated with its identifier until that statement during runtime.</p>
+<p>It&#39;s extremely important to note that in JS, functions are values that can be assigned (as shown in this snippet) and passed around. In fact, JS functions are a special type of the object value type. Not all languages treat functions as values, but it&#39;s essential for a language to support the functional programming pattern, as JS does.</p>
+<p>JS functions can receive parameter input:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">greeting</span><span class="token punctuation">(</span><span class="token parameter">myName</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> myName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">greeting</span><span class="token punctuation">(</span><span class="token string">"Kyle"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// Hello, Kyle!</span></code></pre>
+</figure>
+<p>In this snippet, <code class="inline-code">myName</code> is called a parameter, which acts as a local variable inside the function. Functions can be defined to receive any number of parameters, from none upward, as you see fit. Each parameter is assigned the argument value that you pass in that position (<code class="inline-code">&quot;Kyle&quot;</code>, here) of the call.</p>
+<p>Functions also can return values using the <code class="inline-code">return</code> keyword:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">greeting</span><span class="token punctuation">(</span><span class="token parameter">myName</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> myName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> msg <span class="token operator">=</span> <span class="token function">greeting</span><span class="token punctuation">(</span><span class="token string">"Kyle"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>msg<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// Hello, Kyle!</span></code></pre>
+</figure>
+<p>You can only <code class="inline-code">return</code> a single value, but if you have more values to return, you can wrap them up into a single object/array.</p>
+<p>Since functions are values, they can be assigned as properties on objects:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> whatToSay <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">greeting</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Hello!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">question</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"What's your name?"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">answer</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"My name is Kyle."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+whatToSay<span class="token punctuation">.</span><span class="token function">greeting</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello!</span></code></pre>
+</figure>
+<p>In this snippet, references to three functions (<code class="inline-code">greeting()</code>, <code class="inline-code">question()</code>, and <code class="inline-code">answer()</code>) are included in the object held by <code class="inline-code">whatToSay</code>. Each function can be called by accessing the property to retrieve the function reference value. Compare this straightforward style of defining functions on an object to the more sophisticated <code class="inline-code">class</code> syntax discussed later in this chapter.</p>
+<p>There are many varied forms that <code class="inline-code">function</code>s take in JS. We dig into these variations in Appendix A, &quot;So Many Function Forms.&quot;</p>
+<h2 id="comparisons" class="prose-h prose-h2"><a class="prose-h__anchor" href="#comparisons" aria-label="Link to this section">#</a>Comparisons</h2>
+<p>Making decisions in programs requires comparing values to determine their identity and relationship to each other. JS has several mechanisms to enable value comparison, so let&#39;s take a closer look at them.</p>
+<h3 id="equal-ish" class="prose-h prose-h3"><a class="prose-h__anchor" href="#equal-ish" aria-label="Link to this section">#</a>Equal...ish</h3>
+<p>The most common comparison in JS programs asks the question, &quot;Is this X value <em>the same as</em> that Y value?&quot; What exactly does &quot;the same as&quot; really mean to JS, though?</p>
+<p>For ergonomic and historical reasons, the meaning is more complicated than the obvious <em>exact identity</em> sort of matching. Sometimes an equality comparison intends <em>exact</em> matching, but other times the desired comparison is a bit broader, allowing <em>closely similar</em> or <em>interchangeable</em> matching. In other words, we must be aware of the nuanced differences between an <strong>equality</strong> comparison and an <strong>equivalence</strong> comparison.</p>
+<p>If you&#39;ve spent any time working with and reading about JS, you&#39;ve certainly seen the so-called &quot;triple-equals&quot; <code class="inline-code">===</code> operator, also described as the &quot;strict equality&quot; operator. That seems rather straightforward, right? Surely, &quot;strict&quot; means strict, as in narrow and <em>exact</em>.</p>
+<p>Not <em>exact</em>ly.</p>
+<p>Yes, most values participating in an <code class="inline-code">===</code> equality comparison will fit with that <em>exact same</em> intuition. Consider some examples:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">3</span> <span class="token operator">===</span> <span class="token number">3.0</span><span class="token punctuation">;</span>              <span class="token comment">// true</span>
+<span class="token string">"yes"</span> <span class="token operator">===</span> <span class="token string">"yes"</span><span class="token punctuation">;</span>        <span class="token comment">// true</span>
+<span class="token keyword">null</span> <span class="token operator">===</span> <span class="token keyword">null</span><span class="token punctuation">;</span>          <span class="token comment">// true</span>
+<span class="token boolean">false</span> <span class="token operator">===</span> <span class="token boolean">false</span><span class="token punctuation">;</span>        <span class="token comment">// true</span>
+
+<span class="token number">42</span> <span class="token operator">===</span> <span class="token string">"42"</span><span class="token punctuation">;</span>            <span class="token comment">// false</span>
+<span class="token string">"hello"</span> <span class="token operator">===</span> <span class="token string">"Hello"</span><span class="token punctuation">;</span>    <span class="token comment">// false</span>
+<span class="token boolean">true</span> <span class="token operator">===</span> <span class="token number">1</span><span class="token punctuation">;</span>             <span class="token comment">// false</span>
+<span class="token number">0</span> <span class="token operator">===</span> <span class="token keyword">null</span><span class="token punctuation">;</span>             <span class="token comment">// false</span>
+<span class="token string">""</span> <span class="token operator">===</span> <span class="token keyword">null</span><span class="token punctuation">;</span>            <span class="token comment">// false</span>
+<span class="token keyword">null</span> <span class="token operator">===</span> <span class="token keyword">undefined</span><span class="token punctuation">;</span>     <span class="token comment">// false</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>Another way <code class="inline-code">===</code>&#39;s equality comparison is often described is, &quot;checking both the value and the type&quot;. In several of the examples we&#39;ve looked at so far, like <code class="inline-code">42 === &quot;42&quot;</code>, the <em>type</em> of both values (number, string, etc.) does seem to be the distinguishing factor. There&#39;s more to it than that, though. <strong>All</strong> value comparisons in JS consider the type of the values being compared, not <em>just</em> the <code class="inline-code">===</code> operator. Specifically, <code class="inline-code">===</code> disallows any sort of type conversion (aka, &quot;coercion&quot;) in its comparison, where other JS comparisons <em>do</em> allow coercion.</p>
+</aside><p>But the <code class="inline-code">===</code> operator does have some nuance to it, a fact many JS developers gloss over, to their detriment. The <code class="inline-code">===</code> operator is designed to <em>lie</em> in two cases of special values: <code class="inline-code">NaN</code> and <code class="inline-code">-0</code>. Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">NaN</span> <span class="token operator">===</span> <span class="token number">NaN</span><span class="token punctuation">;</span>            <span class="token comment">// false</span>
+<span class="token number">0</span> <span class="token operator">===</span> <span class="token operator">-</span><span class="token number">0</span><span class="token punctuation">;</span>               <span class="token comment">// true</span></code></pre>
+</figure>
+<p>In the case of <code class="inline-code">NaN</code>, the <code class="inline-code">===</code> operator <em>lies</em> and says that an occurrence of <code class="inline-code">NaN</code> is not equal to another <code class="inline-code">NaN</code>. In the case of <code class="inline-code">-0</code> (yes, this is a real, distinct value you can use intentionally in your programs!), the <code class="inline-code">===</code> operator <em>lies</em> and says it&#39;s equal to the regular <code class="inline-code">0</code> value.</p>
+<p>Since the <em>lying</em> about such comparisons can be bothersome, it&#39;s best to avoid using <code class="inline-code">===</code> for them. For <code class="inline-code">NaN</code> comparisons, use the <code class="inline-code">Number.isNaN(..)</code> utility, which does not <em>lie</em>. For <code class="inline-code">-0</code> comparison, use the <code class="inline-code">Object.is(..)</code> utility, which also does not <em>lie</em>. <code class="inline-code">Object.is(..)</code> can also be used for non-<em>lying</em> <code class="inline-code">NaN</code> checks, if you prefer. Humorously, you could think of <code class="inline-code">Object.is(..)</code> as the &quot;quadruple-equals&quot; <code class="inline-code">====</code>, the really-really-strict comparison!</p>
+<p>There are deeper historical and technical reasons for these <em>lies</em>, but that doesn&#39;t change the fact that <code class="inline-code">===</code> is not actually <em>strictly exactly equal</em> comparison, in the <em>strictest</em> sense.</p>
+<p>The story gets even more complicated when we consider comparisons of object values (non-primitives). Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token punctuation">[</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">]</span> <span class="token operator">===</span> <span class="token punctuation">[</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>    <span class="token comment">// false</span>
+<span class="token punctuation">{</span> <span class="token literal-property property">a</span><span class="token operator">:</span> <span class="token number">42</span> <span class="token punctuation">}</span> <span class="token operator">===</span> <span class="token punctuation">{</span> <span class="token literal-property property">a</span><span class="token operator">:</span> <span class="token number">42</span> <span class="token punctuation">}</span>         <span class="token comment">// false</span>
+<span class="token punctuation">(</span><span class="token parameter">x</span> <span class="token operator">=></span> x <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">===</span> <span class="token punctuation">(</span><span class="token parameter">x</span> <span class="token operator">=></span> x <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">)</span>   <span class="token comment">// false</span></code></pre>
+</figure>
+<p>What&#39;s going on here?</p>
+<p>It may seem reasonable to assume that an equality check considers the <em>nature</em> or <em>contents</em> of the value; after all, <code class="inline-code">42 === 42</code> considers the actual <code class="inline-code">42</code> value and compares it. But when it comes to objects, a content-aware comparison is generally referred to as &quot;structural equality.&quot;</p>
+<p>JS does not define <code class="inline-code">===</code> as <em>structural equality</em> for object values. Instead, <code class="inline-code">===</code> uses <em>identity equality</em> for object values.</p>
+<p>In JS, all object values are held by reference (see &quot;Values vs References&quot; in Appendix A), are assigned and passed by reference-copy, <strong>and</strong> to our current discussion, are compared by reference (identity) equality. Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> x <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token comment">// assignment is by reference-copy, so</span>
+<span class="token comment">// y references the *same* array as x,</span>
+<span class="token comment">// not another copy of it.</span>
+<span class="token keyword">var</span> y <span class="token operator">=</span> x<span class="token punctuation">;</span>
+
+y <span class="token operator">===</span> x<span class="token punctuation">;</span>              <span class="token comment">// true</span>
+y <span class="token operator">===</span> <span class="token punctuation">[</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>    <span class="token comment">// false</span>
+x <span class="token operator">===</span> <span class="token punctuation">[</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>    <span class="token comment">// false</span></code></pre>
+</figure>
+<p>In this snippet, <code class="inline-code">y === x</code> is true because both variables hold a reference to the same initial array. But the <code class="inline-code">=== [1,2,3]</code> comparisons both fail because <code class="inline-code">y</code> and <code class="inline-code">x</code>, respectively, are being compared to new <em>different</em> arrays <code class="inline-code">[1,2,3]</code>. The array structure and contents don&#39;t matter in this comparison, only the <strong>reference identity</strong>.</p>
+<p>JS does not provide a mechanism for structural equality comparison of object values, only reference identity comparison. To do structural equality comparison, you&#39;ll need to implement the checks yourself.</p>
+<p>But beware, it&#39;s more complicated than you&#39;ll assume. For example, how might you determine if two function references are &quot;structurally equivalent&quot;? Even stringifying to compare their source code text wouldn&#39;t take into account things like closure. JS doesn&#39;t provide structural equality comparison because it&#39;s almost intractable to handle all the corner cases!</p>
+<h3 id="coercive-comparisons" class="prose-h prose-h3"><a class="prose-h__anchor" href="#coercive-comparisons" aria-label="Link to this section">#</a>Coercive Comparisons</h3>
+<p>Coercion means a value of one type being converted to its respective representation in another type (to whatever extent possible). As we&#39;ll discuss in Chapter 4, coercion is a core pillar of the JS language, not some optional feature that can reasonably be avoided.</p>
+<p>But where coercion meets comparison operators (like equality), confusion and frustration unfortunately crop up more often than not.</p>
+<p>Few JS features draw more ire in the broader JS community than the <code class="inline-code">==</code> operator, generally referred to as the &quot;loose equality&quot; operator. The majority of all writing and public discourse on JS condemns this operator as poorly designed and dangerous/bug-ridden when used in JS programs. Even the creator of the language himself, Brendan Eich, has lamented how it was designed as a big mistake.</p>
+<p>From what I can tell, most of this frustration comes from a pretty short list of confusing corner cases, but a deeper problem is the extremely widespread misconception that it performs its comparisons without considering the types of its compared values.</p>
+<p>The <code class="inline-code">==</code> operator performs an equality comparison similarly to how the <code class="inline-code">===</code> performs it. In fact, both operators consider the type of the values being compared. And if the comparison is between the same value type, both <code class="inline-code">==</code> and <code class="inline-code">===</code> <strong>do exactly the same thing, no difference whatsoever.</strong></p>
+<p>If the value types being compared are different, the <code class="inline-code">==</code> differs from <code class="inline-code">===</code> in that it allows coercion before the comparison. In other words, they both want to compare values of like types, but <code class="inline-code">==</code> allows type conversions <em>first</em>, and once the types have been converted to be the same on both sides, then <code class="inline-code">==</code> does the same thing as <code class="inline-code">===</code>. Instead of &quot;loose equality,&quot; the <code class="inline-code">==</code> operator should be described as &quot;coercive equality.&quot;</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token number">42</span> <span class="token operator">==</span> <span class="token string">"42"</span><span class="token punctuation">;</span>             <span class="token comment">// true</span>
+<span class="token number">1</span> <span class="token operator">==</span> <span class="token boolean">true</span><span class="token punctuation">;</span>              <span class="token comment">// true</span></code></pre>
+</figure>
+<p>In both comparisons, the value types are different, so the <code class="inline-code">==</code> causes the non-number values (<code class="inline-code">&quot;42&quot;</code> and <code class="inline-code">true</code>) to be converted to numbers (<code class="inline-code">42</code> and <code class="inline-code">1</code>, respectively) before the comparisons are made.</p>
+<p>Just being aware of this nature of <code class="inline-code">==</code>—that it prefers primitive numeric comparisons—helps you avoid most of the troublesome corner cases, such as staying away from a gotchas like <code class="inline-code">&quot;&quot; == 0</code> or <code class="inline-code">0 == false</code>.</p>
+<p>You may be thinking, &quot;Oh, well, I will just always avoid any coercive equality comparison (using <code class="inline-code">===</code> instead) to avoid those corner cases&quot;! Eh, sorry, that&#39;s not quite as likely as you would hope.</p>
+<p>There&#39;s a pretty good chance that you&#39;ll use relational comparison operators like <code class="inline-code">&lt;</code>, <code class="inline-code">&gt;</code> (and even <code class="inline-code">&lt;=</code> and <code class="inline-code">&gt;=</code>).</p>
+<p>Just like <code class="inline-code">==</code>, these operators will perform as if they&#39;re &quot;strict&quot; if the types being relationally compared already match, but they&#39;ll allow coercion first (generally, to numbers) if the types differ.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> arr <span class="token operator">=</span> <span class="token punctuation">[</span> <span class="token string">"1"</span><span class="token punctuation">,</span> <span class="token string">"10"</span><span class="token punctuation">,</span> <span class="token string">"100"</span><span class="token punctuation">,</span> <span class="token string">"1000"</span> <span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> arr<span class="token punctuation">.</span>length <span class="token operator">&amp;&amp;</span> arr<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token number">500</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// will run 3 times</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>The <code class="inline-code">i &lt; arr.length</code> comparison is &quot;safe&quot; from coercion because <code class="inline-code">i</code> and <code class="inline-code">arr.length</code> are always numbers. The <code class="inline-code">arr[i] &lt; 500</code> invokes coercion, though, because the <code class="inline-code">arr[i]</code> values are all strings. Those comparisons thus become <code class="inline-code">1 &lt; 500</code>, <code class="inline-code">10 &lt; 500</code>, <code class="inline-code">100 &lt; 500</code>, and <code class="inline-code">1000 &lt; 500</code>. Since that fourth one is false, the loop stops after its third iteration.</p>
+<p>These relational operators typically use numeric comparisons, except in the case where <strong>both</strong> values being compared are already strings; in this case, they use alphabetical (dictionary-like) comparison of the strings:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> x <span class="token operator">=</span> <span class="token string">"10"</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> y <span class="token operator">=</span> <span class="token string">"9"</span><span class="token punctuation">;</span>
+
+x <span class="token operator">&lt;</span> y<span class="token punctuation">;</span>      <span class="token comment">// true, watch out!</span></code></pre>
+</figure>
+<p>There&#39;s no way to get these relational operators to avoid coercion, other than to just never use mismatched types in the comparisons. That&#39;s perhaps admirable as a goal, but it&#39;s still pretty likely you&#39;re going to run into a case where the types <em>may</em> differ.</p>
+<p>The wiser approach is not to avoid coercive comparisons, but to embrace and learn their ins and outs.</p>
+<p>Coercive comparisons crop up in other places in JS, such as conditionals (<code class="inline-code">if</code>, etc.), which we&#39;ll revisit in Appendix A, &quot;Coercive Conditional Comparison.&quot;</p>
+<h2 id="how-we-organize-in-js" class="prose-h prose-h2"><a class="prose-h__anchor" href="#how-we-organize-in-js" aria-label="Link to this section">#</a>How We Organize in JS</h2>
+<p>Two major patterns for organizing code (data and behavior) are used broadly across the JS ecosystem: classes and modules. These patterns are not mutually exclusive; many programs can and do use both. Other programs will stick with just one pattern, or even neither!</p>
+<p>In some respects, these patterns are very different. But interestingly, in other ways, they&#39;re just different sides of the same coin. Being proficient in JS requires understanding both patterns and where they are appropriate (and not!).</p>
+<h3 id="classes" class="prose-h prose-h3"><a class="prose-h__anchor" href="#classes" aria-label="Link to this section">#</a>Classes</h3>
+<p>The terms &quot;object-oriented,&quot; &quot;class-oriented,&quot; and &quot;classes&quot; are all very loaded full of detail and nuance; they&#39;re not universal in definition.</p>
+<p>We will use a common and somewhat traditional definition here, the one most likely familiar to those with backgrounds in &quot;object-oriented&quot; languages like C++ and Java.</p>
+<p>A class in a program is a definition of a &quot;type&quot; of custom data structure that includes both data and behaviors that operate on that data. Classes define how such a data structure works, but classes are not themselves concrete values. To get a concrete value that you can use in the program, a class must be <em>instantiated</em> (with the <code class="inline-code">new</code> keyword) one or more times.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">class</span> <span class="token class-name">Page</span> <span class="token punctuation">{</span>
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter">text</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>text <span class="token operator">=</span> text<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>text<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">class</span> <span class="token class-name">Notebook</span> <span class="token punctuation">{</span>
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>pages <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">addPage</span><span class="token punctuation">(</span><span class="token parameter">text</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">var</span> page <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Page</span><span class="token punctuation">(</span>text<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>pages<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>page<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> page <span class="token keyword">of</span> <span class="token keyword">this</span><span class="token punctuation">.</span>pages<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            page<span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> mathNotes <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Notebook</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+mathNotes<span class="token punctuation">.</span><span class="token function">addPage</span><span class="token punctuation">(</span><span class="token string">"Arithmetic: + - * / ..."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+mathNotes<span class="token punctuation">.</span><span class="token function">addPage</span><span class="token punctuation">(</span><span class="token string">"Trigonometry: sin cos tan ..."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+mathNotes<span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// ..</span></code></pre>
+</figure>
+<p>In the <code class="inline-code">Page</code> class, the data is a string of text stored in a <code class="inline-code">this.text</code> member property. The behavior is <code class="inline-code">print()</code>, a method that dumps the text to the console.</p>
+<p>For the <code class="inline-code">Notebook</code> class, the data is an array of <code class="inline-code">Page</code> instances. The behavior is <code class="inline-code">addPage(..)</code>, a method that instantiates new <code class="inline-code">Page</code> pages and adds them to the list, as well as <code class="inline-code">print()</code> (which prints out all the pages in the notebook).</p>
+<p>The statement <code class="inline-code">mathNotes = new Notebook()</code> creates an instance of the <code class="inline-code">Notebook</code> class, and <code class="inline-code">page = new Page(text)</code> is where instances of the <code class="inline-code">Page</code> class are created.</p>
+<p>Behavior (methods) can only be called on instances (not the classes themselves), such as <code class="inline-code">mathNotes.addPage(..)</code> and <code class="inline-code">page.print()</code>.</p>
+<p>The <code class="inline-code">class</code> mechanism allows packaging data (<code class="inline-code">text</code> and <code class="inline-code">pages</code>) to be organized together with their behaviors (e.g., <code class="inline-code">addPage(..)</code> and <code class="inline-code">print()</code>). The same program could have been built without any <code class="inline-code">class</code> definitions, but it would likely have been much less organized, harder to read and reason about, and more susceptible to bugs and subpar maintenance.</p>
+<h4 id="class-inheritance" class="prose-h prose-h4"><a class="prose-h__anchor" href="#class-inheritance" aria-label="Link to this section">#</a>Class Inheritance</h4>
+<p>Another aspect inherent to traditional &quot;class-oriented&quot; design, though a bit less commonly used in JS, is &quot;inheritance&quot; (and &quot;polymorphism&quot;). Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">class</span> <span class="token class-name">Publication</span> <span class="token punctuation">{</span>
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter">title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>title <span class="token operator">=</span> title<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>author <span class="token operator">=</span> author<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>pubDate <span class="token operator">=</span> pubDate<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">
+            Title: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> <span class="token keyword">this</span><span class="token punctuation">.</span>title <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+            By: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> <span class="token keyword">this</span><span class="token punctuation">.</span>author <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+            </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> <span class="token keyword">this</span><span class="token punctuation">.</span>pubDate <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+        </span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>This <code class="inline-code">Publication</code> class defines a set of common behavior that any publication might need.</p>
+<p>Now let&#39;s consider more specific types of publication, like <code class="inline-code">Book</code> and <code class="inline-code">BlogPost</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">class</span> <span class="token class-name">Book</span> <span class="token keyword">extends</span> <span class="token class-name">Publication</span> <span class="token punctuation">{</span>
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter">bookDetails</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">super</span><span class="token punctuation">(</span>
+            bookDetails<span class="token punctuation">.</span>title<span class="token punctuation">,</span>
+            bookDetails<span class="token punctuation">.</span>author<span class="token punctuation">,</span>
+            bookDetails<span class="token punctuation">.</span>pubDate
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>publisher <span class="token operator">=</span> bookDetails<span class="token punctuation">.</span>publisher<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token constant">ISBN</span> <span class="token operator">=</span> bookDetails<span class="token punctuation">.</span><span class="token constant">ISBN</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">super</span><span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">
+            Publisher: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> <span class="token keyword">this</span><span class="token punctuation">.</span>publisher <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+            ISBN: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token constant">ISBN</span> <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+        </span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">class</span> <span class="token class-name">BlogPost</span> <span class="token keyword">extends</span> <span class="token class-name">Publication</span> <span class="token punctuation">{</span>
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter">title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate<span class="token punctuation">,</span><span class="token constant">URL</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">super</span><span class="token punctuation">(</span>title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token constant">URL</span> <span class="token operator">=</span> <span class="token constant">URL</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">super</span><span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span><span class="token constant">URL</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>Both <code class="inline-code">Book</code> and <code class="inline-code">BlogPost</code> use the <code class="inline-code">extends</code> clause to <em>extend</em> the general definition of <code class="inline-code">Publication</code> to include additional behavior. The <code class="inline-code">super(..)</code> call in each constructor delegates to the parent <code class="inline-code">Publication</code> class&#39;s constructor for its initialization work, and then they do more specific things according to their respective publication type (aka, &quot;sub-class&quot; or &quot;child class&quot;).</p>
+<p>Now consider using these child classes:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> <span class="token constant">YDKJS</span> <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Book</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">"You Don't Know JS"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">author</span><span class="token operator">:</span> <span class="token string">"Kyle Simpson"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">pubDate</span><span class="token operator">:</span> <span class="token string">"June 2014"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">publisher</span><span class="token operator">:</span> <span class="token string">"O'Reilly"</span><span class="token punctuation">,</span>
+    <span class="token constant">ISBN</span><span class="token operator">:</span> <span class="token string">"123456-789"</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token constant">YDKJS</span><span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Title: You Don't Know JS</span>
+<span class="token comment">// By: Kyle Simpson</span>
+<span class="token comment">// June 2014</span>
+<span class="token comment">// Publisher: O'Reilly</span>
+<span class="token comment">// ISBN: 123456-789</span>
+
+<span class="token keyword">var</span> forAgainstLet <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">BlogPost</span><span class="token punctuation">(</span>
+    <span class="token string">"For and against let"</span><span class="token punctuation">,</span>
+    <span class="token string">"Kyle Simpson"</span><span class="token punctuation">,</span>
+    <span class="token string">"October 27, 2014"</span><span class="token punctuation">,</span>
+    <span class="token string">"https://davidwalsh.name/for-and-against-let"</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+forAgainstLet<span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Title: For and against let</span>
+<span class="token comment">// By: Kyle Simpson</span>
+<span class="token comment">// October 27, 2014</span>
+<span class="token comment">// https://davidwalsh.name/for-and-against-let</span></code></pre>
+</figure>
+<p>Notice that both child class instances have a <code class="inline-code">print()</code> method, which was an override of the <em>inherited</em> <code class="inline-code">print()</code> method from the parent <code class="inline-code">Publication</code> class. Each of those overridden child class <code class="inline-code">print()</code> methods call <code class="inline-code">super.print()</code> to invoke the inherited version of the <code class="inline-code">print()</code> method.</p>
+<p>The fact that both the inherited and overridden methods can have the same name and co-exist is called <em>polymorphism</em>.</p>
+<p>Inheritance is a powerful tool for organizing data/behavior in separate logical units (classes), but allowing the child class to cooperate with the parent by accessing/using its behavior and data.</p>
+<h3 id="modules" class="prose-h prose-h3"><a class="prose-h__anchor" href="#modules" aria-label="Link to this section">#</a>Modules</h3>
+<p>The module pattern has essentially the same goal as the class pattern, which is to group data and behavior together into logical units. Also like classes, modules can &quot;include&quot; or &quot;access&quot; the data and behaviors of other modules, for cooperation&#39;s sake.</p>
+<p>But modules have some important differences from classes. Most notably, the syntax is entirely different.</p>
+<h4 id="classic-modules" class="prose-h prose-h4"><a class="prose-h__anchor" href="#classic-modules" aria-label="Link to this section">#</a>Classic Modules</h4>
+<p>ES6 added a module syntax form to native JS syntax, which we&#39;ll look at in a moment. But from the early days of JS, modules was an important and common pattern that was leveraged in countless JS programs, even without a dedicated syntax.</p>
+<p>The key hallmarks of a <em>classic module</em> are an outer function (that runs at least once), which returns an &quot;instance&quot; of the module with one or more functions exposed that can operate on the module instance&#39;s internal (hidden) data.</p>
+<p>Because a module of this form is <em>just a function</em>, and calling it produces an &quot;instance&quot; of the module, another description for these functions is &quot;module factories&quot;.</p>
+<p>Consider the classic module form of the earlier <code class="inline-code">Publication</code>, <code class="inline-code">Book</code>, and <code class="inline-code">BlogPost</code> classes:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">Publication</span><span class="token punctuation">(</span><span class="token parameter">title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> publicAPI <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">
+                Title: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> title <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+                By: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> author <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+                </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> pubDate <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+            </span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> publicAPI<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">function</span> <span class="token function">Book</span><span class="token punctuation">(</span><span class="token parameter">bookDetails</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> pub <span class="token operator">=</span> <span class="token function">Publication</span><span class="token punctuation">(</span>
+        bookDetails<span class="token punctuation">.</span>title<span class="token punctuation">,</span>
+        bookDetails<span class="token punctuation">.</span>author<span class="token punctuation">,</span>
+        bookDetails<span class="token punctuation">.</span>publishedOn
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">var</span> publicAPI <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            pub<span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">
+                Publisher: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> bookDetails<span class="token punctuation">.</span>publisher <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+                ISBN: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> bookDetails<span class="token punctuation">.</span><span class="token constant">ISBN</span> <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+            </span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> publicAPI<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">function</span> <span class="token function">BlogPost</span><span class="token punctuation">(</span><span class="token parameter">title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate<span class="token punctuation">,</span><span class="token constant">URL</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> pub <span class="token operator">=</span> <span class="token function">Publication</span><span class="token punctuation">(</span>title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">var</span> publicAPI <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            pub<span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token constant">URL</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> publicAPI<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>Comparing these forms to the <code class="inline-code">class</code> forms, there are more similarities than differences.</p>
+<p>The <code class="inline-code">class</code> form stores methods and data on an object instance, which must be accessed with the <code class="inline-code">this.</code> prefix. With modules, the methods and data are accessed as identifier variables in scope, without any <code class="inline-code">this.</code> prefix.</p>
+<p>With <code class="inline-code">class</code>, the &quot;API&quot; of an instance is implicit in the class definition—also, all data and methods are public. With the module factory function, you explicitly create and return an object with any publicly exposed methods, and any data or other unreferenced methods remain private inside the factory function.</p>
+<p>There are other variations to this factory function form that are quite common across JS, even in 2020; you may run across these forms in different JS programs: AMD (Asynchronous Module Definition), UMD (Universal Module Definition), and CommonJS (classic Node.js-style modules). The variations are minor (not quite compatible). However, all of these forms rely on the same basic principles.</p>
+<p>Consider also the usage (aka, &quot;instantiation&quot;) of these module factory functions:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> <span class="token constant">YDKJS</span> <span class="token operator">=</span> <span class="token function">Book</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">"You Don't Know JS"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">author</span><span class="token operator">:</span> <span class="token string">"Kyle Simpson"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">publishedOn</span><span class="token operator">:</span> <span class="token string">"June 2014"</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">publisher</span><span class="token operator">:</span> <span class="token string">"O'Reilly"</span><span class="token punctuation">,</span>
+    <span class="token constant">ISBN</span><span class="token operator">:</span> <span class="token string">"123456-789"</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token constant">YDKJS</span><span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Title: You Don't Know JS</span>
+<span class="token comment">// By: Kyle Simpson</span>
+<span class="token comment">// June 2014</span>
+<span class="token comment">// Publisher: O'Reilly</span>
+<span class="token comment">// ISBN: 123456-789</span>
+
+<span class="token keyword">var</span> forAgainstLet <span class="token operator">=</span> <span class="token function">BlogPost</span><span class="token punctuation">(</span>
+    <span class="token string">"For and against let"</span><span class="token punctuation">,</span>
+    <span class="token string">"Kyle Simpson"</span><span class="token punctuation">,</span>
+    <span class="token string">"October 27, 2014"</span><span class="token punctuation">,</span>
+    <span class="token string">"https://davidwalsh.name/for-and-against-let"</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+forAgainstLet<span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Title: For and against let</span>
+<span class="token comment">// By: Kyle Simpson</span>
+<span class="token comment">// October 27, 2014</span>
+<span class="token comment">// https://davidwalsh.name/for-and-against-let</span></code></pre>
+</figure>
+<p>The only observable difference here is the lack of using <code class="inline-code">new</code>, calling the module factories as normal functions.</p>
+<h4 id="es-modules" class="prose-h prose-h4"><a class="prose-h__anchor" href="#es-modules" aria-label="Link to this section">#</a>ES Modules</h4>
+<p>ES modules (ESM), introduced to the JS language in ES6, are meant to serve much the same spirit and purpose as the existing <em>classic modules</em> just described, especially taking into account important variations and use cases from AMD, UMD, and CommonJS.</p>
+<p>The implementation approach does, however, differ significantly.</p>
+<p>First, there&#39;s no wrapping function to <em>define</em> a module. The wrapping context is a file. ESMs are always file-based; one file, one module.</p>
+<p>Second, you don&#39;t interact with a module&#39;s &quot;API&quot; explicitly, but rather use the <code class="inline-code">export</code> keyword to add a variable or method to its public API definition. If something is defined in a module but not <code class="inline-code">export</code>ed, then it stays hidden (just as with <em>classic modules</em>).</p>
+<p>Third, and maybe most noticeably different from previously discussed patterns, you don&#39;t &quot;instantiate&quot; an ES module, you just <code class="inline-code">import</code> it to use its single instance. ESMs are, in effect, &quot;singletons,&quot; in that there&#39;s only one instance ever created, at first <code class="inline-code">import</code> in your program, and all other <code class="inline-code">import</code>s just receive a reference to that same single instance. If your module needs to support multiple instantiations, you have to provide a <em>classic module-style</em> factory function on your ESM definition for that purpose.</p>
+<p>In our running example, we do assume multiple-instantiation, so these following snippets will mix both ESM and <em>classic modules</em>.</p>
+<p>Consider the file <code class="inline-code">publication.js</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">printDetails</span><span class="token punctuation">(</span><span class="token parameter">title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">
+        Title: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> title <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+        By: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> author <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+        </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> pubDate <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">
+    </span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">export</span> <span class="token keyword">function</span> <span class="token function">create</span><span class="token punctuation">(</span><span class="token parameter">title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> publicAPI <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">printDetails</span><span class="token punctuation">(</span>title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> publicAPI<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>To import and use this module, from another ES module like <code class="inline-code">blogpost.js</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> create <span class="token keyword">as</span> createPub <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"publication.js"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">printDetails</span><span class="token punctuation">(</span><span class="token parameter">pub<span class="token punctuation">,</span><span class="token constant">URL</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    pub<span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token constant">URL</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">export</span> <span class="token keyword">function</span> <span class="token function">create</span><span class="token punctuation">(</span><span class="token parameter">title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate<span class="token punctuation">,</span><span class="token constant">URL</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> pub <span class="token operator">=</span> <span class="token function">createPub</span><span class="token punctuation">(</span>title<span class="token punctuation">,</span>author<span class="token punctuation">,</span>pubDate<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">var</span> publicAPI <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">printDetails</span><span class="token punctuation">(</span>pub<span class="token punctuation">,</span><span class="token constant">URL</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> publicAPI<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>And finally, to use this module, we import into another ES module like <code class="inline-code">main.js</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> create <span class="token keyword">as</span> newBlogPost <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"blogpost.js"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> forAgainstLet <span class="token operator">=</span> <span class="token function">newBlogPost</span><span class="token punctuation">(</span>
+    <span class="token string">"For and against let"</span><span class="token punctuation">,</span>
+    <span class="token string">"Kyle Simpson"</span><span class="token punctuation">,</span>
+    <span class="token string">"October 27, 2014"</span><span class="token punctuation">,</span>
+    <span class="token string">"https://davidwalsh.name/for-and-against-let"</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+forAgainstLet<span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Title: For and against let</span>
+<span class="token comment">// By: Kyle Simpson</span>
+<span class="token comment">// October 27, 2014</span>
+<span class="token comment">// https://davidwalsh.name/for-and-against-let</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>The <code class="inline-code">as newBlogPost</code> clause in the <code class="inline-code">import</code> statement is optional; if omitted, a top-level function just named <code class="inline-code">create(..)</code> would be imported. In this case, I&#39;m renaming it for readability&#39;s sake; its more generic factory name of <code class="inline-code">create(..)</code> becomes more semantically descriptive of its purpose as <code class="inline-code">newBlogPost(..)</code>.</p>
+</aside><p>As shown, ES modules can use <em>classic modules</em> internally if they need to support multiple-instantiation. Alternatively, we could have exposed a <code class="inline-code">class</code> from our module instead of a <code class="inline-code">create(..)</code> factory function, with generally the same outcome. However, since you&#39;re already using ESM at that point, I&#39;d recommend sticking with <em>classic modules</em> instead of <code class="inline-code">class</code>.</p>
+<p>If your module only needs a single instance, you can skip the extra layers of complexity: <code class="inline-code">export</code> its public methods directly.</p>
+<h2 id="the-rabbit-hole-deepens" class="prose-h prose-h2"><a class="prose-h__anchor" href="#the-rabbit-hole-deepens" aria-label="Link to this section">#</a>The Rabbit Hole Deepens</h2>
+<p>As promised at the top of this chapter, we just glanced over a wide surface area of the main parts of the JS language. Your head may still be spinning, but that&#39;s entirely natural after such a firehose of information!</p>
+<p>Even with just this &quot;brief&quot; survey of JS, we covered or hinted at a ton of details you should carefully consider and ensure you are comfortable with. I&#39;m serious when I suggest: re-read this chapter, maybe several times.</p>
+<p>In the next chapter, we&#39;re going to dig much deeper into some important aspects of how JS works at its core. But before you follow that rabbit hole deeper, make sure you&#39;ve taken adequate time to fully digest what we&#39;ve just covered here.</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="ch1.html">
+  <span class="label">← Previous</span>
+  <b>What Is JavaScript?</b>
+</a>
+      <a class="pager__item pager__item--next" href="ch3.html">
+  <span class="label">Next →</span>
+  <b>Digging to the Roots of JS</b>
+</a>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>18 minutes</b> of Get Started behind you.</p>
+      <a class="btn btn--solid" href="ch3.html">Continue to Digging to the Roots of JS →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#each-file-is-a-program">Each File is a Program</a></li><li class="mini__item mini__item--d2"><a href="#values">Values</a></li><li class="mini__item mini__item--d3"><a href="#arrays-and-objects">Arrays And Objects</a></li><li class="mini__item mini__item--d3"><a href="#value-type-determination">Value Type Determination</a></li><li class="mini__item mini__item--d2"><a href="#declaring-and-using-variables">Declaring and Using Variables</a></li><li class="mini__item mini__item--d2"><a href="#functions">Functions</a></li><li class="mini__item mini__item--d2"><a href="#comparisons">Comparisons</a></li><li class="mini__item mini__item--d3"><a href="#equal-ish">Equal...ish</a></li><li class="mini__item mini__item--d3"><a href="#coercive-comparisons">Coercive Comparisons</a></li><li class="mini__item mini__item--d2"><a href="#how-we-organize-in-js">How We Organize in JS</a></li><li class="mini__item mini__item--d3"><a href="#classes">Classes</a></li><li class="mini__item mini__item--d3"><a href="#modules">Modules</a></li><li class="mini__item mini__item--d2"><a href="#the-rabbit-hole-deepens">The Rabbit Hole Deepens</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

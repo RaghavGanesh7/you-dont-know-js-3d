@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice — Scope &amp; Closures — YDKJS Yet</title>
+<meta name="description" content="Scope &amp; Closures: Practice. 8 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Practice — Scope &amp; Closures — YDKJS Yet">
+<meta property="og:description" content="Scope &amp; Closures: Practice. 8 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#4D5BFF" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#4D5BFF;--accent-ink:#FFFFFF"
+  data-chapter-id="scope-closures/apB" data-book="scope-closures"
+  data-prev="apA.html" data-next="">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#4D5BFF">
+        <span class="label">Book 02</span>
+        <b>Scope &amp; Closures</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="scope-closures/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">What's the Scope?</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch2"><a href="ch2.html" class="">
+  <span class="snav__n">02</span>
+  <span class="snav__t">Illustrating Lexical Scope</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch3"><a href="ch3.html" class="">
+  <span class="snav__n">03</span>
+  <span class="snav__t">The Scope Chain</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch4"><a href="ch4.html" class="">
+  <span class="snav__n">04</span>
+  <span class="snav__t">Around the Global Scope</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch5"><a href="ch5.html" class="">
+  <span class="snav__n">05</span>
+  <span class="snav__t">The (Not So) Secret Lifecycle of Variables</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch6"><a href="ch6.html" class="">
+  <span class="snav__n">06</span>
+  <span class="snav__t">Limiting Scope Exposure</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch7"><a href="ch7.html" class="">
+  <span class="snav__n">07</span>
+  <span class="snav__t">Using Closures</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch8"><a href="ch8.html" class="">
+  <span class="snav__n">08</span>
+  <span class="snav__t">The Module Pattern</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/apA"><a href="apA.html" class="">
+  <span class="snav__n">A</span>
+  <span class="snav__t">Exploring Further</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/apB"><a href="apB.html" class="is-current">
+  <span class="snav__n">B</span>
+  <span class="snav__t">Practice</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Scope &amp; Closures</a></p>
+      <h1 class="page__title">Practice</h1>
+      <div class="page__meta">
+        <span class="chip">8 min read</span>
+        <span class="chip">1,854 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><p>This appendix aims to give you some challenging and interesting exercises to test and solidify your understanding of the main topics from this book. It&#39;s a good idea to try out the exercises yourself—in an actual code editor!—instead of skipping straight to the solutions at the end. No cheating!</p>
+<p>These exercises don&#39;t have a specific right answer that you have to get exactly. Your approach may differ some (or a lot!) from the solutions presented, and that&#39;s OK.</p>
+<p>There&#39;s no judging you on how you write your code. My hope is that you come away from this book feeling confident that you can tackle these sorts of coding tasks built on a strong foundation of knowledge. That&#39;s the only objective, here. If you&#39;re happy with your code, I am, too!</p>
+<h2 id="buckets-of-marbles" class="prose-h prose-h2"><a class="prose-h__anchor" href="#buckets-of-marbles" aria-label="Link to this section">#</a>Buckets of Marbles</h2>
+<p>Remember Figure 2 from back in Chapter 2?</p>
+<figure>
+    <img src="images/fig2.png" width="300" alt="Colored Scope Bubbles" align="center">
+    <figcaption><em>Fig. 2 (Ch. 2): Colored Scope Bubbles</em></figcaption>
+    <br><br>
+</figure><p>This exercise asks you to write a program—any program!—that contains nested functions and block scopes, which satisfies these constraints:</p>
+<ul>
+<li><p>If you color all the scopes (including the global scope!) different colors, you need at least six colors. Make sure to add a code comment labeling each scope with its color.</p>
+<p>  BONUS: identify any implied scopes your code may have.</p>
+</li>
+<li><p>Each scope has at least one identifier.</p>
+</li>
+<li><p>Contains at least two function scopes and at least two block scopes.</p>
+</li>
+<li><p>At least one variable from an outer scope must be shadowed by a nested scope variable (see Chapter 3).</p>
+</li>
+<li><p>At least one variable reference must resolve to a variable declaration at least two levels higher in the scope chain.</p>
+</li>
+</ul>
+<aside class="callout callout--tip" data-tag="TIP"><p>You <em>can</em> just write junk foo/bar/baz-type code for this exercise, but I suggest you try to come up with some sort of non-trivial real&#39;ish code that at least does something kind of reasonable.</p>
+</aside><p>Try the exercise for yourself, then check out the suggested solution at the end of this appendix.</p>
+<h2 id="closure-part-1" class="prose-h prose-h2"><a class="prose-h__anchor" href="#closure-part-1" aria-label="Link to this section">#</a>Closure (PART 1)</h2>
+<p>Let&#39;s first practice closure with some common computer-math operations: determining if a value is prime (has no divisors other than 1 and itself), and generating a list of prime factors (divisors) for a given number.</p>
+<p>For example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token function">isPrime</span><span class="token punctuation">(</span><span class="token number">11</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment">// true</span>
+<span class="token function">isPrime</span><span class="token punctuation">(</span><span class="token number">12</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment">// false</span>
+
+<span class="token function">factorize</span><span class="token punctuation">(</span><span class="token number">11</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// [ 11 ]</span>
+<span class="token function">factorize</span><span class="token punctuation">(</span><span class="token number">12</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// [ 3, 2, 2 ] --> 3*2*2=12</span></code></pre>
+</figure>
+<p>Here&#39;s an implementation of <code class="inline-code">isPrime(..)</code>, adapted from the Math.js library: [^MathJSisPrime]</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">isPrime</span><span class="token punctuation">(</span><span class="token parameter">v</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>v <span class="token operator">&lt;=</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> v <span class="token operator">></span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>v <span class="token operator">%</span> <span class="token number">2</span> <span class="token operator">==</span> <span class="token number">0</span> <span class="token operator">||</span> v <span class="token operator">%</span> <span class="token number">3</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">var</span> vSqrt <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">sqrt</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">;</span> i <span class="token operator">&lt;=</span> vSqrt<span class="token punctuation">;</span> i <span class="token operator">+=</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>v <span class="token operator">%</span> i <span class="token operator">==</span> <span class="token number">0</span> <span class="token operator">||</span> v <span class="token operator">%</span> <span class="token punctuation">(</span>i <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>And here&#39;s a somewhat basic implementation of <code class="inline-code">factorize(..)</code> (not to be confused with <code class="inline-code">factorial(..)</code> from Chapter 6):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">factorize</span><span class="token punctuation">(</span><span class="token parameter">v</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">isPrime</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">let</span> i <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>Math<span class="token punctuation">.</span><span class="token function">sqrt</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">while</span> <span class="token punctuation">(</span>v <span class="token operator">%</span> i <span class="token operator">!=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            i<span class="token operator">--</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> <span class="token punctuation">[</span>
+            <span class="token operator">...</span><span class="token function">factorize</span><span class="token punctuation">(</span>i<span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token operator">...</span><span class="token function">factorize</span><span class="token punctuation">(</span>v <span class="token operator">/</span> i<span class="token punctuation">)</span>
+        <span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> <span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>I call this basic because it&#39;s not optimized for performance. It&#39;s binary-recursive (which isn&#39;t tail-call optimizable), and it creates a lot of intermediate array copies. It also doesn&#39;t order the discovered factors in any way. There are many, many other algorithms for this task, but I wanted to use something short and roughly understandable for our exercise.</p>
+</aside><p>If you were to call <code class="inline-code">isPrime(4327)</code> multiple times in a program, you can see that it would go through all its dozens of comparison/computation steps every time. If you consider <code class="inline-code">factorize(..)</code>, it&#39;s calling <code class="inline-code">isPrime(..)</code> many times as it computes the list of factors. And there&#39;s a good chance most of those calls are repeats. That&#39;s a lot of wasted work!</p>
+<p>The first part of this exercise is to use closure to implement a cache to remember the results of <code class="inline-code">isPrime(..)</code>, so that the primality (<code class="inline-code">true</code> or <code class="inline-code">false</code>) of a given number is only ever computed once. Hint: we already showed this sort of caching in Chapter 6 with <code class="inline-code">factorial(..)</code>.</p>
+<p>If you look at <code class="inline-code">factorize(..)</code>, it&#39;s implemented with recursion, meaning it calls itself repeatedly. That again means we may likely see a lot of wasted calls to compute prime factors for the same number. So the second part of the exercise is to use the same closure cache technique for <code class="inline-code">factorize(..)</code>.</p>
+<p>Use separate closures for caching of <code class="inline-code">isPrime(..)</code> and <code class="inline-code">factorize(..)</code>, rather than putting them inside a single scope.</p>
+<p>Try the exercise for yourself, then check out the suggested solution at the end of this appendix.</p>
+<h3 id="a-word-about-memory" class="prose-h prose-h3"><a class="prose-h__anchor" href="#a-word-about-memory" aria-label="Link to this section">#</a>A Word About Memory</h3>
+<p>I want to share a little quick note about this closure cache technique and the impacts it has on your application&#39;s performance.</p>
+<p>We can see that in saving the repeated calls, we improve computation speed (in some cases, by a dramatic amount). But this usage of closure is making an explicit trade-off that you should be very aware of.</p>
+<p>The trade-off is memory. We&#39;re essentially growing our cache (in memory) unboundedly. If the functions in question were called many millions of times with mostly unique inputs, we&#39;d be chewing up a lot of memory. This can definitely be worth the expense, but only if we think it&#39;s likely we see repetition of common inputs so that we&#39;re taking advantage of the cache.</p>
+<p>If most every call will have a unique input, and the cache is essentially never <em>used</em> to any benefit, this is an inappropriate technique to employ.</p>
+<p>It also might be a good idea to have a more sophisticated caching approach, such as an LRU (least recently used) cache, that limits its size; as it runs up to the limit, an LRU evicts the values that are... well, least recently used!</p>
+<p>The downside here is that LRU is quite non-trivial in its own right. You&#39;ll want to use a highly optimized implementation of LRU, and be keenly aware of all the trade-offs at play.</p>
+<h2 id="closure-part-2" class="prose-h prose-h2"><a class="prose-h__anchor" href="#closure-part-2" aria-label="Link to this section">#</a>Closure (PART 2)</h2>
+<p>In this exercise, we&#39;re going to again practice closure by defining a <code class="inline-code">toggle(..)</code> utility that gives us a value toggler.</p>
+<p>You will pass one or more values (as arguments) into <code class="inline-code">toggle(..)</code>, and get back a function. That returned function will alternate/rotate between all the passed-in values in order, one at a time, as it&#39;s called repeatedly.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">toggle</span><span class="token punctuation">(</span><span class="token comment">/* .. */</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> hello <span class="token operator">=</span> <span class="token function">toggle</span><span class="token punctuation">(</span><span class="token string">"hello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> onOff <span class="token operator">=</span> <span class="token function">toggle</span><span class="token punctuation">(</span><span class="token string">"on"</span><span class="token punctuation">,</span><span class="token string">"off"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> speed <span class="token operator">=</span> <span class="token function">toggle</span><span class="token punctuation">(</span><span class="token string">"slow"</span><span class="token punctuation">,</span><span class="token string">"medium"</span><span class="token punctuation">,</span><span class="token string">"fast"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "hello"</span>
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "hello"</span>
+
+<span class="token function">onOff</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "on"</span>
+<span class="token function">onOff</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "off"</span>
+<span class="token function">onOff</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "on"</span>
+
+<span class="token function">speed</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "slow"</span>
+<span class="token function">speed</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "medium"</span>
+<span class="token function">speed</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "fast"</span>
+<span class="token function">speed</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "slow"</span></code></pre>
+</figure>
+<p>The corner case of passing in no values to <code class="inline-code">toggle(..)</code> is not very important; such a toggler instance could just always return <code class="inline-code">undefined</code>.</p>
+<p>Try the exercise for yourself, then check out the suggested solution at the end of this appendix.</p>
+<h2 id="closure-part-3" class="prose-h prose-h2"><a class="prose-h__anchor" href="#closure-part-3" aria-label="Link to this section">#</a>Closure (PART 3)</h2>
+<p>In this third and final exercise on closure, we&#39;re going to implement a basic calculator. The <code class="inline-code">calculator()</code> function will produce an instance of a calculator that maintains its own state, in the form of a function (<code class="inline-code">calc(..)</code>, below):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">calculator</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> calc <span class="token operator">=</span> <span class="token function">calculator</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Each time <code class="inline-code">calc(..)</code> is called, you&#39;ll pass in a single character that represents a keypress of a calculator button. To keep things more straightforward, we&#39;ll restrict our calculator to supporting entering only digits (0-9), arithmetic operations (+, -, *, /), and &quot;=&quot; to compute the operation. Operations are processed strictly in the order entered; there&#39;s no &quot;( )&quot; grouping or operator precedence.</p>
+<p>We don&#39;t support entering decimals, but the divide operation can result in them. We don&#39;t support entering negative numbers, but the &quot;-&quot; operation can result in them. So, you should be able to produce any negative or decimal number by first entering an operation to compute it. You can then keep computing with that value.</p>
+<p>The return of <code class="inline-code">calc(..)</code> calls should mimic what would be shown on a real calculator, like reflecting what was just pressed, or computing the total when pressing &quot;=&quot;.</p>
+<p>For example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"4"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 4</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"+"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// +</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"7"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 7</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"3"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 3</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"-"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// -</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"2"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 2</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 75</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"*"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// *</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"4"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 4</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 300</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"5"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 5</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"-"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// -</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"5"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 5</span>
+<span class="token function">calc</span><span class="token punctuation">(</span><span class="token string">"="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 0</span></code></pre>
+</figure>
+<p>Since this usage is a bit clumsy, here&#39;s a <code class="inline-code">useCalc(..)</code> helper, that runs the calculator with characters one at a time from a string, and computes the display each time:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">useCalc</span><span class="token punctuation">(</span><span class="token parameter">calc<span class="token punctuation">,</span>keys</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">[</span><span class="token operator">...</span>keys<span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">reduce</span><span class="token punctuation">(</span>
+        <span class="token keyword">function</span> <span class="token function">showDisplay</span><span class="token punctuation">(</span><span class="token parameter">display<span class="token punctuation">,</span>key</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            <span class="token keyword">var</span> ret <span class="token operator">=</span> <span class="token function">String</span><span class="token punctuation">(</span> <span class="token function">calc</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">return</span> <span class="token punctuation">(</span>
+                display <span class="token operator">+</span>
+                <span class="token punctuation">(</span>
+                  <span class="token punctuation">(</span>ret <span class="token operator">!=</span> <span class="token string">""</span> <span class="token operator">&amp;&amp;</span> key <span class="token operator">==</span> <span class="token string">"="</span><span class="token punctuation">)</span> <span class="token operator">?</span>
+                      <span class="token string-property property">"="</span> <span class="token operator">:</span>
+                      <span class="token string">""</span>
+                <span class="token punctuation">)</span> <span class="token operator">+</span>
+                ret
+            <span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token string">""</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"4+3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// 4+3=7</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"+9="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// +9=16</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"*8="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// *5=128</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"7*2*3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// 7*2*3=42</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"1/0="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// 1/0=ERR</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"+3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// +3=ERR</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"51="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// 51</span></code></pre>
+</figure>
+<p>The most sensible usage of this <code class="inline-code">useCalc(..)</code> helper is to always have &quot;=&quot; be the last character entered.</p>
+<p>Some of the formatting of the totals displayed by the calculator require special handling. I&#39;m providing this <code class="inline-code">formatTotal(..)</code> function, which your calculator should use whenever it&#39;s going to return a current computed total (after an <code class="inline-code">&quot;=&quot;</code> is entered):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">formatTotal</span><span class="token punctuation">(</span><span class="token parameter">display</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>Number<span class="token punctuation">.</span><span class="token function">isFinite</span><span class="token punctuation">(</span>display<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// constrain display to max 11 chars</span>
+        <span class="token keyword">let</span> maxDigits <span class="token operator">=</span> <span class="token number">11</span><span class="token punctuation">;</span>
+        <span class="token comment">// reserve space for "e+" notation?</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>Math<span class="token punctuation">.</span><span class="token function">abs</span><span class="token punctuation">(</span>display<span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">99999999999</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            maxDigits <span class="token operator">-=</span> <span class="token number">6</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token comment">// reserve space for "-"?</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>display <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            maxDigits<span class="token operator">--</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment">// whole number?</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>Number<span class="token punctuation">.</span><span class="token function">isInteger</span><span class="token punctuation">(</span>display<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            display <span class="token operator">=</span> display
+                <span class="token punctuation">.</span><span class="token function">toPrecision</span><span class="token punctuation">(</span>maxDigits<span class="token punctuation">)</span>
+                <span class="token punctuation">.</span><span class="token function">replace</span><span class="token punctuation">(</span><span class="token regex"><span class="token regex-delimiter">/</span><span class="token regex-source language-regex">\.0+$</span><span class="token regex-delimiter">/</span></span><span class="token punctuation">,</span><span class="token string">""</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token comment">// decimal</span>
+        <span class="token keyword">else</span> <span class="token punctuation">{</span>
+            <span class="token comment">// reserve space for "."</span>
+            maxDigits<span class="token operator">--</span><span class="token punctuation">;</span>
+            <span class="token comment">// reserve space for leading "0"?</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>
+                Math<span class="token punctuation">.</span><span class="token function">abs</span><span class="token punctuation">(</span>display<span class="token punctuation">)</span> <span class="token operator">>=</span> <span class="token number">0</span> <span class="token operator">&amp;&amp;</span>
+                Math<span class="token punctuation">.</span><span class="token function">abs</span><span class="token punctuation">(</span>display<span class="token punctuation">)</span> <span class="token operator">&lt;</span> <span class="token number">1</span>
+            <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                maxDigits<span class="token operator">--</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+            display <span class="token operator">=</span> display
+                <span class="token punctuation">.</span><span class="token function">toPrecision</span><span class="token punctuation">(</span>maxDigits<span class="token punctuation">)</span>
+                <span class="token punctuation">.</span><span class="token function">replace</span><span class="token punctuation">(</span><span class="token regex"><span class="token regex-delimiter">/</span><span class="token regex-source language-regex">0+$</span><span class="token regex-delimiter">/</span></span><span class="token punctuation">,</span><span class="token string">""</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">else</span> <span class="token punctuation">{</span>
+        display <span class="token operator">=</span> <span class="token string">"ERR"</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> display<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>Don&#39;t worry too much about how <code class="inline-code">formatTotal(..)</code> works. Most of its logic is a bunch of handling to limit the calculator display to 11 characters max, even if negatives, repeating decimals, or even &quot;e+&quot; exponential notation is required.</p>
+<p>Again, don&#39;t get too mired in the mud around calculator-specific behavior. Focus on the <em>memory</em> of closure.</p>
+<p>Try the exercise for yourself, then check out the suggested solution at the end of this appendix.</p>
+<h2 id="modules" class="prose-h prose-h2"><a class="prose-h__anchor" href="#modules" aria-label="Link to this section">#</a>Modules</h2>
+<p>This exercise is to convert the calculator from Closure (PART 3) into a module.</p>
+<p>We&#39;re not adding any additional functionality to the calculator, only changing its interface. Instead of calling a single function <code class="inline-code">calc(..)</code>, we&#39;ll be calling specific methods on the public API for each &quot;keypress&quot; of our calculator. The outputs stay the same.</p>
+<p>This module should be expressed as a classic module factory function called <code class="inline-code">calculator()</code>, instead of a singleton IIFE, so that multiple calculators can be created if desired.</p>
+<p>The public API should include the following methods:</p>
+<ul>
+<li><code class="inline-code">number(..)</code> (input: the character/number &quot;pressed&quot;)</li>
+<li><code class="inline-code">plus()</code></li>
+<li><code class="inline-code">minus()</code></li>
+<li><code class="inline-code">mult()</code></li>
+<li><code class="inline-code">div()</code></li>
+<li><code class="inline-code">eq()</code></li>
+</ul>
+<p>Usage would look like:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> calc <span class="token operator">=</span> <span class="token function">calculator</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+calc<span class="token punctuation">.</span><span class="token function">number</span><span class="token punctuation">(</span><span class="token string">"4"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 4</span>
+calc<span class="token punctuation">.</span><span class="token function">plus</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>          <span class="token comment">// +</span>
+calc<span class="token punctuation">.</span><span class="token function">number</span><span class="token punctuation">(</span><span class="token string">"7"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 7</span>
+calc<span class="token punctuation">.</span><span class="token function">number</span><span class="token punctuation">(</span><span class="token string">"3"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 3</span>
+calc<span class="token punctuation">.</span><span class="token function">minus</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// -</span>
+calc<span class="token punctuation">.</span><span class="token function">number</span><span class="token punctuation">(</span><span class="token string">"2"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 2</span>
+calc<span class="token punctuation">.</span><span class="token function">eq</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// 75</span></code></pre>
+</figure>
+<p><code class="inline-code">formatTotal(..)</code> remains the same from that previous exercise. But the <code class="inline-code">useCalc(..)</code> helper needs to be adjusted to work with the module API:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">useCalc</span><span class="token punctuation">(</span><span class="token parameter">calc<span class="token punctuation">,</span>keys</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> keyMappings <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token string-property property">"+"</span><span class="token operator">:</span> <span class="token string">"plus"</span><span class="token punctuation">,</span>
+        <span class="token string-property property">"-"</span><span class="token operator">:</span> <span class="token string">"minus"</span><span class="token punctuation">,</span>
+        <span class="token string-property property">"*"</span><span class="token operator">:</span> <span class="token string">"mult"</span><span class="token punctuation">,</span>
+        <span class="token string-property property">"/"</span><span class="token operator">:</span> <span class="token string">"div"</span><span class="token punctuation">,</span>
+        <span class="token string-property property">"="</span><span class="token operator">:</span> <span class="token string">"eq"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token punctuation">[</span><span class="token operator">...</span>keys<span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">reduce</span><span class="token punctuation">(</span>
+        <span class="token keyword">function</span> <span class="token function">showDisplay</span><span class="token punctuation">(</span><span class="token parameter">display<span class="token punctuation">,</span>key</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            <span class="token keyword">var</span> fn <span class="token operator">=</span> keyMappings<span class="token punctuation">[</span>key<span class="token punctuation">]</span> <span class="token operator">||</span> <span class="token string">"number"</span><span class="token punctuation">;</span>
+            <span class="token keyword">var</span> ret <span class="token operator">=</span> <span class="token function">String</span><span class="token punctuation">(</span> calc<span class="token punctuation">[</span>fn<span class="token punctuation">]</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">return</span> <span class="token punctuation">(</span>
+                display <span class="token operator">+</span>
+                <span class="token punctuation">(</span>
+                  <span class="token punctuation">(</span>ret <span class="token operator">!=</span> <span class="token string">""</span> <span class="token operator">&amp;&amp;</span> key <span class="token operator">==</span> <span class="token string">"="</span><span class="token punctuation">)</span> <span class="token operator">?</span>
+                      <span class="token string-property property">"="</span> <span class="token operator">:</span>
+                      <span class="token string">""</span>
+                <span class="token punctuation">)</span> <span class="token operator">+</span>
+                ret
+            <span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token string">""</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"4+3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// 4+3=7</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"+9="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// +9=16</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"*8="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// *5=128</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"7*2*3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// 7*2*3=42</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"1/0="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// 1/0=ERR</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"+3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// +3=ERR</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"51="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// 51</span></code></pre>
+</figure>
+<p>Try the exercise for yourself, then check out the suggested solution at the end of this appendix.</p>
+<p>As you work on this exercise, also spend some time considering the pros/cons of representing the calculator as a module as opposed to the closure-function approach from the previous exercise.</p>
+<p>BONUS: write out a few sentences explaining your thoughts.</p>
+<p>BONUS #2: try converting your module to other module formats, including: UMD, CommonJS, and ESM (ES Modules).</p>
+<h2 id="suggested-solutions" class="prose-h prose-h2"><a class="prose-h__anchor" href="#suggested-solutions" aria-label="Link to this section">#</a>Suggested Solutions</h2>
+<p>Hopefully you&#39;ve tried out the exercises before you&#39;re reading this far. No cheating!</p>
+<p>Remember, each suggested solution is just one of a bunch of different ways to approach the problems. They&#39;re not &quot;the right answer,&quot; but they do illustrate a reasonable way to approach each exercise.</p>
+<p>The most important benefit you can get from reading these suggested solutions is to compare them to your code and analyze why we each made similar or different choices. Don&#39;t get into too much bikeshedding; try to stay focused on the main topic rather than the small details.</p>
+<h3 id="suggested-buckets-of-marbles" class="prose-h prose-h3"><a class="prose-h__anchor" href="#suggested-buckets-of-marbles" aria-label="Link to this section">#</a>Suggested: Buckets of Marbles</h3>
+<p>The <em>Buckets of Marbles Exercise</em> can be solved like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// RED(1)</span>
+<span class="token keyword">const</span> howMany <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Sieve of Eratosthenes</span>
+<span class="token keyword">function</span> <span class="token function">findPrimes</span><span class="token punctuation">(</span><span class="token parameter">howMany</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// BLUE(2)</span>
+    <span class="token keyword">var</span> sieve <span class="token operator">=</span> <span class="token function">Array</span><span class="token punctuation">(</span>howMany<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">fill</span><span class="token punctuation">(</span><span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">var</span> max <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">sqrt</span><span class="token punctuation">(</span>howMany<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> max<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// GREEN(3)</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>sieve<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token comment">// ORANGE(4)</span>
+            <span class="token keyword">let</span> j <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">pow</span><span class="token punctuation">(</span>i<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> k <span class="token operator">=</span> j<span class="token punctuation">;</span> k <span class="token operator">&lt;</span> howMany<span class="token punctuation">;</span> k <span class="token operator">+=</span> i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token comment">// PURPLE(5)</span>
+                sieve<span class="token punctuation">[</span>k<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">return</span> sieve
+        <span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">getPrime</span><span class="token punctuation">(</span><span class="token parameter">flag<span class="token punctuation">,</span>prime</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            <span class="token comment">// PINK(6)</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>flag<span class="token punctuation">)</span> <span class="token keyword">return</span> prime<span class="token punctuation">;</span>
+            <span class="token keyword">return</span> flag<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token function">filter</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">onlyPrimes</span><span class="token punctuation">(</span><span class="token parameter">v</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            <span class="token comment">// YELLOW(7)</span>
+            <span class="token keyword">return</span> <span class="token operator">!</span><span class="token operator">!</span>v<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">findPrimes</span><span class="token punctuation">(</span>howMany<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// [</span>
+<span class="token comment">//    2, 3, 5, 7, 11, 13, 17,</span>
+<span class="token comment">//    19, 23, 29, 31, 37, 41,</span>
+<span class="token comment">//    43, 47, 53, 59, 61, 67,</span>
+<span class="token comment">//    71, 73, 79, 83, 89, 97</span>
+<span class="token comment">// ]</span></code></pre>
+</figure>
+<h3 id="suggested-closure-part-1" class="prose-h prose-h3"><a class="prose-h__anchor" href="#suggested-closure-part-1" aria-label="Link to this section">#</a>Suggested: Closure (PART 1)</h3>
+<p>The <em>Closure Exercise (PART 1)</em> for <code class="inline-code">isPrime(..)</code> and <code class="inline-code">factorize(..)</code>, can be solved like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> isPrime <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">isPrime</span><span class="token punctuation">(</span><span class="token parameter">v</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token keyword">var</span> primes <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">isPrime</span><span class="token punctuation">(</span><span class="token parameter">v</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>v <span class="token keyword">in</span> primes<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> primes<span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>v <span class="token operator">&lt;=</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token punctuation">(</span>primes<span class="token punctuation">[</span>v<span class="token punctuation">]</span> <span class="token operator">=</span> v <span class="token operator">></span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>v <span class="token operator">%</span> <span class="token number">2</span> <span class="token operator">==</span> <span class="token number">0</span> <span class="token operator">||</span> v <span class="token operator">%</span> <span class="token number">3</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token punctuation">(</span>primes<span class="token punctuation">[</span>v<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">let</span> vSqrt <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">sqrt</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">;</span> i <span class="token operator">&lt;=</span> vSqrt<span class="token punctuation">;</span> i <span class="token operator">+=</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>v <span class="token operator">%</span> i <span class="token operator">==</span> <span class="token number">0</span> <span class="token operator">||</span> v <span class="token operator">%</span> <span class="token punctuation">(</span>i <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token keyword">return</span> <span class="token punctuation">(</span>primes<span class="token punctuation">[</span>v<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> <span class="token punctuation">(</span>primes<span class="token punctuation">[</span>v<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> factorize <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">factorize</span><span class="token punctuation">(</span><span class="token parameter">v</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token keyword">var</span> factors <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">findFactors</span><span class="token punctuation">(</span><span class="token parameter">v</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>v <span class="token keyword">in</span> factors<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> factors<span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">isPrime</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">let</span> i <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>Math<span class="token punctuation">.</span><span class="token function">sqrt</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">while</span> <span class="token punctuation">(</span>v <span class="token operator">%</span> i <span class="token operator">!=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                i<span class="token operator">--</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+            <span class="token keyword">return</span> <span class="token punctuation">(</span>factors<span class="token punctuation">[</span>v<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+                <span class="token operator">...</span><span class="token function">findFactors</span><span class="token punctuation">(</span>i<span class="token punctuation">)</span><span class="token punctuation">,</span>
+                <span class="token operator">...</span><span class="token function">findFactors</span><span class="token punctuation">(</span>v <span class="token operator">/</span> i<span class="token punctuation">)</span>
+            <span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> <span class="token punctuation">(</span>factors<span class="token punctuation">[</span>v<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>The general steps I used for each utility:</p>
+<ol>
+<li><p>Wrap an IIFE to define the scope for the cache variable to reside.</p>
+</li>
+<li><p>In the underlying call, first check the cache, and if a result is already known, return.</p>
+</li>
+<li><p>At each place where a <code class="inline-code">return</code> was happening originally, assign to the cache and just return the results of that assignment operation—this is a space savings trick mostly just for brevity in the book.</p>
+</li>
+</ol>
+<p>I also renamed the inner function from <code class="inline-code">factorize(..)</code> to <code class="inline-code">findFactors(..)</code>. That&#39;s not technically necessary, but it helps it make clearer which function the recursive calls invoke.</p>
+<h3 id="suggested-closure-part-2" class="prose-h prose-h3"><a class="prose-h__anchor" href="#suggested-closure-part-2" aria-label="Link to this section">#</a>Suggested: Closure (PART 2)</h3>
+<p>The <em>Closure Exercise (PART 2)</em> <code class="inline-code">toggle(..)</code> can be solved like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">toggle</span><span class="token punctuation">(</span><span class="token parameter"><span class="token operator">...</span>vals</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> unset <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token keyword">var</span> cur <span class="token operator">=</span> unset<span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">next</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token comment">// save previous value back at</span>
+        <span class="token comment">// the end of the list</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>cur <span class="token operator">!=</span> unset<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            vals<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>cur<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        cur <span class="token operator">=</span> vals<span class="token punctuation">.</span><span class="token function">shift</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> cur<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> hello <span class="token operator">=</span> <span class="token function">toggle</span><span class="token punctuation">(</span><span class="token string">"hello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> onOff <span class="token operator">=</span> <span class="token function">toggle</span><span class="token punctuation">(</span><span class="token string">"on"</span><span class="token punctuation">,</span><span class="token string">"off"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> speed <span class="token operator">=</span> <span class="token function">toggle</span><span class="token punctuation">(</span><span class="token string">"slow"</span><span class="token punctuation">,</span><span class="token string">"medium"</span><span class="token punctuation">,</span><span class="token string">"fast"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "hello"</span>
+<span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "hello"</span>
+
+<span class="token function">onOff</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "on"</span>
+<span class="token function">onOff</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "off"</span>
+<span class="token function">onOff</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "on"</span>
+
+<span class="token function">speed</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "slow"</span>
+<span class="token function">speed</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "medium"</span>
+<span class="token function">speed</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "fast"</span>
+<span class="token function">speed</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "slow"</span></code></pre>
+</figure>
+<h3 id="suggested-closure-part-3" class="prose-h prose-h3"><a class="prose-h__anchor" href="#suggested-closure-part-3" aria-label="Link to this section">#</a>Suggested: Closure (PART 3)</h3>
+<p>The <em>Closure Exercise (PART 3)</em> <code class="inline-code">calculator()</code> can be solved like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// from earlier:</span>
+<span class="token comment">//</span>
+<span class="token comment">// function useCalc(..) { .. }</span>
+<span class="token comment">// function formatTotal(..) { .. }</span>
+
+<span class="token keyword">function</span> <span class="token function">calculator</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> currentTotal <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token keyword">var</span> currentVal <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+    <span class="token keyword">var</span> currentOper <span class="token operator">=</span> <span class="token string">"="</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> pressKey<span class="token punctuation">;</span>
+
+    <span class="token comment">// ********************</span>
+
+    <span class="token keyword">function</span> <span class="token function">pressKey</span><span class="token punctuation">(</span><span class="token parameter">key</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token comment">// number key?</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token regex"><span class="token regex-delimiter">/</span><span class="token regex-source language-regex">\d</span><span class="token regex-delimiter">/</span></span><span class="token punctuation">.</span><span class="token function">test</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            currentVal <span class="token operator">+=</span> key<span class="token punctuation">;</span>
+            <span class="token keyword">return</span> key<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token comment">// operator key?</span>
+        <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token regex"><span class="token regex-delimiter">/</span><span class="token regex-source language-regex">[+*/-]</span><span class="token regex-delimiter">/</span></span><span class="token punctuation">.</span><span class="token function">test</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token comment">// multiple operations in a series?</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>
+                currentOper <span class="token operator">!=</span> <span class="token string">"="</span> <span class="token operator">&amp;&amp;</span>
+                currentVal <span class="token operator">!=</span> <span class="token string">""</span>
+            <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token comment">// implied '=' keypress</span>
+                <span class="token function">pressKey</span><span class="token punctuation">(</span><span class="token string">"="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+            <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>currentVal <span class="token operator">!=</span> <span class="token string">""</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                currentTotal <span class="token operator">=</span> <span class="token function">Number</span><span class="token punctuation">(</span>currentVal<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+            currentOper <span class="token operator">=</span> key<span class="token punctuation">;</span>
+            currentVal <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+            <span class="token keyword">return</span> key<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token comment">// = key?</span>
+        <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>
+            key <span class="token operator">==</span> <span class="token string">"="</span> <span class="token operator">&amp;&amp;</span>
+            currentOper <span class="token operator">!=</span> <span class="token string">"="</span>
+        <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            currentTotal <span class="token operator">=</span> <span class="token function">op</span><span class="token punctuation">(</span>
+                currentTotal<span class="token punctuation">,</span>
+                currentOper<span class="token punctuation">,</span>
+                <span class="token function">Number</span><span class="token punctuation">(</span>currentVal<span class="token punctuation">)</span>
+            <span class="token punctuation">)</span><span class="token punctuation">;</span>
+            currentOper <span class="token operator">=</span> <span class="token string">"="</span><span class="token punctuation">;</span>
+            currentVal <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+            <span class="token keyword">return</span> <span class="token function">formatTotal</span><span class="token punctuation">(</span>currentTotal<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> <span class="token string">""</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">function</span> <span class="token function">op</span><span class="token punctuation">(</span><span class="token parameter">val1<span class="token punctuation">,</span>oper<span class="token punctuation">,</span>val2</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">var</span> ops <span class="token operator">=</span> <span class="token punctuation">{</span>
+            <span class="token comment">// NOTE: using arrow functions</span>
+            <span class="token comment">// only for brevity in the book</span>
+            <span class="token string-property property">"+"</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">v1<span class="token punctuation">,</span>v2</span><span class="token punctuation">)</span> <span class="token operator">=></span> v1 <span class="token operator">+</span> v2<span class="token punctuation">,</span>
+            <span class="token string-property property">"-"</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">v1<span class="token punctuation">,</span>v2</span><span class="token punctuation">)</span> <span class="token operator">=></span> v1 <span class="token operator">-</span> v2<span class="token punctuation">,</span>
+            <span class="token string-property property">"*"</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">v1<span class="token punctuation">,</span>v2</span><span class="token punctuation">)</span> <span class="token operator">=></span> v1 <span class="token operator">*</span> v2<span class="token punctuation">,</span>
+            <span class="token string-property property">"/"</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">v1<span class="token punctuation">,</span>v2</span><span class="token punctuation">)</span> <span class="token operator">=></span> v1 <span class="token operator">/</span> v2
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> ops<span class="token punctuation">[</span>oper<span class="token punctuation">]</span><span class="token punctuation">(</span>val1<span class="token punctuation">,</span>val2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> calc <span class="token operator">=</span> <span class="token function">calculator</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"4+3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// 4+3=7</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"+9="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// +9=16</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"*8="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// *5=128</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"7*2*3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// 7*2*3=42</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"1/0="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// 1/0=ERR</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"+3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// +3=ERR</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"51="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// 51</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>Remember: this exercise is about closure. Don&#39;t focus too much on the actual mechanics of a calculator, but rather on whether you are properly <em>remembering</em> the calculator state across function calls.</p>
+</aside><h3 id="suggested-modules" class="prose-h prose-h3"><a class="prose-h__anchor" href="#suggested-modules" aria-label="Link to this section">#</a>Suggested: Modules</h3>
+<p>The <em>Modules Exercise</em> <code class="inline-code">calculator()</code> can be solved like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// from earlier:</span>
+<span class="token comment">//</span>
+<span class="token comment">// function useCalc(..) { .. }</span>
+<span class="token comment">// function formatTotal(..) { .. }</span>
+
+<span class="token keyword">function</span> <span class="token function">calculator</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> currentTotal <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token keyword">var</span> currentVal <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+    <span class="token keyword">var</span> currentOper <span class="token operator">=</span> <span class="token string">"="</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">var</span> publicAPI <span class="token operator">=</span> <span class="token punctuation">{</span>
+        number<span class="token punctuation">,</span>
+        eq<span class="token punctuation">,</span>
+        <span class="token function">plus</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token function">operator</span><span class="token punctuation">(</span><span class="token string">"+"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token function">minus</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token function">operator</span><span class="token punctuation">(</span><span class="token string">"-"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token function">mult</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token function">operator</span><span class="token punctuation">(</span><span class="token string">"*"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token function">div</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token function">operator</span><span class="token punctuation">(</span><span class="token string">"/"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> publicAPI<span class="token punctuation">;</span>
+
+    <span class="token comment">// ********************</span>
+
+    <span class="token keyword">function</span> <span class="token function">number</span><span class="token punctuation">(</span><span class="token parameter">key</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// number key?</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token regex"><span class="token regex-delimiter">/</span><span class="token regex-source language-regex">\d</span><span class="token regex-delimiter">/</span></span><span class="token punctuation">.</span><span class="token function">test</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            currentVal <span class="token operator">+=</span> key<span class="token punctuation">;</span>
+            <span class="token keyword">return</span> key<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">function</span> <span class="token function">eq</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// = key?</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>currentOper <span class="token operator">!=</span> <span class="token string">"="</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            currentTotal <span class="token operator">=</span> <span class="token function">op</span><span class="token punctuation">(</span>
+                currentTotal<span class="token punctuation">,</span>
+                currentOper<span class="token punctuation">,</span>
+                <span class="token function">Number</span><span class="token punctuation">(</span>currentVal<span class="token punctuation">)</span>
+            <span class="token punctuation">)</span><span class="token punctuation">;</span>
+            currentOper <span class="token operator">=</span> <span class="token string">"="</span><span class="token punctuation">;</span>
+            currentVal <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+            <span class="token keyword">return</span> <span class="token function">formatTotal</span><span class="token punctuation">(</span>currentTotal<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> <span class="token string">""</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">function</span> <span class="token function">operator</span><span class="token punctuation">(</span><span class="token parameter">key</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// multiple operations in a series?</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>
+            currentOper <span class="token operator">!=</span> <span class="token string">"="</span> <span class="token operator">&amp;&amp;</span>
+            currentVal <span class="token operator">!=</span> <span class="token string">""</span>
+        <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token comment">// implied '=' keypress</span>
+            <span class="token function">eq</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>currentVal <span class="token operator">!=</span> <span class="token string">""</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            currentTotal <span class="token operator">=</span> <span class="token function">Number</span><span class="token punctuation">(</span>currentVal<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        currentOper <span class="token operator">=</span> key<span class="token punctuation">;</span>
+        currentVal <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> key<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">function</span> <span class="token function">op</span><span class="token punctuation">(</span><span class="token parameter">val1<span class="token punctuation">,</span>oper<span class="token punctuation">,</span>val2</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">var</span> ops <span class="token operator">=</span> <span class="token punctuation">{</span>
+            <span class="token comment">// NOTE: using arrow functions</span>
+            <span class="token comment">// only for brevity in the book</span>
+            <span class="token string-property property">"+"</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">v1<span class="token punctuation">,</span>v2</span><span class="token punctuation">)</span> <span class="token operator">=></span> v1 <span class="token operator">+</span> v2<span class="token punctuation">,</span>
+            <span class="token string-property property">"-"</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">v1<span class="token punctuation">,</span>v2</span><span class="token punctuation">)</span> <span class="token operator">=></span> v1 <span class="token operator">-</span> v2<span class="token punctuation">,</span>
+            <span class="token string-property property">"*"</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">v1<span class="token punctuation">,</span>v2</span><span class="token punctuation">)</span> <span class="token operator">=></span> v1 <span class="token operator">*</span> v2<span class="token punctuation">,</span>
+            <span class="token string-property property">"/"</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">v1<span class="token punctuation">,</span>v2</span><span class="token punctuation">)</span> <span class="token operator">=></span> v1 <span class="token operator">/</span> v2
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> ops<span class="token punctuation">[</span>oper<span class="token punctuation">]</span><span class="token punctuation">(</span>val1<span class="token punctuation">,</span>val2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> calc <span class="token operator">=</span> <span class="token function">calculator</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"4+3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// 4+3=7</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"+9="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// +9=16</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"*8="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// *5=128</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"7*2*3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// 7*2*3=42</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"1/0="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// 1/0=ERR</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"+3="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// +3=ERR</span>
+<span class="token function">useCalc</span><span class="token punctuation">(</span>calc<span class="token punctuation">,</span><span class="token string">"51="</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// 51</span></code></pre>
+</figure>
+<p>That&#39;s it for this book, congratulations on your achievement! When you&#39;re ready, move on to Book 3, <em>Objects &amp; Classes</em>.</p>
+<p>[^MathJSisPrime]: <em>Math.js: isPrime(..)</em>, <a href="https://github.com/josdejong/mathjs/blob/develop/src/function/utils/isPrime.js" target="_blank" rel="noopener">https://github.com/josdejong/mathjs/blob/develop/src/function/utils/isPrime.js</a>, 3 March 2020.</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="apA.html">
+  <span class="label">← Previous</span>
+  <b>Exploring Further</b>
+</a>
+      <span class="pager__item pager__item--next is-empty">
+  <span class="label">Next →</span>
+  <b>End of this book</b>
+</span>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>8 minutes</b> of Scope &amp; Closures behind you.</p>
+      <a class="btn btn--solid" href="../index.html#books">Pick the next book →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#buckets-of-marbles">Buckets of Marbles</a></li><li class="mini__item mini__item--d2"><a href="#closure-part-1">Closure (PART 1)</a></li><li class="mini__item mini__item--d3"><a href="#a-word-about-memory">A Word About Memory</a></li><li class="mini__item mini__item--d2"><a href="#closure-part-2">Closure (PART 2)</a></li><li class="mini__item mini__item--d2"><a href="#closure-part-3">Closure (PART 3)</a></li><li class="mini__item mini__item--d2"><a href="#modules">Modules</a></li><li class="mini__item mini__item--d2"><a href="#suggested-solutions">Suggested Solutions</a></li><li class="mini__item mini__item--d3"><a href="#suggested-buckets-of-marbles">Suggested: Buckets of Marbles</a></li><li class="mini__item mini__item--d3"><a href="#suggested-closure-part-1">Suggested: Closure (PART 1)</a></li><li class="mini__item mini__item--d3"><a href="#suggested-closure-part-2">Suggested: Closure (PART 2)</a></li><li class="mini__item mini__item--d3"><a href="#suggested-closure-part-3">Suggested: Closure (PART 3)</a></li><li class="mini__item mini__item--d3"><a href="#suggested-modules">Suggested: Modules</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

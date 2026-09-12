@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delegation — Objects &amp; Classes — YDKJS Yet</title>
+<meta name="description" content="Objects &amp; Classes: Delegation. 12 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Delegation — Objects &amp; Classes — YDKJS Yet">
+<meta property="og:description" content="Objects &amp; Classes: Delegation. 12 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#FF4FA3" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#FF4FA3;--accent-ink:#111111"
+  data-chapter-id="objects-classes/ch5" data-book="objects-classes"
+  data-prev="ch4.html" data-next="thanks.html">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#FF4FA3">
+        <span class="label">Book 03</span>
+        <b>Objects &amp; Classes</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="objects-classes/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">Object Foundations</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch2"><a href="ch2.html" class="">
+  <span class="snav__n">02</span>
+  <span class="snav__t">How Objects Work</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch3"><a href="ch3.html" class="">
+  <span class="snav__n">03</span>
+  <span class="snav__t">Classy Objects</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch4"><a href="ch4.html" class="">
+  <span class="snav__n">04</span>
+  <span class="snav__t">This Works</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch5"><a href="ch5.html" class="is-current">
+  <span class="snav__n">05</span>
+  <span class="snav__t">Delegation</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/thanks"><a href="thanks.html" class="">
+  <span class="snav__n">TY</span>
+  <span class="snav__t">Thank You</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Objects &amp; Classes</a></p>
+      <h1 class="page__title">Delegation</h1>
+      <div class="page__meta">
+        <span class="chip">12 min read</span>
+        <span class="chip">2,593 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><aside class="callout callout--note" data-tag="NOTE"><p>Work in progress</p>
+</aside><p>We&#39;ve thoroughly explored objects, prototypes, classes, and now the <code class="inline-code">this</code> keyword. But we&#39;re now going to revisit what we&#39;ve learned so far from a bit of a different perspective.</p>
+<p>What if you could leverage all the power of the objects, prototypes, and dynamic <code class="inline-code">this</code> mechanisms together, without ever using <code class="inline-code">class</code> or any of its descendants?</p>
+<p>In fact, I would argue JS is inherently less class-oriented than the <code class="inline-code">class</code> keyword might appear. Because JS is a dynamic, prototypal language, its strong suit is actually... <em>delegation</em>.</p>
+<h2 id="preamble" class="prose-h prose-h2"><a class="prose-h__anchor" href="#preamble" aria-label="Link to this section">#</a>Preamble</h2>
+<p>Before we begin looking at delegation, I want to offer a word of caution. This perspective on JS&#39;s object <code class="inline-code">[[Prototype]]</code> and <code class="inline-code">this</code> function context mechanisms is <em>not</em> mainstream. It&#39;s <em>not</em> how framework authors and libraries utilize JS. You won&#39;t, to my knowledge, find any big apps out there using this pattern.</p>
+<p>So why on earth would I devote a chapter to such a pattern, if it&#39;s so unpopular?</p>
+<p>Good question. The cheeky answer is: because it&#39;s my book and I can do what I feel like!</p>
+<p>But the deeper answer is, because I think developing <em>this</em> understanding of one of the language&#39;s core pillars helps you <em>even if</em> all you ever do is use <code class="inline-code">class</code>-style JS patterns.</p>
+<p>To be clear, delegation is not my invention. It&#39;s been around as a design pattern for decades. And for a long time, developers argued that prototypal delegation was <em>just</em> the dynamic form of inheritance.[^TreatyOfOrlando] But I think that was a mistake to conflate the two.[^ClassVsPrototype]</p>
+<p>For the purposes of this chapter, I&#39;m going to present delegation, as implemented via JS mechanics, as an alternative design pattern, positioned somewhere between class-orientation and object-closure/module patterns.</p>
+<p>The first step is to <em>de-construct</em> the <code class="inline-code">class</code> mechanism down to its individual parts. Then we&#39;ll cherry-pick and mix the parts a bit differently.</p>
+<h2 id="what-s-a-constructor-anyway" class="prose-h prose-h2"><a class="prose-h__anchor" href="#what-s-a-constructor-anyway" aria-label="Link to this section">#</a>What&#39;s A Constructor, Anyway?</h2>
+<p>In Chapter 3, we saw <code class="inline-code">constructor(..)</code> as the main entry point for construction of a <code class="inline-code">class</code> instance. But the <code class="inline-code">constructor(..)</code> doesn&#39;t actually do any <em>creation</em> work, it&#39;s only <em>initialization</em> work. In other words, the instance is already created by the time the <code class="inline-code">constructor(..)</code> runs and initializes it -- e.g., <code class="inline-code">this.whatever</code> types of assignments.</p>
+<p>So where does the <em>creation</em> work actually happen? In the <code class="inline-code">new</code> operator. As the section &quot;New Context Invocation&quot; in Chapter 4 explains, there are four steps the <code class="inline-code">new</code> keyword performs; the first of those is the creation of a new empty object (the instance). The <code class="inline-code">constructor(..)</code> isn&#39;t even invoked until step 3 of <code class="inline-code">new</code>&#39;s efforts.</p>
+<p>But <code class="inline-code">new</code> is not the only -- or perhaps even, best -- way to <em>create</em> an object &quot;instance&quot;. Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// a non-class "constructor"</span>
+<span class="token keyword">function</span> <span class="token function">Point2d</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// create an object (1)</span>
+    <span class="token keyword">var</span> instance <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// initialize the instance (3)</span>
+    instance<span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+    instance<span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+
+    <span class="token comment">// return the instance (4)</span>
+    <span class="token keyword">return</span> instance<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token function">Point2d</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span>x<span class="token punctuation">;</span>                    <span class="token comment">// 3</span>
+point<span class="token punctuation">.</span>y<span class="token punctuation">;</span>                    <span class="token comment">// 4</span></code></pre>
+</figure>
+<p>There&#39;s no <code class="inline-code">class</code>, just a regular function definition (<code class="inline-code">Point2d(..)</code>). There&#39;s no <code class="inline-code">new</code> invocation, just a regular function call (<code class="inline-code">Point2d(3,4)</code>). And there&#39;s no <code class="inline-code">this</code> references, just regular object property assignments (<code class="inline-code">instance.x = ..</code>).</p>
+<p>The term that&#39;s most often used to refer to this pattern of code is that <code class="inline-code">Point2d(..)</code> here is a <em>factory function</em>. Invoking it causes the construction (creation and initialization) of an object, and returns that back to us. That&#39;s an extremely common pattern, at least as common as class-oriented code.</p>
+<p>I comment-annotated <code class="inline-code">(1)</code>, <code class="inline-code">(3)</code>, and <code class="inline-code">(4)</code> in that snippet, which roughly correspond to steps 1, 3, and 4 of the <code class="inline-code">new</code> operation. But where&#39;s step 2?</p>
+<p>If you recall, step 2 of <code class="inline-code">new</code> is about linking the object (created in step 1) to another object, via its <code class="inline-code">[[Prototype]]</code> slot (see Chapter 2). So what object might we want to link our <code class="inline-code">instance</code> object to? We could link it to an object that holds functions we&#39;d like to associate/use with our instance.</p>
+<p>Let&#39;s amend the previous snippet:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> prototypeObj <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">(</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// a non-class "constructor"</span>
+<span class="token keyword">function</span> <span class="token function">Point2d</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// create an object (1)</span>
+    <span class="token keyword">var</span> instance <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token comment">// link the instance's [[Prototype]] (2)</span>
+        <span class="token literal-property property">__proto__</span><span class="token operator">:</span> prototypeObj<span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// initialize the instance (3)</span>
+    instance<span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+    instance<span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+
+    <span class="token comment">// return the instance (4)</span>
+    <span class="token keyword">return</span> instance<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token function">Point2d</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// (3,4)</span></code></pre>
+</figure>
+<p>Now you see the <code class="inline-code">__proto__</code> assignment that&#39;s setting up the internal <code class="inline-code">[[Prototype]]</code> linkage, which was the missing step 2. I used the <code class="inline-code">__proto__</code> here merely for illustration purposes; using <code class="inline-code">setPrototypeOf(..)</code> as shown in Chapter 4 would have accomplished the same task.</p>
+<h3 id="new-factory-instance" class="prose-h prose-h3"><a class="prose-h__anchor" href="#new-factory-instance" aria-label="Link to this section">#</a><em>New</em> Factory Instance</h3>
+<p>What do you think would happen if we used <code class="inline-code">new</code> to invoke the <code class="inline-code">Point2d(..)</code> function as shown here?</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> anotherPoint <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point2d</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+anotherPoint<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// (5,6)</span></code></pre>
+</figure>
+<p>Wait! What&#39;s going on here? A regular, non-<code class="inline-code">class</code> factory function in invoked with the <code class="inline-code">new</code> keyword, as if it was a <code class="inline-code">class</code>. Does that change anything about the outcome of the code?</p>
+<p>No... and yes. <code class="inline-code">anotherPoint</code> here is exactly the same object as it would have been had I not used <code class="inline-code">new</code>. But! The object that <code class="inline-code">new</code> creates, links, and assigns as <code class="inline-code">this</code> context? <em>That</em> object was completely ignored and thrown away, ultimately to be garbage collected by JS. Unfortunately, the JS engine cannot predict that you&#39;re not going to use the object that you asked <code class="inline-code">new</code> to create, so it always still gets cteated even if it goes unused.</p>
+<p>That&#39;s right! Using a <code class="inline-code">new</code> keyword against a factory function might <em>feel</em> more ergonomic or familiar, but it&#39;s quite wasteful, in that it creates <strong>two</strong> objects, and wastefully throws one of them away.</p>
+<h3 id="factory-initialization" class="prose-h prose-h3"><a class="prose-h__anchor" href="#factory-initialization" aria-label="Link to this section">#</a>Factory Initialization</h3>
+<p>In the current code example, the <code class="inline-code">Point2d(..)</code> function still looks an awful lot like a normal <code class="inline-code">constructor(..)</code> of a <code class="inline-code">class</code> definition. But what if we moved the initialization code to a separate function, say named <code class="inline-code">init(..)</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> prototypeObj <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">init</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// initialize the instance (3)</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">(</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// a non-class "constructor"</span>
+<span class="token keyword">function</span> <span class="token function">Point2d</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// create an object (1)</span>
+    <span class="token keyword">var</span> instance <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token comment">// link the instance's [[Prototype]] (2)</span>
+        <span class="token literal-property property">__proto__</span><span class="token operator">:</span> prototypeObj<span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// initialize the instance (3)</span>
+    instance<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// return the instance (4)</span>
+    <span class="token keyword">return</span> instance<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token function">Point2d</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// (3,4)</span></code></pre>
+</figure>
+<p>The <code class="inline-code">instance.init(..)</code> call makes use of the <code class="inline-code">[[Prototype]]</code> linkage set up via <code class="inline-code">__proto__</code> assignment. Thus, it <em>delegates</em> up the prototype chain to <code class="inline-code">prototypeObj.init(..)</code>, and invokes it with a <code class="inline-code">this</code> context of <code class="inline-code">instance</code> -- via <em>implicit context</em> assignment (see Chapter 4).</p>
+<p>Let&#39;s continue the deconstruction. Get ready for a switcheroo!</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> Point2d <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">init</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// initialize the instance (3)</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">(</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Whoa, what!? I discarded the <code class="inline-code">Point2d(..)</code> function, and instead renamed the <code class="inline-code">prototypeObj</code> as <code class="inline-code">Point2d</code>. Weird.</p>
+<p>But let&#39;s look at the rest of the code now:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// steps 1, 2, and 4</span>
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token literal-property property">__proto__</span><span class="token operator">:</span> Point2d<span class="token punctuation">,</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">// step 3</span>
+point<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// (3,4)</span></code></pre>
+</figure>
+<p>And one last refinement: let&#39;s use a built-in utility JS provides us, called <code class="inline-code">Object.create(..)</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// steps 1, 2, and 4</span>
+<span class="token keyword">var</span> point <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span>Point2d<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// step 3</span>
+point<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// (3,4)</span></code></pre>
+</figure>
+<p>What operations does <code class="inline-code">Object.create(..)</code> perform?</p>
+<ol>
+<li><p>create a brand new empty object, out of thin air.</p>
+</li>
+<li><p>link the <code class="inline-code">[[Prototype]]</code> of that new empty object to the function&#39;s <code class="inline-code">.prototype</code> object.</p>
+</li>
+</ol>
+<p>If those look familiar, it&#39;s because those are exactly the same first two steps of the <code class="inline-code">new</code> keyword (see Chapter 4).</p>
+<p>Let&#39;s put this back together now:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> Point2d <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">init</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">(</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span>Point2d<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// (3,4)</span></code></pre>
+</figure>
+<p>Hmmm. Take a few moments to ponder what&#39;s been derived here. How does it compare to the <code class="inline-code">class</code> approach?</p>
+<p>This pattern ditches the <code class="inline-code">class</code> and <code class="inline-code">new</code> keywords, but accomplishes the exact same outcome. The <em>cost</em>? The single <code class="inline-code">new</code> operation was broken up into two statements: <code class="inline-code">Object.create(Point2d)</code> and <code class="inline-code">point.init(3,4)</code>.</p>
+<h4 id="help-me-reconstruct" class="prose-h prose-h4"><a class="prose-h__anchor" href="#help-me-reconstruct" aria-label="Link to this section">#</a>Help Me Reconstruct!</h4>
+<p>If having those two operations separate bothers you -- is it <em>too deconstructed</em>!? -- they can always be recombined in a little factory helper:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">make</span><span class="token punctuation">(</span><span class="token parameter">objType<span class="token punctuation">,</span><span class="token operator">...</span>args</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> instance <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span>objType<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    instance<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">(</span><span class="token operator">...</span>args<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> instance<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token function">make</span><span class="token punctuation">(</span>Point2d<span class="token punctuation">,</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// (3,4)</span></code></pre>
+</figure>
+<aside class="callout callout--tip" data-tag="TIP"><p>Such a <code class="inline-code">make(..)</code> factory function helper works generally for any object-type, as long as you follow the implied convention that each <code class="inline-code">objType</code> you link to has a function named <code class="inline-code">init(..)</code> on it.</p>
+</aside><p>And of course, you can still create as many instances as you&#39;d like:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token function">make</span><span class="token punctuation">(</span>Point2d<span class="token punctuation">,</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> anotherPoint <span class="token operator">=</span> <span class="token function">make</span><span class="token punctuation">(</span>Point2d<span class="token punctuation">,</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<h2 id="ditching-class-thinking" class="prose-h prose-h2"><a class="prose-h__anchor" href="#ditching-class-thinking" aria-label="Link to this section">#</a>Ditching Class Thinking</h2>
+<p>Quite frankly, the <em>deconstruction</em> we just went through only ends up in slightly different, and maybe slightly better or slightly worse, code as compared to the <code class="inline-code">class</code> style. If that&#39;s all delegation was about, it probably wouldn&#39;t even be useful enough for more than a footnote, much less a whole chapter.</p>
+<p>But here&#39;s where we&#39;re going to really start pushing the class-oriented thinking itself, not just the syntax, aside.</p>
+<p>Class-oriented design inherently creates a hierarchy of <em>classification</em>, meaning how we divide up and group characteristics, and then stack them vertically in an inheritance chain. Moreover, defining a subclass is a specialization of the generalized base class. Instantiating is a specialization of the generalized class.</p>
+<p>Behavior in a traditional class hierarchy is a vertical composition through the layers of the inheritance chain. Attempts have been made over the decades, and even become rather popular at times, to flatten out deep hierarchies of inheritance, and favor a more horizontal composition through <em>mixins</em> and related ideas.</p>
+<p>I&#39;m not asserting there&#39;s anything wrong with those ways of approaching code. But I am saying that they aren&#39;t <em>naturally</em> how JS works, so adopting them in JS has been a long, winding, complicated road, and has variously accreted lots of nuanced syntax to retrofit on top of JS&#39;s core <code class="inline-code">[[Prototype]]</code> and <code class="inline-code">this</code> pillar.</p>
+<p>For the rest of this chapter, I intend to discard both the syntax of <code class="inline-code">class</code> <em>and</em> the thinking of <em>class</em>.</p>
+<h2 id="delegation-illustrated" class="prose-h prose-h2"><a class="prose-h__anchor" href="#delegation-illustrated" aria-label="Link to this section">#</a>Delegation Illustrated</h2>
+<p>So what is delegation about? At its core, it&#39;s about two or more <em>things</em> sharing the effort of completing a task.</p>
+<p>Instead of defining a <code class="inline-code">Point2d</code> general parent <em>thing</em> that represents shared behavior that a set of one or more child <code class="inline-code">point</code> / <code class="inline-code">anotherPoint</code> <em>things</em> inherit from, delegation moves us to building our program with discrete peer <em>things</em> that cooperate with each other.</p>
+<p>I&#39;ll sketch that out in some code:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> Coordinates <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">setX</span><span class="token punctuation">(</span><span class="token parameter">x</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">setY</span><span class="token punctuation">(</span><span class="token parameter">y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">setXY</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">setX</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">setY</span><span class="token punctuation">(</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> Inspect <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">(</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+Coordinates<span class="token punctuation">.</span><span class="token function">setXY</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span>point<span class="token punctuation">,</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+Inspect<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span>point<span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// (3,4)</span>
+
+<span class="token keyword">var</span> anotherPoint <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span>Coordinates<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+anotherPoint<span class="token punctuation">.</span><span class="token function">setXY</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+Inspect<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span>anotherPoint<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// (5,6)</span></code></pre>
+</figure>
+<p>Let&#39;s break down what&#39;s happening here.</p>
+<p>I&#39;ve defined <code class="inline-code">Coordinates</code> as a concrete object that holds some behaviors I associate with setting point coordinates (<code class="inline-code">x</code> and <code class="inline-code">y</code>). I&#39;ve also defined <code class="inline-code">Inspect</code> as a concrete object that holds some debug inspection logic, such as <code class="inline-code">toString()</code>.</p>
+<p>I then create two more concrete objects, <code class="inline-code">point</code> and <code class="inline-code">anotherPoint</code>.</p>
+<p><code class="inline-code">point</code> has no specific <code class="inline-code">[[Prototype]]</code> (default: <code class="inline-code">Object.prototype</code>). Using <em>explicit context</em> assignment (see Chapter 4), I invoke the <code class="inline-code">Coordinates.setXY(..)</code> and <code class="inline-code">Inspect.toString()</code> utilities in the context of <code class="inline-code">point</code>. That is what I call <em>explicit delegation</em>.</p>
+<p><code class="inline-code">anotherPoint</code> is <code class="inline-code">[[Prototype]]</code> linked to <code class="inline-code">Coordinates</code>, mostly for a bit of convenience. That lets me use <em>implicit context</em> assignment with <code class="inline-code">anotherPoint.setXY(..)</code>. But I can still <em>explicitly</em> share <code class="inline-code">anotherPoint</code> as context for the <code class="inline-code">Inspect.toString()</code> call. That&#39;s what I call <em>implicit delegation</em>.</p>
+<p><strong>Don&#39;t miss <em>this</em>:</strong> We still accomplished composition: we composed the behaviors from <code class="inline-code">Coordinates</code> and <code class="inline-code">Inspect</code>, during runtime function invocations with <code class="inline-code">this</code> context sharing. We didn&#39;t have to author-combine those behaviors into a single <code class="inline-code">class</code> (or base-subclass <code class="inline-code">class</code> hierarchy) for <code class="inline-code">point</code> / <code class="inline-code">anotherPoint</code> to inherit from. I like to call this runtime composition, <strong>virtual composition</strong>.</p>
+<p>The <em>point</em> here is: none of these four objects is a parent or child. They&#39;re all peers of each other, and they all have different purposes. We can organize our behavior in logical chunks (on each respective object), and share the context via <code class="inline-code">this</code> (and, optionally <code class="inline-code">[[Prototype]]</code> linkage), which ends up with the same composition outcomes as the other patterns we&#39;ve examined thus far in the book.</p>
+<p><em>That</em> is the heart of the <strong>delegation</strong> pattern, as JS embodies it.</p>
+<aside class="callout callout--tip" data-tag="TIP"><p>In the first edition of this book series, this book (&quot;this &amp; Object Prototypes&quot;) coined a term, &quot;OLOO&quot;, which stands for &quot;Objects Linked to Other Objects&quot; -- to stand in contrast to &quot;OO&quot; (&quot;Object Oriented&quot;). In this preceding example, you can see the essence of OLOO: all we have are objects, linked to and cooperating with, other objects. I find this beautiful in its simplicity.</p>
+</aside><h2 id="composing-peer-objects" class="prose-h prose-h2"><a class="prose-h__anchor" href="#composing-peer-objects" aria-label="Link to this section">#</a>Composing Peer Objects</h2>
+<p>Let&#39;s take <em>this delegation</em> even further.</p>
+<p>In the preceding snippet, <code class="inline-code">point</code> and <code class="inline-code">anotherPoint</code> merely held data, and the behaviors they delegated to were on other objects (<code class="inline-code">Coordinates</code> and <code class="inline-code">Inspect</code>). But we can add behaviors directly to any of the objects in a delegation chain, and those behaviors can even interact with each other, all through the magic of <em>virtual composition</em> (<code class="inline-code">this</code> context sharing).</p>
+<p>To illustrate, we&#39;ll evolve our current <em>point</em> example a fair bit. And as a bonus we&#39;ll actually draw our points on a <code class="inline-code">&lt;canvas&gt;</code> element in the DOM. Let&#39;s take a look:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> Canvas <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">setOrigin</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">translate</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// flip the canvas context vertically,</span>
+        <span class="token comment">// so coordinates work like on a normal</span>
+        <span class="token comment">// 2d (x,y) graph</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">scale</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">pixel</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">fillRect</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span>y<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">renderScene</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// clear the canvas</span>
+        <span class="token keyword">var</span> matrix <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">getTransform</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">resetTransform</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">clearRect</span><span class="token punctuation">(</span>
+            <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span>canvas<span class="token punctuation">.</span>width<span class="token punctuation">,</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span>canvas<span class="token punctuation">.</span>height
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">setTransform</span><span class="token punctuation">(</span>matrix<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">draw</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// &lt;-- where is draw()?</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> Coordinates <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">setX</span><span class="token punctuation">(</span><span class="token parameter">x</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">round</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">setY</span><span class="token punctuation">(</span><span class="token parameter">y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">round</span><span class="token punctuation">(</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">setXY</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">setX</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">setY</span><span class="token punctuation">(</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">render</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// &lt;-- where is render()?</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> ControlPoint <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token comment">// delegate to Coordinates</span>
+    <span class="token literal-property property">__proto__</span><span class="token operator">:</span> Coordinates<span class="token punctuation">,</span>
+
+    <span class="token comment">// NOTE: must have a &lt;canvas id="my-canvas"></span>
+    <span class="token comment">// element in the DOM</span>
+    <span class="token literal-property property">ctx</span><span class="token operator">:</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"my-canvas"</span><span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token function">getContext</span><span class="token punctuation">(</span><span class="token string">"2d"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+
+    <span class="token function">rotate</span><span class="token punctuation">(</span><span class="token parameter">angleRadians</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">var</span> rotatedX <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">cos</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span> <span class="token operator">-</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">sin</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">var</span> rotatedY <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">sin</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span> <span class="token operator">+</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">cos</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">setXY</span><span class="token punctuation">(</span>rotatedX<span class="token punctuation">,</span>rotatedY<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">draw</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// plot the point</span>
+        Canvas<span class="token punctuation">.</span><span class="token function">pixel</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">,</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">render</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// clear the canvas, and re-render</span>
+        <span class="token comment">// our control-point</span>
+        Canvas<span class="token punctuation">.</span><span class="token function">renderScene</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">// set the logical (0,0) origin at this</span>
+<span class="token comment">// physical location on the canvas</span>
+Canvas<span class="token punctuation">.</span><span class="token function">setOrigin</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span>ControlPoint<span class="token punctuation">,</span><span class="token number">100</span><span class="token punctuation">,</span><span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+ControlPoint<span class="token punctuation">.</span><span class="token function">setXY</span><span class="token punctuation">(</span><span class="token number">30</span><span class="token punctuation">,</span><span class="token number">40</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// [renders point (30,40) on the canvas]</span>
+
+<span class="token comment">// ..</span>
+<span class="token comment">// later:</span>
+
+<span class="token comment">// rotate the point about the (0,0) origin</span>
+<span class="token comment">// 90 degrees counter-clockwise</span>
+ControlPoint<span class="token punctuation">.</span><span class="token function">rotate</span><span class="token punctuation">(</span>Math<span class="token punctuation">.</span><span class="token constant">PI</span> <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// [renders point (-40,30) on the canvas]</span></code></pre>
+</figure>
+<p>OK, that&#39;s a lot of code to digest. Take your time and re-read the snippet several times. I added a couple of new concrete objects (<code class="inline-code">Canvas</code> and <code class="inline-code">ControlPoint</code>) alongside the previous <code class="inline-code">Coordinates</code> object.</p>
+<p>Make sure you see and understand the interactions between these three concrete objects.</p>
+<p><code class="inline-code">ControlPoint</code> is linked (via <code class="inline-code">__proto__</code>) to <em>implicitly delegate</em> (<code class="inline-code">[[Prototype]]</code> chain) to <code class="inline-code">Coordinates</code>.</p>
+<p>Here&#39;s an <em>explicit delegation</em>: <code class="inline-code">Canvas.setOrigin.call(ControlPoint,100,100);</code>; I&#39;m invoking the <code class="inline-code">Canvas.setOrigin(..)</code> call in the context of <code class="inline-code">ControlPoint</code>. That has the effect of sharing <code class="inline-code">ctx</code> with <code class="inline-code">setOrigin(..)</code>, via <code class="inline-code">this</code>.</p>
+<p><code class="inline-code">ControlPoint.setXY(..)</code> delegates <em>implicitly</em> to <code class="inline-code">Coordinates.setXY(..)</code>, but still in the context of <code class="inline-code">ControlPoint</code>. Here&#39;s a key detail that&#39;s easy to miss: see the <code class="inline-code">this.render()</code> inside of <code class="inline-code">Coordinates.setXY(..)</code>? Where does that come from? Since the <code class="inline-code">this</code> context is <code class="inline-code">ControlPoint</code> (not <code class="inline-code">Coordinates</code>), it&#39;s invoking <code class="inline-code">ControlPoint.render()</code>.</p>
+<p><code class="inline-code">ControlPoint.render()</code> <em>explicitly delegates</em> to <code class="inline-code">Canvas.renderScene()</code>, again still in the <code class="inline-code">ControlPoint</code> context. <code class="inline-code">renderScene()</code> calls <code class="inline-code">this.draw()</code>, but where does that come from? Yep, still from <code class="inline-code">ControlPoint</code> (via <code class="inline-code">this</code> context).</p>
+<p>And <code class="inline-code">ControlPoint.draw()</code>? It <em>explicitly delegates</em> to <code class="inline-code">Canvas.pixel(..)</code>, yet again still in the <code class="inline-code">ControlPoint</code> context.</p>
+<p>All three objects have methods that end up invoking each other. But these calls aren&#39;t particularly hard-wired. <code class="inline-code">Canvas.renderScene()</code> doesn&#39;t call <code class="inline-code">ControlPoint.draw()</code>, it calls <code class="inline-code">this.draw()</code>. That&#39;s important, because it means that <code class="inline-code">Canvas.renderScene()</code> is more flexible to use in a different <code class="inline-code">this</code> context -- e.g., against another kind of <em>point</em> object besides <code class="inline-code">ControlPoint</code>.</p>
+<p>It&#39;s through the <code class="inline-code">this</code> context, and the <code class="inline-code">[[Prototype]]</code> chain, that these three objects basically are mixed (composed) virtually together, as needed at each step, so that they work together <strong>as if they&#39;re one object rather than three seperate objects</strong>.</p>
+<p>That&#39;s the <em>beauty</em> of virtual composition as realized by the delegation pattern in JS.</p>
+<h3 id="flexible-context" class="prose-h prose-h3"><a class="prose-h__anchor" href="#flexible-context" aria-label="Link to this section">#</a>Flexible Context</h3>
+<p>I mentioned above that we can pretty easily add other concrete objects into the mix. Here&#39;s an example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> Coordinates <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> Canvas <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* .. */</span>
+    <span class="token function">line</span><span class="token punctuation">(</span><span class="token parameter">start<span class="token punctuation">,</span>end</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">beginPath</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">moveTo</span><span class="token punctuation">(</span>start<span class="token punctuation">.</span>x<span class="token punctuation">,</span>start<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">lineTo</span><span class="token punctuation">(</span>end<span class="token punctuation">.</span>x<span class="token punctuation">,</span>end<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">.</span><span class="token function">stroke</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">lineAnchor</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> anchor <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token literal-property property">__proto__</span><span class="token operator">:</span> Coordinates<span class="token punctuation">,</span>
+        <span class="token function">render</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    anchor<span class="token punctuation">.</span><span class="token function">setXY</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> anchor<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> GuideLine <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token comment">// NOTE: must have a &lt;canvas id="my-canvas"></span>
+    <span class="token comment">// element in the DOM</span>
+    <span class="token literal-property property">ctx</span><span class="token operator">:</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"my-canvas"</span><span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token function">getContext</span><span class="token punctuation">(</span><span class="token string">"2d"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+
+    <span class="token function">setAnchors</span><span class="token punctuation">(</span><span class="token parameter">sx<span class="token punctuation">,</span>sy<span class="token punctuation">,</span>ex<span class="token punctuation">,</span>ey</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>start <span class="token operator">=</span> <span class="token function">lineAnchor</span><span class="token punctuation">(</span>sx<span class="token punctuation">,</span>sy<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>end <span class="token operator">=</span> <span class="token function">lineAnchor</span><span class="token punctuation">(</span>ex<span class="token punctuation">,</span>ey<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">render</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">draw</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// plot the point</span>
+        Canvas<span class="token punctuation">.</span><span class="token function">line</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">,</span><span class="token keyword">this</span><span class="token punctuation">.</span>start<span class="token punctuation">,</span><span class="token keyword">this</span><span class="token punctuation">.</span>end<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">render</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// clear the canvas, and re-render</span>
+        <span class="token comment">// our line</span>
+        Canvas<span class="token punctuation">.</span><span class="token function">renderScene</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">// set the logical (0,0) origin at this</span>
+<span class="token comment">// physical location on the canvas</span>
+Canvas<span class="token punctuation">.</span><span class="token function">setOrigin</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span>GuideLine<span class="token punctuation">,</span><span class="token number">100</span><span class="token punctuation">,</span><span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+GuideLine<span class="token punctuation">.</span><span class="token function">setAnchors</span><span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">30</span><span class="token punctuation">,</span><span class="token number">65</span><span class="token punctuation">,</span><span class="token number">45</span><span class="token punctuation">,</span><span class="token operator">-</span><span class="token number">17</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// [renders line from (-30,65) to (45,-17)</span>
+<span class="token comment">//   on the canvas]</span></code></pre>
+</figure>
+<p>That&#39;s pretty nice, I think!</p>
+<p>But I think another less-obvious benefit is that having objects linked dynamically via <code class="inline-code">this</code> context tends to make testing different parts of the program independently, somewhat easier.</p>
+<p>For example, <code class="inline-code">Object.setPrototypeOf(..)</code> can be used to dynamically change the <code class="inline-code">[[Prototype]]</code> linkage of an object, delegating it to a different object such as a mock object. Or you could dynamically redefine <code class="inline-code">GuideLine.draw()</code> and <code class="inline-code">GuideLine.render()</code> to <em>explicitly delegate</em> to a <code class="inline-code">MockCanvas</code> instead of <code class="inline-code">Canvas</code>.</p>
+<p>The <code class="inline-code">this</code> keyword, and the <code class="inline-code">[[Prototype]]</code> link, are a tremendously flexible mechanism when you understand and leverage them fully.</p>
+<h2 id="why-this" class="prose-h prose-h2"><a class="prose-h__anchor" href="#why-this" aria-label="Link to this section">#</a>Why <em>This</em>?</h2>
+<p>OK, so it&#39;s hopefully clear that the delegation pattern leans heavily on implicit input, sharing context via <code class="inline-code">this</code> rather than through an explicit parameter.</p>
+<p>You might rightly ask, why not just always pass around that context explicitly? We can certainly do so, but... to manually pass along the necessary context, we&#39;ll have to change pretty much every single function signature, and any corresponding call-sites.</p>
+<p>Let&#39;s revisit the earlier <code class="inline-code">ControlPoint</code> delegation example, and implement it without any delegation-oriented <code class="inline-code">this</code> context sharing. Pay careful attention to the differences:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> Canvas <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">setOrigin</span><span class="token punctuation">(</span><span class="token parameter">ctx<span class="token punctuation">,</span>x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        ctx<span class="token punctuation">.</span><span class="token function">translate</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        ctx<span class="token punctuation">.</span><span class="token function">scale</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">pixel</span><span class="token punctuation">(</span><span class="token parameter">ctx<span class="token punctuation">,</span>x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        ctx<span class="token punctuation">.</span><span class="token function">fillRect</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span>y<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">renderScene</span><span class="token punctuation">(</span><span class="token parameter">ctx<span class="token punctuation">,</span>entity</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// clear the canvas</span>
+        <span class="token keyword">var</span> matrix <span class="token operator">=</span> ctx<span class="token punctuation">.</span><span class="token function">getTransform</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        ctx<span class="token punctuation">.</span><span class="token function">resetTransform</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        ctx<span class="token punctuation">.</span><span class="token function">clearRect</span><span class="token punctuation">(</span>
+            <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span>
+            ctx<span class="token punctuation">.</span>canvas<span class="token punctuation">.</span>width<span class="token punctuation">,</span>
+            ctx<span class="token punctuation">.</span>canvas<span class="token punctuation">.</span>height
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+        ctx<span class="token punctuation">.</span><span class="token function">setTransform</span><span class="token punctuation">(</span>matrix<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        entity<span class="token punctuation">.</span><span class="token function">draw</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> Coordinates <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">setX</span><span class="token punctuation">(</span><span class="token parameter">entity<span class="token punctuation">,</span>x</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        entity<span class="token punctuation">.</span>x <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">round</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">setY</span><span class="token punctuation">(</span><span class="token parameter">entity<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        entity<span class="token punctuation">.</span>y <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">round</span><span class="token punctuation">(</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">setXY</span><span class="token punctuation">(</span><span class="token parameter">entity<span class="token punctuation">,</span>x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">setX</span><span class="token punctuation">(</span>entity<span class="token punctuation">,</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">setY</span><span class="token punctuation">(</span>entity<span class="token punctuation">,</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        entity<span class="token punctuation">.</span><span class="token function">render</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> ControlPoint <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token comment">// NOTE: must have a &lt;canvas id="my-canvas"></span>
+    <span class="token comment">// element in the DOM</span>
+    <span class="token literal-property property">ctx</span><span class="token operator">:</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"my-canvas"</span><span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token function">getContext</span><span class="token punctuation">(</span><span class="token string">"2d"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+
+    <span class="token function">setXY</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        Coordinates<span class="token punctuation">.</span><span class="token function">setXY</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">,</span>x<span class="token punctuation">,</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">rotate</span><span class="token punctuation">(</span><span class="token parameter">angleRadians</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">var</span> rotatedX <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">cos</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span> <span class="token operator">-</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">sin</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">var</span> rotatedY <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">sin</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span> <span class="token operator">+</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">cos</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">setXY</span><span class="token punctuation">(</span>rotatedX<span class="token punctuation">,</span>rotatedY<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">draw</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// plot the point</span>
+        Canvas<span class="token punctuation">.</span><span class="token function">pixel</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">,</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">render</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// clear the canvas, and re-render</span>
+        <span class="token comment">// our control-point</span>
+        Canvas<span class="token punctuation">.</span><span class="token function">renderScene</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>ctx<span class="token punctuation">,</span><span class="token keyword">this</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">// set the logical (0,0) origin at this</span>
+<span class="token comment">// physical location on the canvas</span>
+Canvas<span class="token punctuation">.</span><span class="token function">setOrigin</span><span class="token punctuation">(</span>ControlPoint<span class="token punctuation">.</span>ctx<span class="token punctuation">,</span><span class="token number">100</span><span class="token punctuation">,</span><span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// ..</span></code></pre>
+</figure>
+<p>To be honest, some of you may prefer that style of code. And that&#39;s OK if you&#39;re in that camp. This snippet avoids <code class="inline-code">[[Prototype]]</code> entirely, and only relies on far fewer basic <code class="inline-code">this.</code>-style references to properties and methods.</p>
+<p>By contrast, the delegation style I&#39;m advocating for in this chapter is unfamiliar and uses <code class="inline-code">[[Prototype]]</code> and <code class="inline-code">this</code> sharing in ways you&#39;re not likely familiar with. To use such a style effectively, you&#39;ll have to invest the time and practice to build a deeper familiarity.</p>
+<p>But in my opinion, the &quot;cost&quot; of avoiding virtual composition through delegation can be felt across all the function signatures and call-sites; I find them way more cluttered. That explicit context passing is quite a tax.</p>
+<p>In fact, I&#39;d never advocate that style of code at all. If you want to avoid delegation, it&#39;s probably best to just stick to <code class="inline-code">class</code> style code, as seen in Chapter 3. As an exercise left to the reader, try to convert the earlier <code class="inline-code">ControlPoint</code> / <code class="inline-code">GuideLine</code> code snippets to use <code class="inline-code">class</code>.</p>
+<p>[^TreatyOfOrlando]: &quot;Treaty of Orlando&quot;; Henry Lieberman, Lynn Andrea Stein, David Ungar; Oct 6, 1987; <a href="https://web.media.mit.edu/~lieber/Publications/Treaty-of-Orlando-Treaty-Text.pdf" target="_blank" rel="noopener">https://web.media.mit.edu/~lieber/Publications/Treaty-of-Orlando-Treaty-Text.pdf</a> ; PDF; Accessed July 2022</p>
+<p>[^ClassVsPrototype]: &quot;Classes vs. Prototypes, Some Philosophical and Historical Observations&quot;; Antero Taivalsaari; Apr 22, 1996; <a href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.56.4713&rep=rep1&type=pdf" target="_blank" rel="noopener">https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.56.4713&amp;rep=rep1&amp;type=pdf</a> ; PDF; Accessed July 2022</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="ch4.html">
+  <span class="label">← Previous</span>
+  <b>This Works</b>
+</a>
+      <a class="pager__item pager__item--next" href="thanks.html">
+  <span class="label">Next →</span>
+  <b>Thank You</b>
+</a>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>12 minutes</b> of Objects &amp; Classes behind you.</p>
+      <a class="btn btn--solid" href="thanks.html">Continue to Thank You →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#preamble">Preamble</a></li><li class="mini__item mini__item--d2"><a href="#what-s-a-constructor-anyway">What's A Constructor, Anyway?</a></li><li class="mini__item mini__item--d3"><a href="#new-factory-instance">New Factory Instance</a></li><li class="mini__item mini__item--d3"><a href="#factory-initialization">Factory Initialization</a></li><li class="mini__item mini__item--d2"><a href="#ditching-class-thinking">Ditching Class Thinking</a></li><li class="mini__item mini__item--d2"><a href="#delegation-illustrated">Delegation Illustrated</a></li><li class="mini__item mini__item--d2"><a href="#composing-peer-objects">Composing Peer Objects</a></li><li class="mini__item mini__item--d3"><a href="#flexible-context">Flexible Context</a></li><li class="mini__item mini__item--d2"><a href="#why-this">Why This?</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

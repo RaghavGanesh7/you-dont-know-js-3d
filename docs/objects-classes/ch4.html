@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This Works — Objects &amp; Classes — YDKJS Yet</title>
+<meta name="description" content="Objects &amp; Classes: This Works. 39 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="This Works — Objects &amp; Classes — YDKJS Yet">
+<meta property="og:description" content="Objects &amp; Classes: This Works. 39 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#FF4FA3" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#FF4FA3;--accent-ink:#111111"
+  data-chapter-id="objects-classes/ch4" data-book="objects-classes"
+  data-prev="ch3.html" data-next="ch5.html">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#FF4FA3">
+        <span class="label">Book 03</span>
+        <b>Objects &amp; Classes</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="objects-classes/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">Object Foundations</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch2"><a href="ch2.html" class="">
+  <span class="snav__n">02</span>
+  <span class="snav__t">How Objects Work</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch3"><a href="ch3.html" class="">
+  <span class="snav__n">03</span>
+  <span class="snav__t">Classy Objects</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch4"><a href="ch4.html" class="is-current">
+  <span class="snav__n">04</span>
+  <span class="snav__t">This Works</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/ch5"><a href="ch5.html" class="">
+  <span class="snav__n">05</span>
+  <span class="snav__t">Delegation</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="objects-classes/thanks"><a href="thanks.html" class="">
+  <span class="snav__n">TY</span>
+  <span class="snav__t">Thank You</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Objects &amp; Classes</a></p>
+      <h1 class="page__title">This Works</h1>
+      <div class="page__meta">
+        <span class="chip">39 min read</span>
+        <span class="chip">8,487 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><aside class="callout callout--note" data-tag="NOTE"><p>Work in progress</p>
+</aside><p>We&#39;ve seen the <code class="inline-code">this</code> keyword used quite a bit so far, but haven&#39;t really dug in to understand exactly how it works in JS. It&#39;s time we do so.</p>
+<p>But to properly understand <code class="inline-code">this</code> in JS, you need to set aside any preconceptions you may have, especially assumptions from how <code class="inline-code">this</code> works in other programming languages you may have experience in.</p>
+<p>Here&#39;s the most important thing to understand about <code class="inline-code">this</code>: the determination of what value (usually, object) <code class="inline-code">this</code> points at is not made at author time, but rather determined at runtime. That means you cannot simply look at a <code class="inline-code">this</code>-aware function (even a method in a <code class="inline-code">class</code> definition) and know for sure what <code class="inline-code">this</code> will hold while that function runs.</p>
+<p>Instead, you have to find each place the function is invoked, and look at <em>how</em> it&#39;s invoked (not even <em>where</em> matters). That&#39;s the only way to fully answer what <code class="inline-code">this</code> will point to.</p>
+<p>In fact, a single <code class="inline-code">this</code>-aware function can be invoked at least four different ways, and any of those approaches will end up assigning a different <code class="inline-code">this</code> for that particular function invocation.</p>
+<p>So the typical question we might ask when reading code -- &quot;What does <code class="inline-code">this</code> point to the function?&quot; -- is not actually a valid question. The question you really have to ask is, &quot;When the function is invoked a certain way, what <code class="inline-code">this</code> will be assigned for that invocation?&quot;</p>
+<p>If your brain is already twisting around just reading this chapter intro... good! Settle in for a rewiring of how you think about <code class="inline-code">this</code> in JS.</p>
+<h2 id="this-aware" class="prose-h prose-h2"><a class="prose-h__anchor" href="#this-aware" aria-label="Link to this section">#</a>This Aware</h2>
+<p>I used the phrase <code class="inline-code">this</code>-aware just a moment ago. But what exactly do I mean by that?</p>
+<p>Any function that has a <code class="inline-code">this</code> keyword in it.</p>
+<p>If a function does not have <code class="inline-code">this</code> in it anywhere, then the rules of how <code class="inline-code">this</code> behaves don&#39;t affect that function in any way. But if it <em>does</em> have even a single <code class="inline-code">this</code> in it, then you absolutely cannot determine how the function will behave without figuring out, for each invocation of the function, what <code class="inline-code">this</code> will point to.</p>
+<p>It&#39;s sort of like the <code class="inline-code">this</code> keyword is a placeholder in a template. That placeholder&#39;s value-replacement doesn&#39;t get determined when we author the code; it gets determined while the code is running.</p>
+<p>You might think I&#39;m just playing word games here. Of course, when you write the program, you write out all the calls to each function, so you&#39;ve already determined what the <code class="inline-code">this</code> is going to be when you authored the code, right? Right!?</p>
+<p>Not so fast!</p>
+<p>First of all, you don&#39;t always write all the code that invokes your function(s). Your <code class="inline-code">this</code>-aware function(s) might be passed as a callback(s) to some other code, either in your code base, or in a third-party framework/utility, or even inside a native built-in mechanism of the language or environment that&#39;s hosting your program.</p>
+<p>But even aside from passing functions as callbacks, several mechanisms in JS allow for conditional runtime behaviors to determine which value (again, usually object) will be set for the <code class="inline-code">this</code> of a particular function invocation. So even though you may have written all that code, you <em>at best</em> will have to mentally execute the different conditions/paths that end up affecting the function invocation.</p>
+<p>And why does all this matter?</p>
+<p>Because it&#39;s not just you, the author of the code, that needs to figure this stuff out. It&#39;s <em>every single reader</em> of your code, forever. If anyone (even your future self) wants to read a piece of code that defines a <code class="inline-code">this</code>-aware function, that inevitably means that, to fully understand and predict its behavior, that person will have to find, read, and understand every single invocation of that function.</p>
+<h3 id="this-confuses-me" class="prose-h prose-h3"><a class="prose-h__anchor" href="#this-confuses-me" aria-label="Link to this section">#</a>This Confuses Me</h3>
+<p>Now, in fairness, that&#39;s already partially true if we consider a function&#39;s parameters. To understand how a function is going to work, we need to know what is being passed into it. So any function with at least one parameter is, in a similar sense, <em>argument</em>-aware -- meaning, what argument(s) is/are passed in and assigned to the parameter(s) of the function.</p>
+<p>But with parameters, we often have a bit more of a hint from the function itself what the parameters will do and hold.</p>
+<p>We often see the names of the parameters declared right in the function header, which goes a long way to explaining their nature/purpose. And if there are defaults for the parameters, we often see them declared inline with <code class="inline-code">= whatever</code> clauses. Moreover, depending on the code style of the author, we may see in the first several lines of the function a set of logic that applies to these parameters; this could be assertions about the values (disallowed values, etc), or even modifications (type conversion, formatting, etc).</p>
+<p>Actually, <code class="inline-code">this</code> is very much like a parameter to a function, but it&#39;s an implicit parameter rather than an explicit one. You don&#39;t see any signal that <code class="inline-code">this</code> is going to be used, in the function header anywhere. You have to read the entire function body to see if <code class="inline-code">this</code> appears anywhere.</p>
+<p>The &quot;parameter&quot; name is always <code class="inline-code">this</code>, so we don&#39;t get much of a hint as to its nature/purpose from such a general name. In fact, there&#39;s historically a lot of confusion of what &quot;this&quot; even is supposed to mean. And we rarely see much if anything done to validate/convert/etc the <code class="inline-code">this</code> value applied to a function invocation. In fact, virtually all <code class="inline-code">this</code>-aware code I&#39;ve seen just neatly assumes the <code class="inline-code">this</code> &quot;parameter&quot; is holding exactly what value is expected. Talk about <strong>a trap for unexpected bugs!</strong></p>
+<h3 id="so-what-is-this" class="prose-h prose-h3"><a class="prose-h__anchor" href="#so-what-is-this" aria-label="Link to this section">#</a>So What Is This?</h3>
+<p>If <code class="inline-code">this</code> is an implicit parameter, what&#39;s its purpose? What&#39;s being passed in?</p>
+<p>Hopefully you have already read the &quot;Scope &amp; Closures&quot; book of this series. If not, I strongly encourage you to circle back and read that one once you&#39;ve finished this one. In that book, I explained at length how scopes (and closures!) work, an especially important characteristic of functions.</p>
+<p>Lexical scope (including all the variables closed over) represents a <em>static</em> context for the function&#39;s lexical identifier references to be evaluated against. It&#39;s fixed/static because at author time, when you place functions and variable declarations in various (nested) scopes, those decisions are fixed, and unaffected by any runtime conditions.</p>
+<p>By contrast, a different programming language might offer <em>dynamic</em> scope, where the context for a function&#39;s variable references is not determined by author-time decisions but by runtime conditions. Such a system would be undoubtedly more flexible than static context -- though with flexibility often comes complexity.</p>
+<p>To be clear: JS scope is always and only lexical and <em>static</em> (if we ignore non-strict mode cheats like <code class="inline-code">eval(..)</code> and <code class="inline-code">with</code>). However, one of the truly powerful things about JS is that it offers another mechanism with similar flexibility and capabilities to <em>dynamic</em> scope.</p>
+<p>The <code class="inline-code">this</code> mechanism is, effectively, <em>dynamic</em> context (not scope); it&#39;s how a <code class="inline-code">this</code>-aware function can be dynamically invoked against different contexts -- something that&#39;s impossible with closure and lexical scope identifiers!</p>
+<h3 id="why-is-this-so-implicit" class="prose-h prose-h3"><a class="prose-h__anchor" href="#why-is-this-so-implicit" aria-label="Link to this section">#</a>Why Is This So Implicit?</h3>
+<p>You might wonder why something as important as a <em>dynamic</em> context is handled as an implicit input to a function, rather than being an explicit argument passed in.</p>
+<p>That&#39;s a very important question, but it&#39;s not one we can quite answer, yet. Hold onto that question though.</p>
+<h3 id="can-we-get-on-with-this" class="prose-h prose-h3"><a class="prose-h__anchor" href="#can-we-get-on-with-this" aria-label="Link to this section">#</a>Can We Get On With This?</h3>
+<p>So why have I belabored <em>this</em> subject for a couple of pages now? You get it, right!? You&#39;re ready to move on.</p>
+<p>My point is, you the author of code, and all other readers of the code even years or decades in the future, need to be <code class="inline-code">this</code>-aware. That&#39;s the choice, the burden, you place on the reading of such code. And yes, that goes for the choice to use <code class="inline-code">class</code> (see Chapter 3), as most class methods will be <code class="inline-code">this</code>-aware out of necessity.</p>
+<p>Be aware of <em>this</em> <code class="inline-code">this</code> choice in code you write. Do it intentionally, and do it in such a way as to produce more outcome benefit than burden. Make sure <code class="inline-code">this</code> usage in your code <em>carries its own weight</em>.</p>
+<p>Let me put it <em>this</em> way: don&#39;t use <code class="inline-code">this</code>-aware code unless you really can justify it, and you&#39;ve carefully weighed the costs. Just because you&#39;ve seen a lot of code examples slinging around <code class="inline-code">this</code> in others&#39; code, doesn&#39;t mean that <code class="inline-code">this</code> belongs in <em>this</em> code you&#39;re writing.</p>
+<p>The <code class="inline-code">this</code> mechanism in JS, paired with <code class="inline-code">[[Prototype]]</code> delegation, is an extremely powerful pillar of the language. But as the cliche goes: &quot;with great power comes great responsibility&quot;. Anecdotally, even though I really like and appreciate <em>this</em> pillar of JS, probably less than 5% of the JS code I ever write uses it. And when I do, it&#39;s with restraint. It&#39;s not my default, go-to JS capability.</p>
+<h2 id="this-is-it" class="prose-h prose-h2"><a class="prose-h__anchor" href="#this-is-it" aria-label="Link to this section">#</a>This Is It!</h2>
+<p>OK, enough of the wordy lecture. You&#39;re ready to dive into <code class="inline-code">this</code> code, right?</p>
+<p>Let&#39;s revisit (and extend) <code class="inline-code">Point2d</code> from Chapter 3, but just as an object with data properties and functions on it, instead of using <code class="inline-code">class</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">x</span><span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">y</span><span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+
+    <span class="token function">init</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">rotate</span><span class="token punctuation">(</span><span class="token parameter">angleRadians</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">var</span> rotatedX <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">cos</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span> <span class="token operator">-</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">sin</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">var</span> rotatedY <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">sin</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span> <span class="token operator">+</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">cos</span><span class="token punctuation">(</span>angleRadians<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> rotatedX<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> rotatedY<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">(</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>As you can see, the <code class="inline-code">init(..)</code>, <code class="inline-code">rotate(..)</code>, and <code class="inline-code">toString()</code> functions are <code class="inline-code">this</code>-aware. You might be in the habit of assuming that the <code class="inline-code">this</code> reference will obviously always hold the <code class="inline-code">point</code> object. But that&#39;s not guaranteed in any way.</p>
+<p>Keep reminding yourself as you go through the rest of this chapter: the <code class="inline-code">this</code> value for a function is determined by <em>how</em> the function is invoked. That means you can&#39;t look at the function&#39;s definition, nor where the function is defined (not even the enclosing <code class="inline-code">class</code>!). In fact, it doesn&#39;t even matter where the function is called from.</p>
+<p>We only need to look at <em>how</em> the functions are called; that&#39;s the only factor that matters.</p>
+<h3 id="implicit-context-invocation" class="prose-h prose-h3"><a class="prose-h__anchor" href="#implicit-context-invocation" aria-label="Link to this section">#</a>Implicit Context Invocation</h3>
+<p>Consider this call:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">point<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>We&#39;re invoking the <code class="inline-code">init(..)</code> function, but notice the <code class="inline-code">point.</code> in front of it? This is an <em>implicit context</em> binding. It says to JS: invoke the <code class="inline-code">init(..)</code> function with <code class="inline-code">this</code> referencing <code class="inline-code">point</code>.</p>
+<p>That is the <em>normal</em> way we&#39;d expect a <code class="inline-code">this</code> to work, and that&#39;s also one of the most common ways we invoke functions. So the typical invocation gives us the intuitive outcome. That&#39;s a good thing!</p>
+<h3 id="default-context-invocation" class="prose-h prose-h3"><a class="prose-h__anchor" href="#default-context-invocation" aria-label="Link to this section">#</a>Default Context Invocation</h3>
+<p>But what happens if we do this?</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> init <span class="token operator">=</span> point<span class="token punctuation">.</span>init<span class="token punctuation">;</span>
+<span class="token function">init</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>You might assume that we&#39;d get the same outcome as the previous snippet. But that&#39;s not how JS <code class="inline-code">this</code> assignment works.</p>
+<p>The <em>call-site</em> for the function is <code class="inline-code">init(3,4)</code>, which is different than <code class="inline-code">point.init(3,4)</code>. When there&#39;s no <em>implicit context</em> (<code class="inline-code">point.</code>), nor any other kind of <code class="inline-code">this</code> assignment mechanism, the <em>default context</em> assignment occurs.</p>
+<p>What will <code class="inline-code">this</code> reference when <code class="inline-code">init(3,4)</code> is invoked like that?</p>
+<p><em>It depends.</em></p>
+<p>Uh oh. Depends? That sounds confusing.</p>
+<p>Don&#39;t worry, it&#39;s not as bad as it sounds. The <em>default context</em> assignment depends on whether the code is in strict-mode or not. But thankfully, virtually all JS code these days is running in strict-mode; for example, ESM (ES Modules) always run in strict-mode, as does code inside a <code class="inline-code">class</code> block. And virtually all transpiled JS code (via Babel, TypeScript, etc) is written to declare strict-mode.</p>
+<p>So almost all of the time, modern JS code will be running in strict-mode, and thus the <em>default assignment</em> context won&#39;t &quot;depend&quot; on anything; it&#39;s pretty straightforward: <code class="inline-code">undefined</code>. That&#39;s it!</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Keep in mind: <code class="inline-code">undefined</code> does not mean &quot;not defined&quot;; it means, &quot;defined with the special empty <code class="inline-code">undefined</code> value&quot;. I know, I know... the name and meaning are mismatched. That&#39;s language legacy baggage, for you. (shrugging shoulders)</p>
+</aside><p>That means <code class="inline-code">init(3,4)</code>, if run in strict-mode, would throw an exception. Why? Because the <code class="inline-code">this.x</code> reference in <code class="inline-code">init(..)</code> is a <code class="inline-code">.x</code> property access on <code class="inline-code">undefined</code> (i.e., <code class="inline-code">undefined.x</code>), which is not allowed:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token string">"use strict"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> init <span class="token operator">=</span> point<span class="token punctuation">.</span>init<span class="token punctuation">;</span>
+<span class="token function">init</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// TypeError: Cannot set properties of</span>
+<span class="token comment">// undefined (setting 'x')</span></code></pre>
+</figure>
+<p>Stop for a moment and consider: why would JS choose to default the context to <code class="inline-code">undefined</code>, so that any <em>default context</em> invocation of a <code class="inline-code">this</code>-aware function will fail with such an exception?</p>
+<p>Because a <code class="inline-code">this</code>-aware function <strong>always needs a <code class="inline-code">this</code></strong>. The invocation <code class="inline-code">init(3,4)</code> isn&#39;t providing a <code class="inline-code">this</code>, so that <em>is</em> a mistake, and <em>should</em> raise an exception so the mistake can be corrected. The lesson: never invoke a <code class="inline-code">this</code>-aware function without providing it a <code class="inline-code">this</code>!</p>
+<p>Just for completeness sake: in the less common non-strict mode, the <em>default context</em> is the global object -- JS defines it as <code class="inline-code">globalThis</code>, which in browser JS is essentially an alias to <code class="inline-code">window</code>, and in Node it&#39;s <code class="inline-code">global</code>. So, when <code class="inline-code">init(3,4)</code> runs in non-strict mode, the <code class="inline-code">this.x</code> expression is <code class="inline-code">globalThis.x</code> -- also known as <code class="inline-code">window.x</code> in the browser, or <code class="inline-code">global.x</code> in Node. Thus, <code class="inline-code">globalThis.x</code> gets set as <code class="inline-code">3</code> and <code class="inline-code">globalThis.y</code> gets set as <code class="inline-code">4</code>.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// no strict-mode here, beware!</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> init <span class="token operator">=</span> point<span class="token punctuation">.</span>init<span class="token punctuation">;</span>
+<span class="token function">init</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+globalThis<span class="token punctuation">.</span>x<span class="token punctuation">;</span>   <span class="token comment">// 3</span>
+globalThis<span class="token punctuation">.</span>y<span class="token punctuation">;</span>   <span class="token comment">// 4</span>
+point<span class="token punctuation">.</span>x<span class="token punctuation">;</span>        <span class="token comment">// null</span>
+point<span class="token punctuation">.</span>y<span class="token punctuation">;</span>        <span class="token comment">// null</span></code></pre>
+</figure>
+<p>That&#39;s unfortunate, because it&#39;s almost certainly <em>not</em> the intended outcome. Not only is it bad if it&#39;s a global variable, but it&#39;s also <em>not</em> changing the property on our <code class="inline-code">point</code> object, so program bugs are guaranteed.</p>
+<aside class="callout callout--warning" data-tag="WARNING"><p>Ouch! Nobody wants accidental global variables implicitly created from all over the code. The lesson: always make sure your code is running in strict-mode!</p>
+</aside><h3 id="explicit-context-invocation" class="prose-h prose-h3"><a class="prose-h__anchor" href="#explicit-context-invocation" aria-label="Link to this section">#</a>Explicit Context Invocation</h3>
+<p>Functions can alternately be invoked with <em>explicit context</em>, using the built-in <code class="inline-code">call(..)</code> or <code class="inline-code">apply(..)</code> utilities:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> init <span class="token operator">=</span> point<span class="token punctuation">.</span>init<span class="token punctuation">;</span>
+
+<span class="token function">init</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span> point<span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">4</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// or: init.apply( point, [ 3, 4 ] )</span>
+
+point<span class="token punctuation">.</span>x<span class="token punctuation">;</span>        <span class="token comment">// 3</span>
+point<span class="token punctuation">.</span>y<span class="token punctuation">;</span>        <span class="token comment">// 4</span></code></pre>
+</figure>
+<p><code class="inline-code">init.call(point,3,4)</code> is effectively the same as <code class="inline-code">point.init(3,4)</code>, in that both of them assign <code class="inline-code">point</code> as the <code class="inline-code">this</code> context for the <code class="inline-code">init(..)</code> invocation.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Both <code class="inline-code">call(..)</code> and <code class="inline-code">apply(..)</code> utilities take as their first argument a <code class="inline-code">this</code> context value; that&#39;s almost always an object, but can technically can be any value (number, string, etc). The <code class="inline-code">call(..)</code> utility takes subsequent arguments and passes them through to the invoked function, whereas <code class="inline-code">apply(..)</code> expects its second argument to be an array of values to pass as arguments.</p>
+</aside><p>It might seem awkward to contemplate invoking a function with the <em>explicit context</em> assignment (<code class="inline-code">call(..)</code> / <code class="inline-code">apply(..)</code>) style in your program. But it&#39;s more useful than might be obvious at first glance.</p>
+<p>Let&#39;s recall the original snippet:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">x</span><span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">y</span><span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+
+    <span class="token function">init</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">rotate</span><span class="token punctuation">(</span><span class="token parameter">angleRadians</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">(</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> anotherPoint <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+point<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span> anotherPoint<span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">6</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span>x<span class="token punctuation">;</span>                <span class="token comment">// 3</span>
+point<span class="token punctuation">.</span>y<span class="token punctuation">;</span>                <span class="token comment">// 4</span>
+anotherPoint<span class="token punctuation">.</span>x<span class="token punctuation">;</span>         <span class="token comment">// 5</span>
+anotherPoint<span class="token punctuation">.</span>y<span class="token punctuation">;</span>         <span class="token comment">// 6</span></code></pre>
+</figure>
+<p>Are you seeing what I did there?</p>
+<p>I wanted to define <code class="inline-code">anotherPoint</code>, but I didn&#39;t want to repeat the definitions of those <code class="inline-code">init(..)</code> / <code class="inline-code">rotate(..)</code> / <code class="inline-code">toString()</code> functions from <code class="inline-code">point</code>. So I &quot;borrowed&quot; a function reference, <code class="inline-code">point.init</code>, and explicitly set the empty object <code class="inline-code">anotherPoint</code> as the <code class="inline-code">this</code> context, via <code class="inline-code">call(..)</code>.</p>
+<p>When <code class="inline-code">init(..)</code> is running at that moment, <code class="inline-code">this</code> inside it will reference <code class="inline-code">anotherPoint</code>, and that&#39;s why the <code class="inline-code">x</code> / <code class="inline-code">y</code> properties (values <code class="inline-code">5</code> / <code class="inline-code">6</code>, respectively) get set there.</p>
+<p>Any <code class="inline-code">this</code>-aware functions can be borrowed like this: <code class="inline-code">point.rotate.call(anotherPoint, ..)</code>, <code class="inline-code">point.toString.call(anotherPoint)</code>.</p>
+<h4 id="revisiting-implicit-context-invocation" class="prose-h prose-h4"><a class="prose-h__anchor" href="#revisiting-implicit-context-invocation" aria-label="Link to this section">#</a>Revisiting Implicit Context Invocation</h4>
+<p>Another approach to share behavior between <code class="inline-code">point</code> and <code class="inline-code">anotherPoint</code> would have been:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> anotherPoint <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">init</span><span class="token operator">:</span> point<span class="token punctuation">.</span>init<span class="token punctuation">,</span>
+    <span class="token literal-property property">rotate</span><span class="token operator">:</span> point<span class="token punctuation">.</span>rotate<span class="token punctuation">,</span>
+    <span class="token literal-property property">toString</span><span class="token operator">:</span> point<span class="token punctuation">.</span>toString<span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+anotherPoint<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+anotherPoint<span class="token punctuation">.</span>x<span class="token punctuation">;</span>         <span class="token comment">// 5</span>
+anotherPoint<span class="token punctuation">.</span>y<span class="token punctuation">;</span>         <span class="token comment">// 6</span></code></pre>
+</figure>
+<p>This is another way of &quot;borrowing&quot; the functions, by adding shared references to the functions on any target object (e.g., <code class="inline-code">anotherPoint</code>). The call-site invocation <code class="inline-code">anotherPoint.init(5,6)</code> is the more natural/ergonomic style that relies on <em>implicit context</em> assignment.</p>
+<p>It may seem this approach is a little cleaner, comparing <code class="inline-code">anotherPoint.init(5,6)</code> to <code class="inline-code">point.init.call(anotherPoint,5,6)</code>.</p>
+<p>But the main downside is having to modify any target object with such shared function references, which can be verbose, manual, and error-prone. Sometimes such an approach is acceptable, but many other times, <em>explicit context</em> assignment with <code class="inline-code">call(..)</code> / <code class="inline-code">apply(..)</code> is more preferable.</p>
+<h3 id="new-context-invocation" class="prose-h prose-h3"><a class="prose-h__anchor" href="#new-context-invocation" aria-label="Link to this section">#</a>New Context Invocation</h3>
+<p>We&#39;ve so far seen three different ways of context assignment at the function call-site: <em>default</em>, <em>implicit</em>, and <em>explicit</em>.</p>
+<p>A fourth way to call a function, and assign the <code class="inline-code">this</code> for that invocation, is with the <code class="inline-code">new</code> keyword:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+
+    <span class="token function-variable function">init</span><span class="token operator">:</span> <span class="token keyword">function</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span>
+
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> anotherPoint <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">point<span class="token punctuation">.</span>init</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+anotherPoint<span class="token punctuation">.</span>x<span class="token punctuation">;</span>     <span class="token comment">// 3</span>
+anotherPoint<span class="token punctuation">.</span>y<span class="token punctuation">;</span>     <span class="token comment">// 4</span></code></pre>
+</figure>
+<aside class="callout callout--tip" data-tag="TIP"><p>This example has a bit of nuance to be explained. The <code class="inline-code">init: function() { .. }</code> form shown here -- specifically, a function expression assigned to a property -- is required for the function to be validly called with the <code class="inline-code">new</code> keyword. From previous snippets, the concise method form of <code class="inline-code">init() { .. }</code> defines a function that <em>cannot</em> be called with <code class="inline-code">new</code>.</p>
+</aside><p>You&#39;ve typically seen <code class="inline-code">new</code> used with <code class="inline-code">class</code> for creating instances. But as an underlying mechanism of the JS language, <code class="inline-code">new</code> is not inherently a <code class="inline-code">class</code> operation.</p>
+<p>In a sense, the <code class="inline-code">new</code> keyword hijacks a function and forces its behavior into a different mode than a normal invocation. Here are the 4 special steps that JS performs when a function is invoked with <code class="inline-code">new</code>:</p>
+<ol>
+<li><p>create a brand new empty object, out of thin air.</p>
+</li>
+<li><p>link the <code class="inline-code">[[Prototype]]</code> of that new empty object to the function&#39;s <code class="inline-code">.prototype</code> object (see Chapter 2).</p>
+</li>
+<li><p>invoke the function with the <code class="inline-code">this</code> context set to that new empty object.</p>
+</li>
+<li><p>if the function doesn&#39;t return its own object value explicitly (with a <code class="inline-code">return ..</code> statement), assume the function call should instead return the new object (from steps 1-3).</p>
+</li>
+</ol>
+<aside class="callout callout--warning" data-tag="WARNING"><p>Step 4 implies that if you <code class="inline-code">new</code> invoke a function that <em>does</em> return its own object -- like <code class="inline-code">return { .. }</code>, etc -- then the new object from steps 1-3 is <em>not</em> returned. That&#39;s a tricky gotcha to be aware of, in that it effectively discards that new object before the program has a chance to receive and store a reference to it. Essentially, <code class="inline-code">new</code> should never be used to invoke a function that has explicit <code class="inline-code">return ..</code> statement(s) in it.</p>
+</aside><p>To understand these 4 <code class="inline-code">new</code> steps more concretely, I&#39;m going to illustrate them in code, as an alternate to using the <code class="inline-code">new</code> keyword:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// alternative to:</span>
+<span class="token comment">//   var anotherPoint = new point.init(3,4)</span>
+
+<span class="token keyword">var</span> anotherPoint<span class="token punctuation">;</span>
+<span class="token comment">// this is a bare block to hide local</span>
+<span class="token comment">// `let` declarations</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// (Step 1)</span>
+    <span class="token keyword">let</span> tmpObj <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// (Step 2)</span>
+    Object<span class="token punctuation">.</span><span class="token function">setPrototypeOf</span><span class="token punctuation">(</span>
+        tmpObj<span class="token punctuation">,</span> point<span class="token punctuation">.</span>init<span class="token punctuation">.</span>prototype
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">// or: tmpObj.__proto__ = point.init.prototype</span>
+
+    <span class="token comment">// (Step 3)</span>
+    <span class="token keyword">let</span> res <span class="token operator">=</span> point<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span>tmpObj<span class="token punctuation">,</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// (Step 4)</span>
+    anotherPoint <span class="token operator">=</span> <span class="token punctuation">(</span>
+        <span class="token keyword">typeof</span> res <span class="token operator">!==</span> <span class="token string">"object"</span> <span class="token operator">?</span> tmpObj <span class="token operator">:</span> res
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>Clearly, the <code class="inline-code">new</code> invocation streamlines that set of manual steps!</p>
+<aside class="callout callout--tip" data-tag="TIP"><p>The <code class="inline-code">Object.setPrototypeOf(..)</code> in step 2 could also have been done via the <code class="inline-code">__proto__</code> property, such as <code class="inline-code">tmpObj.__proto__ = point.init.prototype</code>, or even as part of the object literal (step 1) with <code class="inline-code">tmpObj = { __proto__: point.init.prototype }</code>.</p>
+</aside><p>Skipping some of the formality of these steps, let&#39;s recall an earlier snippet and see how <code class="inline-code">new</code> approximates a similar outcome:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">// this approach:</span>
+<span class="token keyword">var</span> anotherPoint <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+point<span class="token punctuation">.</span><span class="token function">init</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span>anotherPoint<span class="token punctuation">,</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// can instead be approximated as:</span>
+<span class="token keyword">var</span> yetAnotherPoint <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">point<span class="token punctuation">.</span>init</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>That&#39;s a bit nicer! But there&#39;s a caveat here.</p>
+<p>Using the other functions that <code class="inline-code">point</code> holds against <code class="inline-code">anotherPoint</code> / <code class="inline-code">yetAnotherPoint</code>, we won&#39;t want to do with <code class="inline-code">new</code>. Why? Because <code class="inline-code">new</code> is creating a <em>new</em> object, but that&#39;s not what we want if we intend to invoke a function against an existing object.</p>
+<p>Instead, we&#39;ll likely use <em>explicit context</em> assignment:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">point<span class="token punctuation">.</span><span class="token function">rotate</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span> anotherPoint<span class="token punctuation">,</span> <span class="token comment">/*angleRadians=*/</span>Math<span class="token punctuation">.</span><span class="token constant">PI</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+point<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span> yetAnotherPoint <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// (5,6)</span></code></pre>
+</figure>
+<h3 id="review-this" class="prose-h prose-h3"><a class="prose-h__anchor" href="#review-this" aria-label="Link to this section">#</a>Review This</h3>
+<p>We&#39;ve seen four rules for <code class="inline-code">this</code> context assignment in function calls. Let&#39;s put them in order of precedence:</p>
+<ol>
+<li><p>Is the function invoked with <code class="inline-code">new</code>, creating and setting a <em>new</em> <code class="inline-code">this</code>?</p>
+</li>
+<li><p>Is the function invoked with <code class="inline-code">call(..)</code> or <code class="inline-code">apply(..)</code>, <em>explicitly</em> setting <code class="inline-code">this</code>?</p>
+</li>
+<li><p>Is the function invoked with an object reference at the call-site (e.g., <code class="inline-code">point.init(..)</code>), <em>implicitly</em> setting <code class="inline-code">this</code>?</p>
+</li>
+<li><p>If none of the above... are we in non-strict mode? If so, <em>default</em> the <code class="inline-code">this</code> to <code class="inline-code">globalThis</code>. But if in strict-mode, <em>default</em> the <code class="inline-code">this</code> to <code class="inline-code">undefined</code>.</p>
+</li>
+</ol>
+<p>These rules, <em>in this order</em>, are how JS determines the <code class="inline-code">this</code> for a function invocation. If multiple rules match a call-site (e.g., <code class="inline-code">new point.init.call(..)</code>), the first rule from the list to match wins.</p>
+<p>That&#39;s it, you&#39;re now master over the <code class="inline-code">this</code> keyword. Well, not quite. There&#39;s a bunch more nuance to cover. But you&#39;re well on your way!</p>
+<h2 id="an-arrow-points-somewhere" class="prose-h prose-h2"><a class="prose-h__anchor" href="#an-arrow-points-somewhere" aria-label="Link to this section">#</a>An Arrow Points Somewhere</h2>
+<p>Everything I&#39;ve asserted so far about <code class="inline-code">this</code> in functions, and how its determined based on the call-site, makes one giant assumption: that you&#39;re dealing with a <em>regular</em> function (or method).</p>
+<p>So what&#39;s an <em>irregular</em> function?!? It looks like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> <span class="token function-variable function">x</span> <span class="token operator">=</span> <span class="token parameter">x</span> <span class="token operator">=></span> x <span class="token operator">&lt;=</span> x<span class="token punctuation">;</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>Yes, I&#39;m being a tad sarcastic and unfair to call an arrow function &quot;irregular&quot; and to use such a contrived example. It&#39;s a joke, ok?</p>
+</aside><p>Here&#39;s a real example of an <code class="inline-code">=&gt;</code> arrow function:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> <span class="token function-variable function">clickHandler</span> <span class="token operator">=</span> <span class="token parameter">evt</span> <span class="token operator">=></span>
+    evt<span class="token punctuation">.</span>target<span class="token punctuation">.</span><span class="token function">matches</span><span class="token punctuation">(</span><span class="token string">"button"</span><span class="token punctuation">)</span> <span class="token operator">?</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>theFormElem<span class="token punctuation">.</span><span class="token function">submit</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">:</span>
+        evt<span class="token punctuation">.</span><span class="token function">stopPropagation</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>For comparison sake, let me also show the non-arrow equivalent:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> <span class="token function-variable function">clickHandler</span> <span class="token operator">=</span> <span class="token keyword">function</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    evt<span class="token punctuation">.</span>target<span class="token punctuation">.</span><span class="token function">matches</span><span class="token punctuation">(</span><span class="token string">"button"</span><span class="token punctuation">)</span> <span class="token operator">?</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>theFormElem<span class="token punctuation">.</span><span class="token function">submit</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">:</span>
+        evt<span class="token punctuation">.</span><span class="token function">stopPropagation</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Or if we went a bit old-school about it -- this is my jam! -- we could try the standalone function declaration form:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">clickHandler</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    evt<span class="token punctuation">.</span>target<span class="token punctuation">.</span><span class="token function">matches</span><span class="token punctuation">(</span><span class="token string">"button"</span><span class="token punctuation">)</span> <span class="token operator">?</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>theFormElem<span class="token punctuation">.</span><span class="token function">submit</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">:</span>
+        evt<span class="token punctuation">.</span><span class="token function">stopPropagation</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>Or if the function appeared as a method in a <code class="inline-code">class</code> definition, or as a concise method in an object literal, it would look like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// ..</span>
+<span class="token function">clickHandler</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    evt<span class="token punctuation">.</span>target<span class="token punctuation">.</span><span class="token function">matches</span><span class="token punctuation">(</span><span class="token string">"button"</span><span class="token punctuation">)</span> <span class="token operator">?</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>theFormElem<span class="token punctuation">.</span><span class="token function">submit</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">:</span>
+        evt<span class="token punctuation">.</span><span class="token function">stopPropagation</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>What I really want to focus on is how each of these forms of the function will behave with respect to their <code class="inline-code">this</code> reference, and whether the first <code class="inline-code">=&gt;</code> form differs from the others (hint: it does!). But let&#39;s start with a little quiz to see if you&#39;ve been paying attention.</p>
+<p>For each of those function forms just shown, how do we know what each <code class="inline-code">this</code> will reference?</p>
+<h3 id="where-s-the-call-site" class="prose-h prose-h3"><a class="prose-h__anchor" href="#where-s-the-call-site" aria-label="Link to this section">#</a>Where&#39;s The Call-site?</h3>
+<p>Hopefully, you responded with something like: &quot;first, we need to see how the functions are called.&quot;</p>
+<p>Fair enough.</p>
+<p>Let&#39;s say our program looks like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> infoForm <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">theFormElem</span><span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">theSubmitBtn</span><span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+
+    <span class="token function">init</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>theFormElem <span class="token operator">=</span>
+            document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"the-info-form"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>theSubmitBtn <span class="token operator">=</span>
+            theFormElem<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"button[type=submit]"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// is *this* the call-site?</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>theSubmitBtn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span>
+            <span class="token string">"click"</span><span class="token punctuation">,</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>clickHandler<span class="token punctuation">,</span>
+            <span class="token boolean">false</span>
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>Ah, interesting. Half of you readers have never seen actual DOM API code like <code class="inline-code">getElementById(..)</code>, <code class="inline-code">querySelector(..)</code>, and <code class="inline-code">addEventListener(..)</code> before. I heard the confusion bells whistle just now!</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Sorry, I&#39;m dating myself, here. I&#39;ve been doing this stuff long enough that I remember when we did that kind of code long before we had utilities like jQuery cluttering up the code with <code class="inline-code">$</code> everywhere. And after many years of front-end evolution, we seem to have landed somewhere quite a bit more &quot;modern&quot; -- at least, that&#39;s the prevailing presumption.</p>
+</aside><p>I&#39;m guessing many of you these days are used to seeing component-framework code (React, etc) somewhat like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">jsx</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-jsx"><span class="token comment">// ..</span>
+
+<span class="token function">infoForm</span><span class="token punctuation">(</span><span class="token parameter">props</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">ref</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token keyword">this</span><span class="token punctuation">.</span>theFormElem<span class="token punctuation">}</span></span><span class="token punctuation">></span></span><span class="token plain-text">
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span>submit</span> <span class="token special-attr"><span class="token attr-name">onClick</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token value javascript language-javascript"><span class="token keyword">this</span><span class="token punctuation">.</span>clickHandler</span></span></span><span class="token punctuation">></span></span><span class="token plain-text">
+                Click Me
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span><span class="token plain-text">
+        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>form</span><span class="token punctuation">></span></span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// ..</span></code></pre>
+</figure>
+<p>Of course, there&#39;s a bunch of other ways that code might be shaped, depending on if you&#39;re using one framework or another, etc.</p>
+<p>Or maybe you&#39;re not even using <code class="inline-code">class</code> / <code class="inline-code">this</code> style components anymore, because you&#39;ve moved everything to hooks and closures. In any case, for our discussion purposes, <em>this</em> chapter is all about <code class="inline-code">this</code>, so we need to stick to a coding style like the above, to have code related to the discussion.</p>
+<p>And neither of those two previous code snippets show the <code class="inline-code">clickHandler</code> function being defined. But I&#39;ve said repeatedly so far, that doesn&#39;t matter; all that matters is ... what? say it with me... all that matters is <em>how</em> the function is invoked.</p>
+<p>So how is <code class="inline-code">clickHandler</code> being invoked? What&#39;s the call-site, and which context assignment rule does it match?</p>
+<h3 id="hidden-from-sight" class="prose-h prose-h3"><a class="prose-h__anchor" href="#hidden-from-sight" aria-label="Link to this section">#</a>Hidden From Sight</h3>
+<p>If you&#39;re stuck, don&#39;t worry. I&#39;m deliberately making this difficult, to point something very important out.</p>
+<p>When the <code class="inline-code">&quot;click&quot;</code> or <code class="inline-code">onClick=</code> event handler bindings happen, in both cases, we specified <code class="inline-code">this.clickHandler</code>, which implies that there is a <code class="inline-code">this</code> context object with a property on it called <code class="inline-code">clickHandler</code>, which is holding our function definition.</p>
+<p>So, is <code class="inline-code">this.clickHandler</code> the call-site? If it was, what assignment rule applies? The <em>implicit context</em> rule (#3)?</p>
+<p>Unfortunately, no.</p>
+<p>The problem is, <strong>we cannot actually see the call-site</strong> in this program. Uh oh.</p>
+<p>If we can&#39;t see the call-site, how do we know <em>how</em> the function is going to actually get called?</p>
+<p><em>That&#39;s</em> the exact point I&#39;m making.</p>
+<p>It doesn&#39;t matter that we passed in <code class="inline-code">this.clickHandler</code>. That is merely a reference to a function object value. It&#39;s not a call-site.</p>
+<p>Under the covers, somewhere inside a framework, library, or even the JS environment itself, when a user clicks the button, a reference to the <code class="inline-code">clickHandler(..)</code> function is going to be invoked. And as we&#39;ve implied, that call-site is even going to pass in the DOM event object as the <code class="inline-code">evt</code> argument.</p>
+<p>Since we can&#39;t see the call-site, we have to <em>imagine</em> it. Might it look like...?</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// ..</span>
+<span class="token function">eventCallback</span><span class="token punctuation">(</span> domEventObj <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// ..</span></code></pre>
+</figure>
+<p>If it did, which <code class="inline-code">this</code> rule would apply? The <em>default context</em> rule (#4)?</p>
+<p>Or, what if the call-site looked like this...?</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// ..</span>
+<span class="token function">eventCallback</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span> domElement<span class="token punctuation">,</span> domEventObj <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Now which <code class="inline-code">this</code> rule would apply? The <em>explicit context</em> rule (#2)?</p>
+<p>Unless you open and view the source code for the framework/library, or read the documentation/specification, you won&#39;t <em>know</em> what to expect of that call-site. Which means that predicting, ultimately, what <code class="inline-code">this</code> points to in the <code class="inline-code">clickHandler</code> function you write, is... to put it mildly... a bit convoluted.</p>
+<h3 id="this-is-wrong" class="prose-h prose-h3"><a class="prose-h__anchor" href="#this-is-wrong" aria-label="Link to this section">#</a><em>This</em> Is Wrong</h3>
+<p>To spare you any more pain here, I&#39;ll cut to the chase.</p>
+<p>Pretty much all implementations of a click-handler mechanism are going to do something like the <code class="inline-code">.call(..)</code>, and they&#39;re going to set the DOM element (e.g., button) the event listener is bound to, as the <em>explicit context</em> for the invocation.</p>
+<p>Hmmm... is that ok, or is that going to be a problem?</p>
+<p>Recall that our <code class="inline-code">clickHandler(..)</code> function is <code class="inline-code">this</code>-aware, and that its <code class="inline-code">this.theFormElem</code> reference implies referencing an object with a <code class="inline-code">theFormElem</code> property, which in turn is pointing at the parent <code class="inline-code">&lt;form&gt;</code> element. DOM buttons do not, by default, have a <code class="inline-code">theFormElem</code> property on them.</p>
+<p>In other words, the <code class="inline-code">this</code> reference that our event handler will have set for it is almost certainly wrong. Oops.</p>
+<p>Unless we want to rewrite the <code class="inline-code">clickHandler</code> function, we&#39;re going to need to fix that.</p>
+<h3 id="fixing-this" class="prose-h prose-h3"><a class="prose-h__anchor" href="#fixing-this" aria-label="Link to this section">#</a>Fixing <code class="inline-code">this</code></h3>
+<p>Let&#39;s consider some options to address the mis-assignment. To keep things focused, I&#39;ll stick to this style of event binding for the discussion:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">submitBtnaddEventListener</span><span class="token punctuation">(</span>
+    <span class="token string">"click"</span><span class="token punctuation">,</span>
+    <span class="token keyword">this</span><span class="token punctuation">.</span>clickHandler<span class="token punctuation">,</span>
+    <span class="token boolean">false</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Here&#39;s one way to address it:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// store a fixed reference to the current</span>
+<span class="token comment">// `this` context</span>
+<span class="token keyword">var</span> context <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">;</span>
+
+<span class="token keyword">this</span><span class="token punctuation">.</span>submitBtn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span>
+    <span class="token string">"click"</span><span class="token punctuation">,</span>
+    <span class="token keyword">function</span> <span class="token function">handler</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">return</span> context<span class="token punctuation">.</span><span class="token function">clickHandler</span><span class="token punctuation">(</span>evt<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token boolean">false</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<aside class="callout callout--tip" data-tag="TIP"><p>Most older JS code that uses this approach will say something like <code class="inline-code">var self = this</code> instead of the <code class="inline-code">context</code> name I&#39;m giving it here. &quot;Self&quot; is a shorter word, and sounds cooler. But it&#39;s also entirely the wrong semantic meaning. The <code class="inline-code">this</code> keyword is not a &quot;self&quot; reference to the function, but rather the context for that current function invocation. Those may seem like the same thing at a glance, but they&#39;re completely different concepts, as different as apples and a Beatles song. So... to paraphrase them, &quot;Hey developer, don&#39;t make it bad. Take a sad <code class="inline-code">self</code> and make it better <code class="inline-code">context</code>.&quot;</p>
+</aside><p>What&#39;s going on here? I recognized that the enclosing code, where the <code class="inline-code">addEventListener</code> call is going to run, has a current <code class="inline-code">this</code> context that is correct, and we need to ensure that same <code class="inline-code">this</code> context is applied when <code class="inline-code">clickHandler(..)</code> gets invoked.</p>
+<p>I defined a surrounding function (<code class="inline-code">handler(..)</code>) and then forced the call-site to look like:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">context<span class="token punctuation">.</span><span class="token function">clickHandler</span><span class="token punctuation">(</span>evt<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<aside class="callout callout--tip" data-tag="TIP"><p>Which <code class="inline-code">this</code> context assignment rule is applied here? That&#39;s right, the <em>implicit context</em> rule (#3).</p>
+</aside><p>Now, it doesn&#39;t matter what the internal call-site of the library/framework/environment looks like. But, why?</p>
+<p>Because we&#39;re now <em>actually</em> in control of the call-site. It doesn&#39;t matter how <code class="inline-code">handler(..)</code> gets invoked, or what its <code class="inline-code">this</code> is assigned. It only matters than when <code class="inline-code">clickHandler(..)</code> is invoked, the <code class="inline-code">this</code> context is set to what we wanted.</p>
+<p>I pulled off that trick not only by defining a surrounding function (<code class="inline-code">handler(..)</code>) so I can control the call-site, but... and this is important, so don&#39;t miss it... I defined <code class="inline-code">handler(..)</code> as a NON-<code class="inline-code">this</code>-aware function! There&#39;s no <code class="inline-code">this</code> keyword inside of <code class="inline-code">handler(..)</code>, so whatever <code class="inline-code">this</code> gets set (or not) by the library/framework/environment, is completely irrelevant.</p>
+<p>The <code class="inline-code">var context = this</code> line is critical to the trick. It defines a lexical variable <code class="inline-code">context</code>, which is not some special keyword, holding a snapshot of the value in the outer <code class="inline-code">this</code>. Then inside <code class="inline-code">clickHandler</code>, we merely reference a lexical variable (<code class="inline-code">context</code>), no relative/magic <code class="inline-code">this</code> keyword.</p>
+<h3 id="lexical-this" class="prose-h prose-h3"><a class="prose-h__anchor" href="#lexical-this" aria-label="Link to this section">#</a>Lexical This</h3>
+<p>The name for this pattern, by the way, is &quot;lexical this&quot;, meaning a <code class="inline-code">this</code> that behaves like a lexical scope variable instead of like a dynamic context binding.</p>
+<p>But it turns out JS has an easier way of performing the &quot;lexical this&quot; magic trick. Are you ready for the trick reveal!?</p>
+<p>...</p>
+<p>The <code class="inline-code">=&gt;</code> arrow function! Tada!</p>
+<p>That&#39;s right, the <code class="inline-code">=&gt;</code> function is, unlike all other function forms, special, in that it&#39;s not special at all. Or, rather, that it doesn&#39;t define anything special for <code class="inline-code">this</code> behavior whatsoever.</p>
+<p>In an <code class="inline-code">=&gt;</code> function, the <code class="inline-code">this</code> keyword... <strong>is not a keyword</strong>. It&#39;s absolutely no different from any other variable, like <code class="inline-code">context</code> or <code class="inline-code">happyFace</code> or <code class="inline-code">foobarbaz</code>.</p>
+<p>Let me illustrate <em>this</em> point more directly:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">outer</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>value<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// define a return an "inner"</span>
+    <span class="token comment">// function</span>
+    <span class="token keyword">var</span> <span class="token function-variable function">inner</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>value<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> inner<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> one <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">value</span><span class="token operator">:</span> <span class="token number">42</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> two <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">value</span><span class="token operator">:</span> <span class="token string">"sad face"</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> innerFn <span class="token operator">=</span> <span class="token function">outer</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span>one<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// 42</span>
+
+<span class="token function">innerFn</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span>two<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// 42   &lt;-- not "sad face"</span></code></pre>
+</figure>
+<p>The <code class="inline-code">innerFn.call(two)</code> would, for any <em>regular</em> function definition, have resulted in <code class="inline-code">&quot;sad face&quot;</code> here. But since the <code class="inline-code">inner</code> function we defined and returned (and assigned to <code class="inline-code">innerFn</code>) was an <em>irregular</em> <code class="inline-code">=&gt;</code> arrow function, it has no special <code class="inline-code">this</code> behavior, but instead has &quot;lexical this&quot; behavior.</p>
+<p>When the <code class="inline-code">innerFn(..)</code> (aka <code class="inline-code">inner(..)</code>) function is invoked, even with an <em>explicit context</em> assignment via <code class="inline-code">.call(..)</code>, that assignment is ignored.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>I&#39;m not sure why <code class="inline-code">=&gt;</code> arrow functions even have a <code class="inline-code">call(..)</code> / <code class="inline-code">apply(..)</code> on them, since they are silent no-op functions. I guess it&#39;s for consistency with normal functions. But as we&#39;ll see later, there are other inconsistencies between <em>regular</em> functions and <em>irregular</em> <code class="inline-code">=&gt;</code> arrow functions.</p>
+</aside><p>When a <code class="inline-code">this</code> is encountered (<code class="inline-code">this.value</code>) inside an <code class="inline-code">=&gt;</code> arrow function, <code class="inline-code">this</code> is treated like a normal lexical variable, not a special keyword. And since there is no <code class="inline-code">this</code> variable in that function itself, JS does what it always does with lexical variables: it goes up one level of lexical scope -- in this case, to the surrounding <code class="inline-code">outer(..)</code> function, and it checks to see if there&#39;s any registered <code class="inline-code">this</code> in that scope.</p>
+<p>Luckily, <code class="inline-code">outer(..)</code> is a <em>regular</em> function, which means it has a normal <code class="inline-code">this</code> keyword. And the <code class="inline-code">outer.call(one)</code> invocation assigned <code class="inline-code">one</code> to its <code class="inline-code">this</code>.</p>
+<p>So, <code class="inline-code">innerFn.call(two)</code> is invoking <code class="inline-code">inner()</code>, but when <code class="inline-code">inner()</code> looks up a value for <code class="inline-code">this</code>, it gets... <code class="inline-code">one</code>, not <code class="inline-code">two</code>.</p>
+<h4 id="back-to-the-button" class="prose-h prose-h4"><a class="prose-h__anchor" href="#back-to-the-button" aria-label="Link to this section">#</a>Back To The... Button</h4>
+<p>You thought I was going to make a pun joke and say &quot;future&quot; there, didn&#39;t you!?</p>
+<p>A more direct and appropriate way of solving our earlier issue, where we had done <code class="inline-code">var context = this</code> to get a sort of faked &quot;lexical this&quot; behavior, is to use the <code class="inline-code">=&gt;</code> arrow function, since its primary design feature is... &quot;lexical this&quot;.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">this</span><span class="token punctuation">.</span>submitBtn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span>
+    <span class="token string">"click"</span><span class="token punctuation">,</span>
+    <span class="token parameter">evt</span> <span class="token operator">=></span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">clickHandler</span><span class="token punctuation">(</span>evt<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token boolean">false</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Boom! Problem solved! Mic drop!</p>
+<p>Hear me on <em>this</em>: the <code class="inline-code">=&gt;</code> arrow function is <em>not</em> -- I repeat, <em>not</em> -- about typing fewer characters. The primary point of the <code class="inline-code">=&gt;</code> function being added to JS was to give us &quot;lexical this&quot; behavior without having to resort to <code class="inline-code">var context = this</code> (or worse, <code class="inline-code">var self = this</code>) style hacks.</p>
+<aside class="callout callout--tip" data-tag="TIP"><p>If you need &quot;lexical this&quot;, always prefer an <code class="inline-code">=&gt;</code> arrow function. If you don&#39;t need &quot;lexical this&quot;, well... the <code class="inline-code">=&gt;</code> arrow function might not be the best tool for the job.</p>
+</aside><h4 id="confession-time" class="prose-h prose-h4"><a class="prose-h__anchor" href="#confession-time" aria-label="Link to this section">#</a>Confession Time</h4>
+<p>I&#39;ve said all along in this chapter, that how you write a function, and where you write the function, has <em>nothing</em> to do with how its <code class="inline-code">this</code> will be assigned.</p>
+<p>For regular functions, that&#39;s true. But when we consider an irregular <code class="inline-code">=&gt;</code> arrow function, it&#39;s not entirely accurate anymore.</p>
+<p>Recall the original <code class="inline-code">=&gt;</code> form of <code class="inline-code">clickHandler</code> from earlier in the chapter?</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> <span class="token function-variable function">clickHandler</span> <span class="token operator">=</span> <span class="token parameter">evt</span> <span class="token operator">=></span>
+    evt<span class="token punctuation">.</span>target<span class="token punctuation">.</span><span class="token function">matches</span><span class="token punctuation">(</span><span class="token string">"button"</span><span class="token punctuation">)</span> <span class="token operator">?</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>theFormElem<span class="token punctuation">.</span><span class="token function">submit</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">:</span>
+        evt<span class="token punctuation">.</span><span class="token function">stopPropagation</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>If we use that form, in the same context as our event binding, it could look like this:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> <span class="token function-variable function">clickHandler</span> <span class="token operator">=</span> <span class="token parameter">evt</span> <span class="token operator">=></span>
+    evt<span class="token punctuation">.</span>target<span class="token punctuation">.</span><span class="token function">matches</span><span class="token punctuation">(</span><span class="token string">"button"</span><span class="token punctuation">)</span> <span class="token operator">?</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>theFormElem<span class="token punctuation">.</span><span class="token function">submit</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">:</span>
+        evt<span class="token punctuation">.</span><span class="token function">stopPropagation</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">this</span><span class="token punctuation">.</span>submitBtn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span>clickHandler<span class="token punctuation">,</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>A lot of developers prefer to even further reduce it, to an inline <code class="inline-code">=&gt;</code> arrow function:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">this</span><span class="token punctuation">.</span>submitBtn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span>
+    <span class="token string">"click"</span><span class="token punctuation">,</span>
+    <span class="token parameter">evt</span> <span class="token operator">=></span> evt<span class="token punctuation">.</span>target<span class="token punctuation">.</span><span class="token function">matches</span><span class="token punctuation">(</span><span class="token string">"button"</span><span class="token punctuation">)</span> <span class="token operator">?</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>theFormElem<span class="token punctuation">.</span><span class="token function">submit</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">:</span>
+        evt<span class="token punctuation">.</span><span class="token function">stopPropagation</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token boolean">false</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>When we write an <code class="inline-code">=&gt;</code> arrow function, we know for sure that its <code class="inline-code">this</code> binding will exactly be the current <code class="inline-code">this</code> binding of whatever surrounding function is running, regardless of what the call-site of the <code class="inline-code">=&gt;</code> arrow function looks like. So in other words, <em>how</em> we wrote the <code class="inline-code">=&gt;</code> arrow function, and <em>where</em> we wrote it, does matter.</p>
+<p>That doesn&#39;t fully answer the <code class="inline-code">this</code> question, though. It just shifts the question to <em>how the enclosing function was invoked</em>. Actually, the focus on the call-site is still the only thing that matters.</p>
+<p>But the nuance I&#39;m confessing to having omitted until <em>this</em> moment is: it matters <em>which</em> call-site we consider, not just <em>any</em> call-site in the current call stack. The call-site that matters is, the nearest function-invocation in the current call stack <em><strong>that actually assigns a <code class="inline-code">this</code> context</strong></em>.</p>
+<p>Since an <code class="inline-code">=&gt;</code> arrow function never has a <code class="inline-code">this</code>-assigning call-site (no matter what), that call-site isn&#39;t relevant to the question. We have to keep stepping up the call stack until we find a function invocation that <em>is</em> <code class="inline-code">this</code>-assigning -- even if such invoked function is not itself <code class="inline-code">this</code>-aware.</p>
+<p><strong>THAT</strong> is the only call-site that matters.</p>
+<h4 id="find-the-right-call-site" class="prose-h prose-h4"><a class="prose-h__anchor" href="#find-the-right-call-site" aria-label="Link to this section">#</a>Find The Right Call-Site</h4>
+<p>Let me illustrate, with a convoluted mess of a bunch of nested functions/calls:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript">globalThis<span class="token punctuation">.</span>value <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token literal-property property">result</span><span class="token operator">:</span> <span class="token string">"Sad face"</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">one</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">function</span> <span class="token function">two</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">var</span> three <span class="token operator">=</span> <span class="token punctuation">{</span>
+            <span class="token literal-property property">value</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">result</span><span class="token operator">:</span> <span class="token string">"Hmmm"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+            <span class="token function-variable function">fn</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+                <span class="token keyword">const</span> <span class="token function-variable function">four</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token keyword">this</span><span class="token punctuation">.</span>value<span class="token punctuation">;</span>
+                <span class="token keyword">return</span> <span class="token function">four</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+                    <span class="token literal-property property">value</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">result</span><span class="token operator">:</span> <span class="token string">"OK"</span><span class="token punctuation">,</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> three<span class="token punctuation">.</span><span class="token function">fn</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token function">two</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">new</span> <span class="token class-name">one</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>          <span class="token comment">// ???</span></code></pre>
+</figure>
+<p>Can you run through that (nightmare) in your head and determine what will be returned from the <code class="inline-code">new one()</code> invocation?</p>
+<p>It could be any of these:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// from `four.call(..)`:</span>
+<span class="token punctuation">{</span> <span class="token literal-property property">result</span><span class="token operator">:</span> <span class="token string">"OK"</span> <span class="token punctuation">}</span>
+
+<span class="token comment">// or, from `three` object:</span>
+<span class="token punctuation">{</span> <span class="token literal-property property">result</span><span class="token operator">:</span> <span class="token string">"Hmmm"</span> <span class="token punctuation">}</span>
+
+<span class="token comment">// or, from the `globalThis.value`:</span>
+<span class="token punctuation">{</span> <span class="token literal-property property">result</span><span class="token operator">:</span> <span class="token string">"Sad face"</span> <span class="token punctuation">}</span>
+
+<span class="token comment">// or, empty object from the `new` call:</span>
+<span class="token punctuation">{</span><span class="token punctuation">}</span></code></pre>
+</figure>
+<p>The call-stack for that <code class="inline-code">new one()</code> invocation is:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">text</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code>four         |
+three.fn     |
+two          | (this = globalThis)
+one          | (this = {})
+[ global ]   | (this = globalThis)</code></pre>
+</figure>
+<p>Since <code class="inline-code">four()</code> and <code class="inline-code">fn()</code> are both <code class="inline-code">=&gt;</code> arrow functions, the <code class="inline-code">three.fn()</code> and <code class="inline-code">four.call(..)</code> call-sites are not <code class="inline-code">this</code>-assigning; thus, they&#39;re irrelevant for our query. What&#39;s the next invocation to consider in the call-stack? <code class="inline-code">two()</code>. That&#39;s a regular function (it can accept <code class="inline-code">this</code>-assignment), and the call-site matches the <em>default context</em> assignment rule (#4). Since we&#39;re not in strict-mode, <code class="inline-code">this</code> is assigned <code class="inline-code">globalThis</code>.</p>
+<p>When <code class="inline-code">four()</code> is running, <code class="inline-code">this</code> is just a normal variable. It looks then to its containing function (<code class="inline-code">three.fn()</code>), but it again finds a function with no <code class="inline-code">this</code>. So it goes up another level, and finds a <code class="inline-code">two()</code> <em>regular</em> function that has a <code class="inline-code">this</code> defined. And that <code class="inline-code">this</code> is <code class="inline-code">globalThis</code>. So the <code class="inline-code">this.value</code> expression resolves to <code class="inline-code">globalThis.value</code>, which returns us... <code class="inline-code">{ result: &quot;Sad face&quot; }</code>.</p>
+<p>...</p>
+<p>Take a deep breath. I know that&#39;s a lot to mentally process. And in fairness, that&#39;s a super contrived example. You&#39;ll almost never see all that complexity mixed in one call-stack.</p>
+<p>But you absolutely will find mixed call-stacks in real programs. You need to get comfortable with the analysis I just illustrated, to be able to unwind the call-stack until you find the most recent <code class="inline-code">this</code>-assigning call-site.</p>
+<p>Remember the addage I quoted earlier: &quot;with great power comes great responsibility&quot;. Choosing <code class="inline-code">this</code>-oriented code (even <code class="inline-code">class</code>es) means choosing both the flexibility it affords us, as well as needing to be comfortable navigating the call-stack to understand how it will behave.</p>
+<p>That&#39;s the only way to effectively write (and later read!) <code class="inline-code">this</code>-aware code.</p>
+<h3 id="this-is-bound-to-come-up" class="prose-h prose-h3"><a class="prose-h__anchor" href="#this-is-bound-to-come-up" aria-label="Link to this section">#</a>This Is Bound To Come Up</h3>
+<p>Backing up a bit, there&#39;s another option if you don&#39;t want to use an <code class="inline-code">=&gt;</code> arrow function&#39;s &quot;lexical this&quot; behavior to address the button event handler functionality.</p>
+<p>In addition to <code class="inline-code">call(..)</code> / <code class="inline-code">apply(..)</code> -- these invoke functions, remember! -- JS functions also have a third utility built in, called <code class="inline-code">bind(..)</code> -- which does <em>not</em> invoke the function, just to be clear.</p>
+<p>The <code class="inline-code">bind(..)</code> utility defines a <em>new</em> wrapped/bound version of a function, where its <code class="inline-code">this</code> is preset and fixed, and cannot be overridden with a <code class="inline-code">call(..)</code> or <code class="inline-code">apply(..)</code>, or even an <em>implicit context</em> object at the call-site:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">this</span><span class="token punctuation">.</span>submitBtn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span>
+    <span class="token string">"click"</span><span class="token punctuation">,</span>
+    <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">clickHandler</span><span class="token punctuation">.</span><span class="token function">bind</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token boolean">false</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Since I&#39;m passing in a <code class="inline-code">this</code>-bound function as the event handler, it similarly doesn&#39;t matter how that utility tries to set a <code class="inline-code">this</code>, because I&#39;ve already forced the <code class="inline-code">this</code> to be what I wanted: the value of <code class="inline-code">this</code> from the surrounding function invocation context.</p>
+<h4 id="hardly-new" class="prose-h prose-h4"><a class="prose-h__anchor" href="#hardly-new" aria-label="Link to this section">#</a>Hardly New</h4>
+<p>This pattern is often referred to as &quot;hard binding&quot;, since we&#39;re creating a function reference that is strongly bound to a particular <code class="inline-code">this</code>. A lot of JS writings have claimed that the <code class="inline-code">=&gt;</code> arrow function is essentially just syntax for the <code class="inline-code">bind(this)</code> hard-binding. It&#39;s not. Let&#39;s dig in.</p>
+<p>If you were going to create a <code class="inline-code">bind(..)</code> utility, it might look kinda like <em>this</em>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">bind</span><span class="token punctuation">(</span><span class="token parameter">fn<span class="token punctuation">,</span>context</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">bound</span><span class="token punctuation">(</span><span class="token parameter"><span class="token operator">...</span>args</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token function">fn</span><span class="token punctuation">.</span><span class="token function">apply</span><span class="token punctuation">(</span>context<span class="token punctuation">,</span>args<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>This is not actually how <code class="inline-code">bind(..)</code> is implemented. The behavior is more sophisticated and nuanced. I&#39;m only illustrating one portion of its behavior in this snippet.</p>
+</aside><p>Does that look familiar? It&#39;s using the good ol&#39; fake &quot;lexical this&quot; hack. And under the covers, it&#39;s an <em>explicit context</em> assignment, in this case via <code class="inline-code">apply(..)</code>.</p>
+<p>So wait... doesn&#39;t that mean we could just do it with an <code class="inline-code">=&gt;</code> arrow function?</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">bind</span><span class="token punctuation">(</span><span class="token parameter">fn<span class="token punctuation">,</span>context</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token parameter"><span class="token operator">...</span>args</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">fn</span><span class="token punctuation">.</span><span class="token function">apply</span><span class="token punctuation">(</span>context<span class="token punctuation">,</span>args<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>Eh... not quite. As with most things in JS, there&#39;s a bit of nuance. Let me illustrate:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// candidate implementation, for comparison</span>
+<span class="token keyword">function</span> <span class="token function">fakeBind</span><span class="token punctuation">(</span><span class="token parameter">fn<span class="token punctuation">,</span>context</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token parameter"><span class="token operator">...</span>args</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">fn</span><span class="token punctuation">.</span><span class="token function">apply</span><span class="token punctuation">(</span>context<span class="token punctuation">,</span>args<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// test subject</span>
+<span class="token keyword">function</span> <span class="token function">thisAwareFn</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Value: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>value<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// control data</span>
+<span class="token keyword">var</span> obj <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">value</span><span class="token operator">:</span> <span class="token number">42</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">// experiment</span>
+<span class="token keyword">var</span> f <span class="token operator">=</span> <span class="token function">thisAwareFn</span><span class="token punctuation">.</span><span class="token function">bind</span><span class="token punctuation">(</span>obj<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> g <span class="token operator">=</span> <span class="token function">fakeBind</span><span class="token punctuation">(</span>thisAwareFn<span class="token punctuation">,</span>obj<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">f</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// Value: 42</span>
+<span class="token function">g</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// Value: 42</span>
+
+<span class="token keyword">new</span> <span class="token class-name">f</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment">// Value: undefined</span>
+<span class="token keyword">new</span> <span class="token class-name">g</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment">// &lt;--- ???</span></code></pre>
+</figure>
+<p>First, look at the <code class="inline-code">new f()</code> call. That&#39;s admittedly a strange usage, to call <code class="inline-code">new</code> on a hard-bound function. It&#39;s probably quite rare that you&#39;d ever do so. But it shows something kind of interesting. Even though <code class="inline-code">f()</code> was hard-bound to a <code class="inline-code">this</code> context of <code class="inline-code">obj</code>, the <code class="inline-code">new</code> operator was able to hijack the hard-bound function&#39;s <code class="inline-code">this</code> and re-bind it to the newly created and empty object. That object has no <code class="inline-code">value</code> property, which is why we see <code class="inline-code">&quot;Value: undefined&quot;</code> printed out.</p>
+<p>If that feels strange, I agree. It&#39;s a weird corner nuance. It&#39;s not something you&#39;d likely ever exploit. But I point it out not just for trivia. Refer back to the four rules presented earlier in this chapter. Remember how I asserted their order-of-precedence, and <code class="inline-code">new</code> was at the top (#1), ahead of <em>explicit</em> <code class="inline-code">call(..)</code> / <code class="inline-code">apply(..)</code> assignment rule (#2)?</p>
+<p>Since we can sort of think of <code class="inline-code">bind(..)</code> as a variation of that rule, we now see that order-of-precedence proven. <code class="inline-code">new</code> is more precedent than, and can override, even a hard-bound function. Sort of makes you think the hard-bound function is maybe not so &quot;hard&quot;-bound, huh?!</p>
+<p>But... what&#39;s going to happen with the <code class="inline-code">new g()</code> call, which is invoking <code class="inline-code">new</code> on the returned <code class="inline-code">=&gt;</code> arrow function? Do you predict the same outcome as <code class="inline-code">new f()</code>?</p>
+<p>Sorry to disappoint.</p>
+<p>That line will actually throw an exception, because an <code class="inline-code">=&gt;</code> function cannot be used with the <code class="inline-code">new</code> keyword.</p>
+<p>But why? My best answer, not being authoritative on TC39 myself, is that conceptually and actually, an <code class="inline-code">=&gt;</code> arrow function is not a function with a hard-bound <code class="inline-code">this</code>, it&#39;s a function that has no <code class="inline-code">this</code> at all. As such, <code class="inline-code">new</code> makes no sense against such a function, so JS just disallows it.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Recall earlier, when I pointed out that <code class="inline-code">=&gt;</code> arrow functions have <code class="inline-code">call(..)</code>, <code class="inline-code">apply(..)</code>, and indeed even a <code class="inline-code">bind(..)</code>. But we&#39;ve see that such functions basically ignore these utilities as no-ops. It&#39;s a bit strange, in my opinion, that <code class="inline-code">=&gt;</code> arrow functions have all those utilities as pass-through no-ops, but for the <code class="inline-code">new</code> keyword, that&#39;s not just, again, a no-op pass-through, but rather disallowed with an exception.</p>
+</aside><p>But the main point is: an <code class="inline-code">=&gt;</code> arrow function is <em>not</em> a syntactic form of <code class="inline-code">bind(this)</code>.</p>
+<h3 id="losing-this-battle" class="prose-h prose-h3"><a class="prose-h__anchor" href="#losing-this-battle" aria-label="Link to this section">#</a>Losing This Battle</h3>
+<p>Returning once again to our button event handler example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">submitBtnaddEventListener</span><span class="token punctuation">(</span>
+    <span class="token string">"click"</span><span class="token punctuation">,</span>
+    <span class="token keyword">this</span><span class="token punctuation">.</span>clickHandler<span class="token punctuation">,</span>
+    <span class="token boolean">false</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>There&#39;s a deeper concern we haven&#39;t yet addressed.</p>
+<p>We&#39;ve seen several different approaches to construct a different callback function reference to pass in there, in place of <code class="inline-code">this.clickHandler</code>.</p>
+<p>But whichever of those ways we choose, they are producing literally a different function, not just an in-place modification to our existing <code class="inline-code">clickHandler</code> function.</p>
+<p>Why does that matter?</p>
+<p>Well, first of all, the more functions we create (and re-create), the more processing time (very slight) and the more memory (pretty small, usually) we&#39;re chewing up. And when we&#39;re re-creating a function reference, and throwing an old one away, that&#39;s also leaving un-reclaimed memory sitting around, which puts pressure on the garbage collector (GC) to more often, pause the universe of our program momentarily while it cleans up and reclaims that memory.</p>
+<p>If hooking up this event listening is a one-time operation, no big deal. But if it&#39;s happening over and over again, the system-level performance effects <em>can</em> start to add up. Ever had an otherwise smooth animation jitter? That was probably the GC kicking in, cleaning up a bunch of reclaimable memory.</p>
+<p>But another concern is, for things like event handlers, if we&#39;re going to remove an event listener at some later time, we need to keep a reference to the exact same function we attached originally. If we&#39;re using a library/framework, often (but not always!) they take care of that little dirty-work detail for you. But otherwise, it&#39;s on us to make sure that whatever function we plan to attach, we hold onto a reference just in case we need it later.</p>
+<p>So the point I&#39;m making is: presetting a <code class="inline-code">this</code> assignment, no matter how you do it, so that it&#39;s predictable, comes with a cost. A system level cost and a program maintenance/complexity cost. It is <em>never</em> free.</p>
+<p>One way of reacting to that fact is to decide, OK, we&#39;re just going to manufacture all those <code class="inline-code">this</code>-assigned function references once, ahead of time, up-front. That way, we&#39;re sure to reduce both the system pressure, and the code pressure, to a minimum.</p>
+<p>Sounds reasonable, right? Not so fast.</p>
+<h4 id="pre-binding-function-contexts" class="prose-h prose-h4"><a class="prose-h__anchor" href="#pre-binding-function-contexts" aria-label="Link to this section">#</a>Pre-Binding Function Contexts</h4>
+<p>If you have a one-off function reference that needs to be <code class="inline-code">this</code>-bound, and you use an <code class="inline-code">=&gt;</code> arrow or a <code class="inline-code">bind(this)</code> call, I don&#39;t see any problems with that.</p>
+<p>But if most or all of the <code class="inline-code">this</code>-aware functions in a segment of your code invoked in ways where the <code class="inline-code">this</code> isn&#39;t the predictable context you expect, and so you decide you need to hard-bind them all... I think that&#39;s a big warning signal that you&#39;re going about things the wrong way.</p>
+<p>Please recall the discussion in the &quot;Avoid This&quot; section from Chapter 3, which started with this snippet of code:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">class</span> <span class="token class-name">Point2d</span> <span class="token punctuation">{</span>
+    x <span class="token operator">=</span> <span class="token keyword">null</span>
+    <span class="token function-variable function">getDoubleX</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">*</span> <span class="token number">2</span>
+
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point2d</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Now imagine we did this with that code:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">const</span> getX <span class="token operator">=</span> point<span class="token punctuation">.</span>getDoubleX<span class="token punctuation">;</span>
+
+<span class="token comment">// later, elsewhere</span>
+
+<span class="token function">getX</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// 6</span></code></pre>
+</figure>
+<p>As you can see, the problem we were trying to solve is the same as we&#39;ve been dealing with here in this chapter. It&#39;s that we wanted to be able to invoke a function reference like <code class="inline-code">getX()</code>, and have that <em>mean</em> and <em>behave like</em> <code class="inline-code">point.getDoubleX()</code>. But <code class="inline-code">this</code> rules on <em>regular</em> functions don&#39;t work that way.</p>
+<p>So we used an <code class="inline-code">=&gt;</code> arrow function. No big deal, right!?</p>
+<p>Wrong.</p>
+<p>The real root problem is that we <em>want</em> two conflicting things out of our code, and we&#39;re trying to use the same <em>hammer</em> for both <em>nails</em>.</p>
+<p>We want to have a <code class="inline-code">this</code>-aware method stored on the <code class="inline-code">class</code> prototype, so that there&#39;s only one definition for the function, and all our subclasses and instances nicely share that same function. And the way they all share is through the power of the dynamic <code class="inline-code">this</code> binding.</p>
+<p>But at the same time, we <em>also</em> want those function references to magically stay <code class="inline-code">this</code>-assinged to our instance when we pass those function references around and other code is in charge of the call-site.</p>
+<p>In other words, sometimes we want something like <code class="inline-code">point.getDoubleX</code> to mean, &quot;give me a reference that&#39;s <code class="inline-code">this</code>-assigned to <code class="inline-code">point</code>&quot;, and other times we want the same expression <code class="inline-code">point.getDoubleX</code> to mean, give me a dynamic <code class="inline-code">this</code>-assignable function reference so it can properly get the context I need it to at this moment.</p>
+<p>Perhaps JS could offer a different operator besides <code class="inline-code">.</code>, like <code class="inline-code">::</code> or <code class="inline-code">-&gt;</code> or something like that, which would let you distinguish what kind of function reference you&#39;re after. In fact, there&#39;s a long-standing proposal for a <code class="inline-code">this</code>-binding operator (<code class="inline-code">::</code>), that picks up attention from time to time, and then seems to stall out. Who knows, maybe someday such an operator will finally land, and we&#39;ll have better options.</p>
+<p>But I strongly suspect that even if it does land someday, it&#39;s going to vend a whole new function reference, exactly as the <code class="inline-code">=&gt;</code> or <code class="inline-code">bind(this)</code> approaches we&#39;ve already talked about. It won&#39;t come as a free and perfect solution. There will always be a tension between wanting the same function to sometimes be <code class="inline-code">this</code>-flexible and sometimes be <code class="inline-code">this</code>-predictable.</p>
+<p>What JS authors of <code class="inline-code">class</code>-oriented code often run up against, sooner or later, is this exact tension. And you know what they do?</p>
+<p>They don&#39;t consider the <em>costs</em> of simply pre-binding all the class&#39;s <code class="inline-code">this</code>-aware methods as instead <code class="inline-code">=&gt;</code> arrow functions in member properties. They don&#39;t realize that it&#39;s completely defeated the entire purpose of the <code class="inline-code">[[Prototype]]</code> chain. And they don&#39;t realize that if fixed-context is what they <em>really need</em>, there&#39;s an entirely different mechanism in JS that is better suited for that purpose.</p>
+<h4 id="take-a-more-critical-look" class="prose-h prose-h4"><a class="prose-h__anchor" href="#take-a-more-critical-look" aria-label="Link to this section">#</a>Take A More Critical Look</h4>
+<p>So when you do this sort of thing:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">class</span> <span class="token class-name">Point2d</span> <span class="token punctuation">{</span>
+    x <span class="token operator">=</span> <span class="token keyword">null</span>
+    y <span class="token operator">=</span> <span class="token keyword">null</span>
+    <span class="token function-variable function">getDoubleX</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">*</span> <span class="token number">2</span>
+    <span class="token function-variable function">toString</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">(</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span>
+
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point2d</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> anotherPoint <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point2d</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> f <span class="token operator">=</span> point<span class="token punctuation">.</span>getDoubleX<span class="token punctuation">;</span>
+<span class="token keyword">var</span> g <span class="token operator">=</span> anotherPoint<span class="token punctuation">.</span>toString<span class="token punctuation">;</span>
+
+<span class="token function">f</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// 6</span>
+<span class="token function">g</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// (5,6)</span></code></pre>
+</figure>
+<p>I say, &quot;ick!&quot;, to the hard-bound <code class="inline-code">this</code>-aware methods <code class="inline-code">getDoubleX()</code> and <code class="inline-code">toString()</code> there. To me, that&#39;s a code smell. But here&#39;s an even <em>worse</em> approach that has been favored by many developers in the past:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">class</span> <span class="token class-name">Point2d</span> <span class="token punctuation">{</span>
+    x <span class="token operator">=</span> <span class="token keyword">null</span>
+    y <span class="token operator">=</span> <span class="token keyword">null</span>
+
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>getDoubleX <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">getDoubleX</span><span class="token punctuation">.</span><span class="token function">bind</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>toString <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">.</span><span class="token function">bind</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token function">getDoubleX</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">(</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token keyword">this</span><span class="token punctuation">.</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point2d</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> anotherPoint <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point2d</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> f <span class="token operator">=</span> point<span class="token punctuation">.</span>getDoubleX<span class="token punctuation">;</span>
+<span class="token keyword">var</span> g <span class="token operator">=</span> anotherPoint<span class="token punctuation">.</span>toString<span class="token punctuation">;</span>
+
+<span class="token function">f</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// 6</span>
+<span class="token function">g</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// (5,6)</span></code></pre>
+</figure>
+<p>Double ick.</p>
+<p>In both cases, you&#39;re using a <code class="inline-code">this</code> mechanism but completely betraying/neutering it, by taking away all the powerful dynamicism of <code class="inline-code">this</code>.</p>
+<p>You really should at least be contemplating this alternate approach, which skips the whole <code class="inline-code">this</code> mechanism altogether:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">Point2d</span><span class="token punctuation">(</span><span class="token parameter">px<span class="token punctuation">,</span>py</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> x <span class="token operator">=</span> px<span class="token punctuation">;</span>
+    <span class="token keyword">var</span> y <span class="token operator">=</span> py<span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token punctuation">{</span>
+        <span class="token function">getDoubleX</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> x <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">(</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token function">Point2d</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> anotherPoint <span class="token operator">=</span> <span class="token function">Point2d</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> f <span class="token operator">=</span> point<span class="token punctuation">.</span>getDoubleX<span class="token punctuation">;</span>
+<span class="token keyword">var</span> g <span class="token operator">=</span> anotherPoint<span class="token punctuation">.</span>toString<span class="token punctuation">;</span>
+
+<span class="token function">f</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// 6</span>
+<span class="token function">g</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// (5,6)</span></code></pre>
+</figure>
+<p>You see? No ugly or complex <code class="inline-code">this</code> to clutter up that code or worry about corner cases for. Lexical scope is super straightforward and intuitive.</p>
+<p>When all we want is for most/all of our function behaviors to have a fixed and predictable context, the most appropriate solution, the most straightforward and even performant solution, is lexical variables and scope closure.</p>
+<p>When you go to all to the trouble of sprinkling <code class="inline-code">this</code> references all over a piece of code, and then you cut off the whole mechanism at the knees with <code class="inline-code">=&gt;</code> &quot;lexical this&quot; or <code class="inline-code">bind(this)</code>, you chose to make the code more verbose, more complex, more overwrought. And you got nothing out of it that was more beneficial, except to follow the <code class="inline-code">this</code> (and <code class="inline-code">class</code>) bandwagon.</p>
+<p>...</p>
+<p>Deep breath. Collect yourself.</p>
+<p>I&#39;m talking to myself, not you. But if what I just said bothers you, I&#39;m talking to you, too!</p>
+<p>OK, listen. That&#39;s just my opinion. If you don&#39;t agree, that&#39;s fine. But apply the same level of rigor to thinking about how these mechanisms work, as I have, when you decide what conclusions you want to arrive at.</p>
+<h2 id="variations" class="prose-h prose-h2"><a class="prose-h__anchor" href="#variations" aria-label="Link to this section">#</a>Variations</h2>
+<p>Before we close out our lengthy discussion of <code class="inline-code">this</code>, there&#39;s a few irregular variations on function calls that we should discuss.</p>
+<h3 id="indirect-function-calls" class="prose-h prose-h3"><a class="prose-h__anchor" href="#indirect-function-calls" aria-label="Link to this section">#</a>Indirect Function Calls</h3>
+<p>Recall this example from earlier in the chapter?</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> point <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">x</span><span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">y</span><span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+
+    <span class="token function">init</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span>y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">rotate</span><span class="token punctuation">(</span><span class="token parameter">angleRadians</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> init <span class="token operator">=</span> point<span class="token punctuation">.</span>init<span class="token punctuation">;</span>
+<span class="token function">init</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                  <span class="token comment">// broken!</span></code></pre>
+</figure>
+<p>This is broken because the <code class="inline-code">init(3,4)</code> call-site doesn&#39;t provide the necessary <code class="inline-code">this</code>-assignment signal. But there&#39;s other ways to observe a similar breakage. For example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span>point<span class="token punctuation">.</span>init<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment">// broken!</span></code></pre>
+</figure>
+<p>This strange looking syntax is first evaluating an expression <code class="inline-code">(1,point.init)</code>, which is a comma series expression. The result of such an expression is the final evaluated value, which in this case is the function reference (held by <code class="inline-code">point.init</code>).</p>
+<p>So the outcome puts that function reference onto the expression stack, and then invokes that value with <code class="inline-code">(3,4)</code>. That&#39;s an indirect invocation of the function. And what&#39;s the result? It actually matches the <em>default context</em> assignment rule (#4) we looked at earlier in the chapter.</p>
+<p>Thus, in non-strict mode, the <code class="inline-code">this</code> for the <code class="inline-code">point.init(..)</code> call will be <code class="inline-code">globalThis</code>. Had we been in strict-mode, it would have been <code class="inline-code">undefined</code>, and the <code class="inline-code">this.x = x</code> operation would then have thrown an exception for invalidly accessing the <code class="inline-code">x</code> property on the <code class="inline-code">undefined</code> value.</p>
+<p>There&#39;s several different ways to get an indirect function invocation. For example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">=></span>point<span class="token punctuation">.</span>init<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// broken!</span></code></pre>
+</figure>
+<p>And another example of indirect function invocation is the Immediately Invoked Function Expression (IIFE) pattern:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token punctuation">(</span><span class="token keyword">function</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token comment">// `this` assigned via "default" rule</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>As you can see, the function expression value is put onto the expression stack, and then it&#39;s invoked with the <code class="inline-code">()</code> on the end.</p>
+<p>But what about this code:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token punctuation">(</span>point<span class="token punctuation">.</span>init<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>What will be the outcome of that code?</p>
+<p>By the same reasoning we&#39;ve seen in the previous examples, it stands to reason that the <code class="inline-code">point.init</code> expression puts the function value onto the expression stack, and then invoked indirectly with <code class="inline-code">(3,4)</code>.</p>
+<p>Not quite, though! JS grammar has a special rule to handle the invocation form <code class="inline-code">(someIdentifier)(..)</code> as if it had been <code class="inline-code">someIdentifier(..)</code> (without the <code class="inline-code">(..)</code> around the identifier name).</p>
+<p>Wondering why you might want to ever force the <em>default context</em> for <code class="inline-code">this</code> assignment via an indirect function invocation?</p>
+<h3 id="accessing-globalthis" class="prose-h prose-h3"><a class="prose-h__anchor" href="#accessing-globalthis" aria-label="Link to this section">#</a>Accessing <code class="inline-code">globalThis</code></h3>
+<p>Before we answer that, let&#39;s introduce another way of performing indirect function <code class="inline-code">this</code> assignment. Thus far, the indirect function invocation patterns shown are sensitive to strict-mode. But what if we wanted an indirect function <code class="inline-code">this</code> assignment that doesn&#39;t respect strict-mode.</p>
+<p>The <code class="inline-code">Function(..)</code> constructor takes a string of code and dynamically defines the equivalent function. However, it always does so as if that function had been declared in the global scope. And furthermore, it ensures such function <em>does not</em> run in strict-mode, no matter the strict-mode status of the program. That&#39;s the same outcome as running an indirect</p>
+<p>One niche usage of such strict-mode agnostic indirect function <code class="inline-code">this</code> assignment is for getting a reliable reference to the true global object prior to when the JS specification actually defined the <code class="inline-code">globalThis</code> identifier (for example, in a polyfill for it):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token string">"use strict"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> gt <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Function</span><span class="token punctuation">(</span><span class="token string">"return this"</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+gt <span class="token operator">===</span> globalThis<span class="token punctuation">;</span>                      <span class="token comment">// true</span></code></pre>
+</figure>
+<p>In fact, a similar outcome, using the comma operator trick (see previous section) and <code class="inline-code">eval(..)</code>:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token string">"use strict"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">getGlobalThis</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span>eval<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token string">"this"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">getGlobalThis</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">===</span> globalThis<span class="token punctuation">;</span>      <span class="token comment">// true</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p><code class="inline-code">eval(&quot;this&quot;)</code> would be sensitive to strict-mode, but <code class="inline-code">(1,eval)(&quot;this&quot;)</code> is not, and therefor reliably gives us the <code class="inline-code">globalThis</code> in any program.</p>
+</aside><p>Unfortunately, the <code class="inline-code">new Function(..)</code> and <code class="inline-code">(1,eval)(..)</code> approaches both have an important limitation: that code will be blocked in browser-based JS code if the app is served with certain Content-Security-Policy (CSP) restrictions, disallowing dynamic code evaluation (for security reasons).</p>
+<p>Can we get around this? Yes, mostly. [^globalThisPolyfill]</p>
+<p>The JS specification says that a getter function defined on the global object, or on any object that inherits from it (like <code class="inline-code">Object.prototype</code>), runs the getter function with <code class="inline-code">this</code> context assigned to <code class="inline-code">globalThis</code>, regardless of the program&#39;s strict-mode.</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// Adapted from: https://mathiasbynens.be/notes/globalthis#robust-polyfill</span>
+<span class="token keyword">function</span> <span class="token function">getGlobalThis</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    Object<span class="token punctuation">.</span><span class="token function">defineProperty</span><span class="token punctuation">(</span><span class="token class-name">Object</span><span class="token punctuation">.</span>prototype<span class="token punctuation">,</span><span class="token string">"__get_globalthis__"</span><span class="token punctuation">,</span><span class="token punctuation">{</span>
+        <span class="token function">get</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">configurable</span><span class="token operator">:</span> <span class="token boolean">true</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">var</span> gt <span class="token operator">=</span> __get_globalthis__<span class="token punctuation">;</span>
+    <span class="token keyword">delete</span> <span class="token class-name">Object</span><span class="token punctuation">.</span>prototype<span class="token punctuation">.</span>__get_globalthis__<span class="token punctuation">;</span>
+    <span class="token keyword">return</span> gt<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">getGlobalThis</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">===</span> globalThis<span class="token punctuation">;</span>      <span class="token comment">// true</span></code></pre>
+</figure>
+<p>Yeah, that&#39;s super gnarly. But that&#39;s JS <code class="inline-code">this</code> for you!</p>
+<h3 id="template-tag-functions" class="prose-h prose-h3"><a class="prose-h__anchor" href="#template-tag-functions" aria-label="Link to this section">#</a>Template Tag Functions</h3>
+<p>There&#39;s one more unusual variation of function invocation we should cover: tagged template functions.</p>
+<p>Template strings -- what I prefer to call interpolated literals -- can be &quot;tagged&quot; with a prefix function, which is invoked with the parsed contents of the template literal:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">tagFn</span><span class="token punctuation">(</span><span class="token comment">/* .. */</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span>
+
+tagFn<span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">actually a function invocation!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>As you can see, there&#39;s no <code class="inline-code">(..)</code> invocation syntax, just the tag function (<code class="inline-code">tagFn</code>) appearing before the <code class="inline-code">`template literal`</code>; whitespace is allowed between them, but is very uncommon.</p>
+<p>Despite the strange appearance, the function <code class="inline-code">tagFn(..)</code> will be invoked. It&#39;s passed the list of one or more string literals that were parsed from the template literal, along with any interpolated expression values that were encountered.</p>
+<p>We&#39;re not going to cover all the ins and outs of tagged template functions -- they&#39;re seriously one of the most powerful and interesting features ever added to JS -- but since we&#39;re talking about <code class="inline-code">this</code> assignment in function invocations, for completeness sake we need to talk about how <code class="inline-code">this</code> will be assigned.</p>
+<p>The other form for tag functions you may encounter is:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> someObj <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">tagFn</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* .. */</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+someObj<span class="token punctuation">.</span>tagFn<span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">also a function invocation!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>Here&#39;s the easy explanation: <code class="inline-code">tagFn`..`</code> and <code class="inline-code">someObj.tagFn`..`</code> will each have <code class="inline-code">this</code>-assignment behavior corresponding to call-sites as <code class="inline-code">tagFn(..)</code> and <code class="inline-code">someObj.tagFn(..)</code>, respectively. In other words, <code class="inline-code">tagFn`..`</code> behaves by the *default context* assignment rule (#4), and <code class="inline-code">someObj.tagFn`..`</code> behaves by the <em>implicit context</em> assignment rule (#3).</p>
+<p>Luckily for us, we don&#39;t need to worry about the <code class="inline-code">new</code> or <code class="inline-code">call(..)</code> / <code class="inline-code">apply(..)</code> assignment rules, as those forms aren&#39;t possible with tag functions.</p>
+<p>It should be pointed out that it&#39;s pretty rare for a tagged template literal function to be defined as <code class="inline-code">this</code>-aware, so it&#39;s fairly unlikely you&#39;ll need to apply these rules. But just in case, now you&#39;re in the <em>know</em>.</p>
+<h2 id="stay-aware" class="prose-h prose-h2"><a class="prose-h__anchor" href="#stay-aware" aria-label="Link to this section">#</a>Stay Aware</h2>
+<p>So, that&#39;s <code class="inline-code">this</code>. I&#39;m willing to bet for many of you, it was a bit more... shall we say, involved... than you might have been expecting.</p>
+<p>The good news, perhaps, is that in practice you don&#39;t often trip over all these different complexities. But the more you use <code class="inline-code">this</code>, the more it requires you, and the readers of your code, to understand how it actually works.</p>
+<p>The lesson here is that you should be intentional and aware of all aspects of <code class="inline-code">this</code> before you go sprinkling it about your code. Make sure you&#39;re using it most effectively and taking full advantage of this important pillar of JS.</p>
+<p>[^globalThisPolyfill]: &quot;A horrifying globalThis polyfill in universal JavaScript&quot;; Mathias Bynens; April 18 2019; <a href="https://mathiasbynens.be/notes/globalthis#robust-polyfill" target="_blank" rel="noopener">https://mathiasbynens.be/notes/globalthis#robust-polyfill</a> ; Accessed July 2022</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="ch3.html">
+  <span class="label">← Previous</span>
+  <b>Classy Objects</b>
+</a>
+      <a class="pager__item pager__item--next" href="ch5.html">
+  <span class="label">Next →</span>
+  <b>Delegation</b>
+</a>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>39 minutes</b> of Objects &amp; Classes behind you.</p>
+      <a class="btn btn--solid" href="ch5.html">Continue to Delegation →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#this-aware">This Aware</a></li><li class="mini__item mini__item--d3"><a href="#this-confuses-me">This Confuses Me</a></li><li class="mini__item mini__item--d3"><a href="#so-what-is-this">So What Is This?</a></li><li class="mini__item mini__item--d3"><a href="#why-is-this-so-implicit">Why Is This So Implicit?</a></li><li class="mini__item mini__item--d3"><a href="#can-we-get-on-with-this">Can We Get On With This?</a></li><li class="mini__item mini__item--d2"><a href="#this-is-it">This Is It!</a></li><li class="mini__item mini__item--d3"><a href="#implicit-context-invocation">Implicit Context Invocation</a></li><li class="mini__item mini__item--d3"><a href="#default-context-invocation">Default Context Invocation</a></li><li class="mini__item mini__item--d3"><a href="#explicit-context-invocation">Explicit Context Invocation</a></li><li class="mini__item mini__item--d3"><a href="#new-context-invocation">New Context Invocation</a></li><li class="mini__item mini__item--d3"><a href="#review-this">Review This</a></li><li class="mini__item mini__item--d2"><a href="#an-arrow-points-somewhere">An Arrow Points Somewhere</a></li><li class="mini__item mini__item--d3"><a href="#where-s-the-call-site">Where's The Call-site?</a></li><li class="mini__item mini__item--d3"><a href="#hidden-from-sight">Hidden From Sight</a></li><li class="mini__item mini__item--d3"><a href="#this-is-wrong">This Is Wrong</a></li><li class="mini__item mini__item--d3"><a href="#fixing-this">Fixing this</a></li><li class="mini__item mini__item--d3"><a href="#lexical-this">Lexical This</a></li><li class="mini__item mini__item--d3"><a href="#this-is-bound-to-come-up">This Is Bound To Come Up</a></li><li class="mini__item mini__item--d3"><a href="#losing-this-battle">Losing This Battle</a></li><li class="mini__item mini__item--d2"><a href="#variations">Variations</a></li><li class="mini__item mini__item--d3"><a href="#indirect-function-calls">Indirect Function Calls</a></li><li class="mini__item mini__item--d3"><a href="#accessing-globalthis">Accessing globalThis</a></li><li class="mini__item mini__item--d3"><a href="#template-tag-functions">Template Tag Functions</a></li><li class="mini__item mini__item--d2"><a href="#stay-aware">Stay Aware</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

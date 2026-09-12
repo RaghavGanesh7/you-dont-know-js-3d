@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illustrating Lexical Scope — Scope &amp; Closures — YDKJS Yet</title>
+<meta name="description" content="Scope &amp; Closures: Illustrating Lexical Scope. 15 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Illustrating Lexical Scope — Scope &amp; Closures — YDKJS Yet">
+<meta property="og:description" content="Scope &amp; Closures: Illustrating Lexical Scope. 15 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#4D5BFF" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#4D5BFF;--accent-ink:#FFFFFF"
+  data-chapter-id="scope-closures/ch2" data-book="scope-closures"
+  data-prev="ch1.html" data-next="ch3.html">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#4D5BFF">
+        <span class="label">Book 02</span>
+        <b>Scope &amp; Closures</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="scope-closures/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">What's the Scope?</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch2"><a href="ch2.html" class="is-current">
+  <span class="snav__n">02</span>
+  <span class="snav__t">Illustrating Lexical Scope</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch3"><a href="ch3.html" class="">
+  <span class="snav__n">03</span>
+  <span class="snav__t">The Scope Chain</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch4"><a href="ch4.html" class="">
+  <span class="snav__n">04</span>
+  <span class="snav__t">Around the Global Scope</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch5"><a href="ch5.html" class="">
+  <span class="snav__n">05</span>
+  <span class="snav__t">The (Not So) Secret Lifecycle of Variables</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch6"><a href="ch6.html" class="">
+  <span class="snav__n">06</span>
+  <span class="snav__t">Limiting Scope Exposure</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch7"><a href="ch7.html" class="">
+  <span class="snav__n">07</span>
+  <span class="snav__t">Using Closures</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch8"><a href="ch8.html" class="">
+  <span class="snav__n">08</span>
+  <span class="snav__t">The Module Pattern</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/apA"><a href="apA.html" class="">
+  <span class="snav__n">A</span>
+  <span class="snav__t">Exploring Further</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/apB"><a href="apB.html" class="">
+  <span class="snav__n">B</span>
+  <span class="snav__t">Practice</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Scope &amp; Closures</a></p>
+      <h1 class="page__title">Illustrating Lexical Scope</h1>
+      <div class="page__meta">
+        <span class="chip">15 min read</span>
+        <span class="chip">3,230 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><p>In Chapter 1, we explored how scope is determined during code compilation, a model called &quot;lexical scope.&quot; The term &quot;lexical&quot; refers to the first stage of compilation (lexing/parsing).</p>
+<p>To properly <em>reason</em> about our programs, it&#39;s important to have a solid conceptual foundation of how scope works. If we rely on guesses and intuition, we may accidentally get the right answers some of the time, but many other times we&#39;re far off. This isn&#39;t a recipe for success.</p>
+<p>Like way back in grade school math class, getting the right answer isn&#39;t enough if we don&#39;t show the correct steps to get there! We need to build accurate and helpful mental models as foundation moving forward.</p>
+<p>This chapter will illustrate <em>scope</em> with several metaphors. The goal here is to <em>think</em> about how your program is handled by the JS engine in ways that more closely align with how the JS engine actually works.</p>
+<h2 id="marbles-and-buckets-and-bubbles-oh-my" class="prose-h prose-h2"><a class="prose-h__anchor" href="#marbles-and-buckets-and-bubbles-oh-my" aria-label="Link to this section">#</a>Marbles, and Buckets, and Bubbles... Oh My!</h2>
+<p>One metaphor I&#39;ve found effective in understanding scope is sorting colored marbles into buckets of their matching color.</p>
+<p>Imagine you come across a pile of marbles, and notice that all the marbles are colored red, blue, or green. Let&#39;s sort all the marbles, dropping the red ones into a red bucket, green into a green bucket, and blue into a blue bucket. After sorting, when you later need a green marble, you already know the green bucket is where to go to get it.</p>
+<p>In this metaphor, the marbles are the variables in our program. The buckets are scopes (functions and blocks), which we just conceptually assign individual colors for our discussion purposes. The color of each marble is thus determined by which <em>color</em> scope we find the marble originally created in.</p>
+<p>Let&#39;s annotate the running program example from Chapter 1 with scope color labels:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// outer/global scope: RED</span>
+
+<span class="token keyword">var</span> students <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">14</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Kyle"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">73</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Suzy"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">112</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Frank"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Sarah"</span> <span class="token punctuation">}</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">getStudentName</span><span class="token punctuation">(</span><span class="token parameter">studentID</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// function scope: BLUE</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> student <span class="token keyword">of</span> students<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// loop scope: GREEN</span>
+
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>student<span class="token punctuation">.</span>id <span class="token operator">==</span> studentID<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> student<span class="token punctuation">.</span>name<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> nextStudent <span class="token operator">=</span> <span class="token function">getStudentName</span><span class="token punctuation">(</span><span class="token number">73</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>nextStudent<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// Suzy</span></code></pre>
+</figure>
+<p>We&#39;ve designated three scope colors with code comments: RED (outermost global scope), BLUE (scope of function <code class="inline-code">getStudentName(..)</code>), and GREEN (scope of/inside the <code class="inline-code">for</code> loop). But it still may be difficult to recognize the boundaries of these scope buckets when looking at a code listing.</p>
+<p>Figure 2 helps visualize the boundaries of the scopes by drawing colored bubbles (aka, buckets) around each:</p>
+<figure>
+    <img src="images/fig2.png" width="500" alt="Colored Scope Bubbles" align="center">
+    <figcaption><em>Fig. 2: Colored Scope Bubbles</em></figcaption>
+</figure><ol>
+<li><p><strong>Bubble 1</strong> (RED) encompasses the global scope, which holds three identifiers/variables: <code class="inline-code">students</code> (line 1), <code class="inline-code">getStudentName</code> (line 8), and <code class="inline-code">nextStudent</code> (line 16).</p>
+</li>
+<li><p><strong>Bubble 2</strong> (BLUE) encompasses the scope of the function <code class="inline-code">getStudentName(..)</code> (line 8), which holds just one identifier/variable: the parameter <code class="inline-code">studentID</code> (line 8).</p>
+</li>
+<li><p><strong>Bubble 3</strong> (GREEN) encompasses the scope of the <code class="inline-code">for</code>-loop (line 9), which holds just one identifier/variable: <code class="inline-code">student</code> (line 9).</p>
+</li>
+</ol>
+<aside class="callout callout--note" data-tag="NOTE"><p>Technically, the parameter <code class="inline-code">studentID</code> is not exactly in the BLUE(2) scope. We&#39;ll unwind that confusion in &quot;Implied Scopes&quot; in Appendix A. For now, it&#39;s close enough to label <code class="inline-code">studentID</code> a BLUE(2) marble.</p>
+</aside><p>Scope bubbles are determined during compilation based on where the functions/blocks of scope are written, the nesting inside each other, and so on. Each scope bubble is entirely contained within its parent scope bubble—a scope is never partially in two different outer scopes.</p>
+<p>Each marble (variable/identifier) is colored based on which bubble (bucket) it&#39;s declared in, not the color of the scope it may be accessed from (e.g., <code class="inline-code">students</code> on line 9 and <code class="inline-code">studentID</code> on line 10).</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>Remember we asserted in Chapter 1 that <code class="inline-code">id</code>, <code class="inline-code">name</code>, and <code class="inline-code">log</code> are all properties, not variables; in other words, they&#39;re not marbles in buckets, so they don&#39;t get colored based on any the rules we&#39;re discussing in this book. To understand how such property accesses are handled, see the third book in the series, <em>Objects &amp; Classes</em>.</p>
+</aside><p>As the JS engine processes a program (during compilation), and finds a declaration for a variable, it essentially asks, &quot;Which <em>color</em> scope (bubble or bucket) am I currently in?&quot; The variable is designated as that same <em>color</em>, meaning it belongs to that bucket/bubble.</p>
+<p>The GREEN(3) bucket is wholly nested inside of the BLUE(2) bucket, and similarly the BLUE(2) bucket is wholly nested inside the RED(1) bucket. Scopes can nest inside each other as shown, to any depth of nesting as your program needs.</p>
+<p>References (non-declarations) to variables/identifiers are allowed if there&#39;s a matching declaration either in the current scope, or any scope above/outside the current scope, but not with declarations from lower/nested scopes.</p>
+<p>An expression in the RED(1) bucket only has access to RED(1) marbles, <strong>not</strong> BLUE(2) or GREEN(3). An expression in the BLUE(2) bucket can reference either BLUE(2) or RED(1) marbles, <strong>not</strong> GREEN(3). And an expression in the GREEN(3) bucket has access to RED(1), BLUE(2), and GREEN(3) marbles.</p>
+<p>We can conceptualize the process of determining these non-declaration marble colors during runtime as a lookup. Since the <code class="inline-code">students</code> variable reference in the <code class="inline-code">for</code>-loop statement on line 9 is not a declaration, it has no color. So we ask the current BLUE(2) scope bucket if it has a marble matching that name. Since it doesn&#39;t, the lookup continues with the next outer/containing scope: RED(1). The RED(1) bucket has a marble of the name <code class="inline-code">students</code>, so the loop-statement&#39;s <code class="inline-code">students</code> variable reference is determined to be a RED(1) marble.</p>
+<p>The <code class="inline-code">if (student.id == studentID)</code> statement on line 10 is similarly determined to reference a GREEN(3) marble named <code class="inline-code">student</code> and a BLUE(2) marble <code class="inline-code">studentID</code>.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>The JS engine doesn&#39;t generally determine these marble colors during runtime; the &quot;lookup&quot; here is a rhetorical device to help you understand the concepts. During compilation, most or all variable references will match already-known scope buckets, so their color is already determined, and stored with each marble reference to avoid unnecessary lookups as the program runs. More on this nuance in Chapter 3.</p>
+</aside><p>The key take-aways from marbles &amp; buckets (and bubbles!):</p>
+<ul>
+<li><p>Variables are declared in specific scopes, which can be thought of as colored marbles from matching-color buckets.</p>
+</li>
+<li><p>Any variable reference that appears in the scope where it was declared, or appears in any deeper nested scopes, will be labeled a marble of that same color—unless an intervening scope &quot;shadows&quot; the variable declaration; see &quot;Shadowing&quot; in Chapter 3.</p>
+</li>
+<li><p>The determination of colored buckets, and the marbles they contain, happens during compilation. This information is used for variable (marble color) &quot;lookups&quot; during code execution.</p>
+</li>
+</ul>
+<h2 id="a-conversation-among-friends" class="prose-h prose-h2"><a class="prose-h__anchor" href="#a-conversation-among-friends" aria-label="Link to this section">#</a>A Conversation Among Friends</h2>
+<p>Another useful metaphor for the process of analyzing variables and the scopes they come from is to imagine various conversations that occur inside the engine as code is processed and then executed. We can &quot;listen in&quot; on these conversations to get a better conceptual foundation for how scopes work.</p>
+<p>Let&#39;s now meet the members of the JS engine that will have conversations as they process our program:</p>
+<ul>
+<li><p><em>Engine</em>: responsible for start-to-finish compilation and execution of our JavaScript program.</p>
+</li>
+<li><p><em>Compiler</em>: one of <em>Engine</em>&#39;s friends; handles all the dirty work of parsing and code-generation (see previous section).</p>
+</li>
+<li><p><em>Scope Manager</em>: another friend of <em>Engine</em>; collects and maintains a lookup list of all the declared variables/identifiers, and enforces a set of rules as to how these are accessible to currently executing code.</p>
+</li>
+</ul>
+<p>For you to <em>fully understand</em> how JavaScript works, you need to begin to <em>think</em> like <em>Engine</em> (and friends) think, ask the questions they ask, and answer their questions likewise.</p>
+<p>To explore these conversations, recall again our running program example:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> students <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">14</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Kyle"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">73</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Suzy"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">112</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Frank"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Sarah"</span> <span class="token punctuation">}</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">getStudentName</span><span class="token punctuation">(</span><span class="token parameter">studentID</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> student <span class="token keyword">of</span> students<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>student<span class="token punctuation">.</span>id <span class="token operator">==</span> studentID<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> student<span class="token punctuation">.</span>name<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> nextStudent <span class="token operator">=</span> <span class="token function">getStudentName</span><span class="token punctuation">(</span><span class="token number">73</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>nextStudent<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Suzy</span></code></pre>
+</figure>
+<p>Let&#39;s examine how JS is going to process that program, specifically starting with the first statement. The array and its contents are just basic JS value literals (and thus unaffected by any scoping concerns), so our focus here will be on the <code class="inline-code">var students = [ .. ]</code> declaration and initialization-assignment parts.</p>
+<p>We typically think of that as a single statement, but that&#39;s not how our friend <em>Engine</em> sees it. In fact, JS treats these as two distinct operations, one which <em>Compiler</em> will handle during compilation, and the other which <em>Engine</em> will handle during execution.</p>
+<p>The first thing <em>Compiler</em> will do with this program is perform lexing to break it down into tokens, which it will then parse into a tree (AST).</p>
+<p>Once <em>Compiler</em> gets to code generation, there&#39;s more detail to consider than may be obvious. A reasonable assumption would be that <em>Compiler</em> will produce code for the first statement such as: &quot;Allocate memory for a variable, label it <code class="inline-code">students</code>, then stick a reference to the array into that variable.&quot; But that&#39;s not the whole story.</p>
+<p>Here&#39;s the steps <em>Compiler</em> will follow to handle that statement:</p>
+<ol>
+<li><p>Encountering <code class="inline-code">var students</code>, <em>Compiler</em> will ask <em>Scope Manager</em> to see if a variable named <code class="inline-code">students</code> already exists for that particular scope bucket. If so, <em>Compiler</em> would ignore this declaration and move on. Otherwise, <em>Compiler</em> will produce code that (at execution time) asks <em>Scope Manager</em> to create a new variable called <code class="inline-code">students</code> in that scope bucket.</p>
+</li>
+<li><p><em>Compiler</em> then produces code for <em>Engine</em> to later execute, to handle the <code class="inline-code">students = []</code> assignment. The code <em>Engine</em> runs will first ask <em>Scope Manager</em> if there is a variable called <code class="inline-code">students</code> accessible in the current scope bucket. If not, <em>Engine</em> keeps looking elsewhere (see &quot;Nested Scope&quot; below). Once <em>Engine</em> finds a variable, it assigns the reference of the <code class="inline-code">[ .. ]</code> array to it.</p>
+</li>
+</ol>
+<p>In conversational form, the first phase of compilation for the program might play out between <em>Compiler</em> and <em>Scope Manager</em> like this:</p>
+<blockquote class="quote"><p><em><strong>Compiler</strong></em>: Hey, <em>Scope Manager</em> (of the global scope), I found a formal declaration for an identifier called <code class="inline-code">students</code>, ever heard of it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Global) Scope Manager</strong></em>: Nope, never heard of it, so I just created it for you.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Compiler</strong></em>: Hey, <em>Scope Manager</em>, I found a formal declaration for an identifier called <code class="inline-code">getStudentName</code>, ever heard of it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Global) Scope Manager</strong></em>: Nope, but I just created it for you.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Compiler</strong></em>: Hey, <em>Scope Manager</em>, <code class="inline-code">getStudentName</code> points to a function, so we need a new scope bucket.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Function) Scope Manager</strong></em>: Got it, here&#39;s the scope bucket.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Compiler</strong></em>: Hey, <em>Scope Manager</em> (of the function), I found a formal parameter declaration for <code class="inline-code">studentID</code>, ever heard of it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Function) Scope Manager</strong></em>: Nope, but now it&#39;s created in this scope.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Compiler</strong></em>: Hey, <em>Scope Manager</em> (of the function), I found a <code class="inline-code">for</code>-loop that will need its own scope bucket.</p>
+</blockquote>
+<blockquote class="quote"><p>...</p>
+</blockquote>
+<p>The conversation is a question-and-answer exchange, where <strong>Compiler</strong> asks the current <em>Scope Manager</em> if an encountered identifier declaration has already been encountered. If &quot;no,&quot; <em>Scope Manager</em> creates that variable in that scope. If the answer is &quot;yes,&quot; then it&#39;s effectively skipped over since there&#39;s nothing more for that <em>Scope Manager</em> to do.</p>
+<p><em>Compiler</em> also signals when it runs across functions or block scopes, so that a new scope bucket and <em>Scope Manager</em> can be instantiated.</p>
+<p>Later, when it comes to execution of the program, the conversation will shift to <em>Engine</em> and <em>Scope Manager</em>, and might play out like this:</p>
+<blockquote class="quote"><p><em><strong>Engine</strong></em>: Hey, <em>Scope Manager</em> (of the global scope), before we begin, can you look up the identifier <code class="inline-code">getStudentName</code> so I can assign this function to it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Global) Scope Manager</strong></em>: Yep, here&#39;s the variable.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Engine</strong></em>: Hey, <em>Scope Manager</em>, I found a <em>target</em> reference for <code class="inline-code">students</code>, ever heard of it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Global) Scope Manager</strong></em>: Yes, it was formally declared for this scope, so here it is.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Engine</strong></em>: Thanks, I&#39;m initializing <code class="inline-code">students</code> to <code class="inline-code">undefined</code>, so it&#39;s ready to use.</p>
+</blockquote>
+<blockquote class="quote"><p>Hey, <em>Scope Manager</em> (of the global scope), I found a <em>target</em> reference for <code class="inline-code">nextStudent</code>, ever heard of it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Global) Scope Manager</strong></em>: Yes, it was formally declared for this scope, so here it is.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Engine</strong></em>: Thanks, I&#39;m initializing <code class="inline-code">nextStudent</code> to <code class="inline-code">undefined</code>, so it&#39;s ready to use.</p>
+</blockquote>
+<blockquote class="quote"><p>Hey, <em>Scope Manager</em> (of the global scope), I found a <em>source</em> reference for <code class="inline-code">getStudentName</code>, ever heard of it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Global) Scope Manager</strong></em>: Yes, it was formally declared for this scope. Here it is.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Engine</strong></em>: Great, the value in <code class="inline-code">getStudentName</code> is a function, so I&#39;m going to execute it.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Engine</strong></em>: Hey, <em>Scope Manager</em>, now we need to instantiate the function&#39;s scope.</p>
+</blockquote>
+<blockquote class="quote"><p>...</p>
+</blockquote>
+<p>This conversation is another question-and-answer exchange, where <em>Engine</em> first asks the current <em>Scope Manager</em> to look up the hoisted <code class="inline-code">getStudentName</code> identifier, so as to associate the function with it. <em>Engine</em> then proceeds to ask <em>Scope Manager</em> about the <em>target</em> reference for <code class="inline-code">students</code>, and so on.</p>
+<p>To review and summarize how a statement like <code class="inline-code">var students = [ .. ]</code> is processed, in two distinct steps:</p>
+<ol>
+<li><p><em>Compiler</em> sets up the declaration of the scope variable (since it wasn&#39;t previously declared in the current scope).</p>
+</li>
+<li><p>While <em>Engine</em> is executing, to process the assignment part of the statement, <em>Engine</em> asks <em>Scope Manager</em> to look up the variable, initializes it to <code class="inline-code">undefined</code> so it&#39;s ready to use, and then assigns the array value to it.</p>
+</li>
+</ol>
+<h2 id="nested-scope" class="prose-h prose-h2"><a class="prose-h__anchor" href="#nested-scope" aria-label="Link to this section">#</a>Nested Scope</h2>
+<p>When it comes time to execute the <code class="inline-code">getStudentName()</code> function, <em>Engine</em> asks for a <em>Scope Manager</em> instance for that function&#39;s scope, and it will then proceed to look up the parameter (<code class="inline-code">studentID</code>) to assign the <code class="inline-code">73</code> argument value to, and so on.</p>
+<p>The function scope for <code class="inline-code">getStudentName(..)</code> is nested inside the global scope. The block scope of the <code class="inline-code">for</code>-loop is similarly nested inside that function scope. Scopes can be lexically nested to any arbitrary depth as the program defines.</p>
+<p>Each scope gets its own <em>Scope Manager</em> instance each time that scope is executed (one or more times). Each scope automatically has all its identifiers registered at the start of the scope being executed (this is called &quot;variable hoisting&quot;; see Chapter 5).</p>
+<p>At the beginning of a scope, if any identifier came from a <code class="inline-code">function</code> declaration, that variable is automatically initialized to its associated function reference. And if any identifier came from a <code class="inline-code">var</code> declaration (as opposed to <code class="inline-code">let</code>/<code class="inline-code">const</code>), that variable is automatically initialized to <code class="inline-code">undefined</code> so that it can be used; otherwise, the variable remains uninitialized (aka, in its &quot;TDZ,&quot; see Chapter 5) and cannot be used until its full declaration-and-initialization are executed.</p>
+<p>In the <code class="inline-code">for (let student of students) {</code> statement, <code class="inline-code">students</code> is a <em>source</em> reference that must be looked up. But how will that lookup be handled, since the scope of the function will not find such an identifier?</p>
+<p>To explain, let&#39;s imagine that bit of conversation playing out like this:</p>
+<blockquote class="quote"><p><em><strong>Engine</strong></em>: Hey, <em>Scope Manager</em> (for the function), I have a <em>source</em> reference for <code class="inline-code">students</code>, ever heard of it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Function) Scope Manager</strong></em>: Nope, never heard of it. Try the next outer scope.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Engine</strong></em>: Hey, <em>Scope Manager</em> (for the global scope), I have a <em>source</em> reference for <code class="inline-code">students</code>, ever heard of it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Global) Scope Manager</strong></em>: Yep, it was formally declared, here it is.</p>
+</blockquote>
+<blockquote class="quote"><p>...</p>
+</blockquote>
+<p>One of the key aspects of lexical scope is that any time an identifier reference cannot be found in the current scope, the next outer scope in the nesting is consulted; that process is repeated until an answer is found or there are no more scopes to consult.</p>
+<h3 id="lookup-failures" class="prose-h prose-h3"><a class="prose-h__anchor" href="#lookup-failures" aria-label="Link to this section">#</a>Lookup Failures</h3>
+<p>When <em>Engine</em> exhausts all <em>lexically available</em> scopes (moving outward) and still cannot resolve the lookup of an identifier, an error condition then exists. However, depending on the mode of the program (strict-mode or not) and the role of the variable (i.e., <em>target</em> vs. <em>source</em>; see Chapter 1), this error condition will be handled differently.</p>
+<h4 id="undefined-mess" class="prose-h prose-h4"><a class="prose-h__anchor" href="#undefined-mess" aria-label="Link to this section">#</a>Undefined Mess</h4>
+<p>If the variable is a <em>source</em>, an unresolved identifier lookup is considered an undeclared (unknown, missing) variable, which always results in a <code class="inline-code">ReferenceError</code> being thrown. Also, if the variable is a <em>target</em>, and the code at that moment is running in strict-mode, the variable is considered undeclared and similarly throws a <code class="inline-code">ReferenceError</code>.</p>
+<p>The error message for an undeclared variable condition, in most JS environments, will look like, &quot;Reference Error: XYZ is not defined.&quot; The phrase &quot;not defined&quot; seems almost identical to the word &quot;undefined,&quot; as far as the English language goes. But these two are very different in JS, and this error message unfortunately creates a persistent confusion.</p>
+<p>&quot;Not defined&quot; really means &quot;not declared&quot;—or, rather, &quot;undeclared,&quot; as in a variable that has no matching formal declaration in any <em>lexically available</em> scope. By contrast, &quot;undefined&quot; really means a variable was found (declared), but the variable otherwise has no other value in it at the moment, so it defaults to the <code class="inline-code">undefined</code> value.</p>
+<p>To perpetuate the confusion even further, JS&#39;s <code class="inline-code">typeof</code> operator returns the string <code class="inline-code">&quot;undefined&quot;</code> for variable references in either state:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> studentName<span class="token punctuation">;</span>
+<span class="token keyword">typeof</span> studentName<span class="token punctuation">;</span>     <span class="token comment">// "undefined"</span>
+
+<span class="token keyword">typeof</span> doesntExist<span class="token punctuation">;</span>     <span class="token comment">// "undefined"</span></code></pre>
+</figure>
+<p>These two variable references are in very different conditions, but JS sure does muddy the waters. The terminology mess is confusing and terribly unfortunate. Unfortunately, JS developers just have to pay close attention to not mix up <em>which kind</em> of &quot;undefined&quot; they&#39;re dealing with!</p>
+<h4 id="global-what" class="prose-h prose-h4"><a class="prose-h__anchor" href="#global-what" aria-label="Link to this section">#</a>Global... What!?</h4>
+<p>If the variable is a <em>target</em> and strict-mode is not in effect, a confusing and surprising legacy behavior kicks in. The troublesome outcome is that the global scope&#39;s <em>Scope Manager</em> will just create an <strong>accidental global variable</strong> to fulfill that target assignment!</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">getStudentName</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// assignment to an undeclared variable :(</span>
+    nextStudent <span class="token operator">=</span> <span class="token string">"Suzy"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">getStudentName</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>nextStudent<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// "Suzy" -- oops, an accidental-global variable!</span></code></pre>
+</figure>
+<p>Here&#39;s how that <em>conversation</em> will proceed:</p>
+<blockquote class="quote"><p><em><strong>Engine</strong></em>: Hey, <em>Scope Manager</em> (for the function), I have a <em>target</em> reference for <code class="inline-code">nextStudent</code>, ever heard of it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Function) Scope Manager</strong></em>: Nope, never heard of it. Try the next outer scope.</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>Engine</strong></em>: Hey, <em>Scope Manager</em> (for the global scope), I have a <em>target</em> reference for <code class="inline-code">nextStudent</code>, ever heard of it?</p>
+</blockquote>
+<blockquote class="quote"><p><em><strong>(Global) Scope Manager</strong></em>: Nope, but since we&#39;re in non-strict-mode, I helped you out and just created a global variable for you, here it is!</p>
+</blockquote>
+<p>Yuck.</p>
+<p>This sort of accident (almost certain to lead to bugs eventually) is a great example of the beneficial protections offered by strict-mode, and why it&#39;s such a bad idea <em>not</em> to be using strict-mode. In strict-mode, the <em><strong>Global Scope Manager</strong></em> would instead have responded:</p>
+<blockquote class="quote"><p><em><strong>(Global) Scope Manager</strong></em>: Nope, never heard of it. Sorry, I&#39;ve got to throw a <code class="inline-code">ReferenceError</code>.</p>
+</blockquote>
+<p>Assigning to a never-declared variable <em>is</em> an error, so it&#39;s right that we would receive a <code class="inline-code">ReferenceError</code> here.</p>
+<p>Never rely on accidental global variables. Always use strict-mode, and always formally declare your variables. You&#39;ll then get a helpful <code class="inline-code">ReferenceError</code> if you ever mistakenly try to assign to a not-declared variable.</p>
+<h3 id="building-on-metaphors" class="prose-h prose-h3"><a class="prose-h__anchor" href="#building-on-metaphors" aria-label="Link to this section">#</a>Building On Metaphors</h3>
+<p>To visualize nested scope resolution, I prefer yet another metaphor, an office building, as in Figure 3:</p>
+<figure>
+    <img src="images/fig3.png" width="250" alt="Scope &quot;Building&quot;" align="center">
+    <figcaption><em>Fig. 3: Scope "Building"</em></figcaption>
+    <br><br>
+</figure><p>The building represents our program&#39;s nested scope collection. The first floor of the building represents the currently executing scope. The top level of the building is the global scope.</p>
+<p>You resolve a <em>target</em> or <em>source</em> variable reference by first looking on the current floor, and if you don&#39;t find it, taking the elevator to the next floor (i.e., an outer scope), looking there, then the next, and so on. Once you get to the top floor (the global scope), you either find what you&#39;re looking for, or you don&#39;t. But you have to stop regardless.</p>
+<h2 id="continue-the-conversation" class="prose-h prose-h2"><a class="prose-h__anchor" href="#continue-the-conversation" aria-label="Link to this section">#</a>Continue the Conversation</h2>
+<p>By this point, you should be developing richer mental models for what scope is and how the JS engine determines and uses it from your code.</p>
+<p>Before <em>continuing</em>, go find some code in one of your projects and run through these conversations. Seriously, actually speak out loud. Find a friend and practice each role with them. If either of you find yourself confused or tripped up, spend more time reviewing this material.</p>
+<p>As we move (up) to the next (outer) chapter, we&#39;ll explore how the lexical scopes of a program are connected in a chain.</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="ch1.html">
+  <span class="label">← Previous</span>
+  <b>What's the Scope?</b>
+</a>
+      <a class="pager__item pager__item--next" href="ch3.html">
+  <span class="label">Next →</span>
+  <b>The Scope Chain</b>
+</a>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>15 minutes</b> of Scope &amp; Closures behind you.</p>
+      <a class="btn btn--solid" href="ch3.html">Continue to The Scope Chain →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#marbles-and-buckets-and-bubbles-oh-my">Marbles, and Buckets, and Bubbles... Oh My!</a></li><li class="mini__item mini__item--d2"><a href="#a-conversation-among-friends">A Conversation Among Friends</a></li><li class="mini__item mini__item--d2"><a href="#nested-scope">Nested Scope</a></li><li class="mini__item mini__item--d3"><a href="#lookup-failures">Lookup Failures</a></li><li class="mini__item mini__item--d3"><a href="#building-on-metaphors">Building On Metaphors</a></li><li class="mini__item mini__item--d2"><a href="#continue-the-conversation">Continue the Conversation</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

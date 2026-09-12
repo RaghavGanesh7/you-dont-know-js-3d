@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Closures — Scope &amp; Closures — YDKJS Yet</title>
+<meta name="description" content="Scope &amp; Closures: Using Closures. 24 minute read.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Using Closures — Scope &amp; Closures — YDKJS Yet">
+<meta property="og:description" content="Scope &amp; Closures: Using Closures. 24 minute read.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-reader" style="--accent:#4D5BFF" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="reader" style="--accent:#4D5BFF;--accent-ink:#FFFFFF"
+  data-chapter-id="scope-closures/ch7" data-book="scope-closures"
+  data-prev="ch6.html" data-next="ch8.html">
+  <aside class="snav" data-snav>
+    <div class="snav__head">
+      <a class="snav__book" href="index.html" style="--accent:#4D5BFF">
+        <span class="label">Book 02</span>
+        <b>Scope &amp; Closures</b>
+      </a>
+      <button class="btn btn--icon snav__close" type="button" data-snav-close aria-label="Close contents">✕</button>
+    </div>
+    <ol class="snav__list"><li data-chapter="scope-closures/foreword"><a href="foreword.html" class="">
+  <span class="snav__n">FW</span>
+  <span class="snav__t">Foreword</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch1"><a href="ch1.html" class="">
+  <span class="snav__n">01</span>
+  <span class="snav__t">What's the Scope?</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch2"><a href="ch2.html" class="">
+  <span class="snav__n">02</span>
+  <span class="snav__t">Illustrating Lexical Scope</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch3"><a href="ch3.html" class="">
+  <span class="snav__n">03</span>
+  <span class="snav__t">The Scope Chain</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch4"><a href="ch4.html" class="">
+  <span class="snav__n">04</span>
+  <span class="snav__t">Around the Global Scope</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch5"><a href="ch5.html" class="">
+  <span class="snav__n">05</span>
+  <span class="snav__t">The (Not So) Secret Lifecycle of Variables</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch6"><a href="ch6.html" class="">
+  <span class="snav__n">06</span>
+  <span class="snav__t">Limiting Scope Exposure</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch7"><a href="ch7.html" class="is-current">
+  <span class="snav__n">07</span>
+  <span class="snav__t">Using Closures</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/ch8"><a href="ch8.html" class="">
+  <span class="snav__n">08</span>
+  <span class="snav__t">The Module Pattern</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/apA"><a href="apA.html" class="">
+  <span class="snav__n">A</span>
+  <span class="snav__t">Exploring Further</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li><li data-chapter="scope-closures/apB"><a href="apB.html" class="">
+  <span class="snav__n">B</span>
+  <span class="snav__t">Practice</span>
+  <span class="snav__tick" data-tick aria-hidden="true">✓</span>
+</a></li></ol>
+    <div class="snav__foot"><a href="../index.html#books">All books →</a></div>
+  </aside>
+
+  <article class="page">
+    <header class="page__head">
+      <p class="page__crumbs"><a href="../index.html">Home</a> <span>/</span> <a href="index.html">Scope &amp; Closures</a></p>
+      <h1 class="page__title">Using Closures</h1>
+      <div class="page__meta">
+        <span class="chip">24 min read</span>
+        <span class="chip">5,375 words</span>
+        <button class="chip chip--btn" type="button" data-mark-read>Mark as read</button>
+      </div>
+    </header>
+    <div class="prose" data-prose><p>Up to this point, we&#39;ve focused on the ins and outs of lexical scope, and how that affects the organization and usage of variables in our programs.</p>
+<p>Our attention again shifts broader in abstraction, to the historically somewhat daunting topic of closure. Don&#39;t worry! You don&#39;t need an advanced computer science degree to make sense of it. Our broad goal in this book is not merely to understand scope, but to more effectively use it in the structure of our programs; closure is central to that effort.</p>
+<p>Recall the main conclusion of Chapter 6: the <em>least exposure</em> principle (POLE) encourages us to use block (and function) scoping to limit the scope exposure of variables. This helps keep code understandable and maintainable, and helps avoid many scoping pitfalls (i.e., name collision, etc.).</p>
+<p>Closure builds on this approach: for variables we need to use over time, instead of placing them in larger outer scopes, we can encapsulate (more narrowly scope) them but still preserve access from inside functions, for broader use. Functions <em>remember</em> these referenced scoped variables via closure.</p>
+<p>We already saw an example of this kind of closure in the previous chapter (<code class="inline-code">factorial(..)</code> in Chapter 6), and you&#39;ve almost certainly already used it in your own programs. If you&#39;ve ever written a callback that accesses variables outside its own scope... guess what!? That&#39;s closure.</p>
+<p>Closure is one of the most important language characteristics ever invented in programming—it underlies major programming paradigms, including Functional Programming (FP), modules, and even a bit of class-oriented design. Getting comfortable with closure is required for mastering JS and effectively leveraging many important design patterns throughout your code.</p>
+<p>Addressing all aspects of closure requires a daunting mountain of discussion and code throughout this chapter. Make sure to take your time and ensure you&#39;re comfortable with each bit before moving onto the next.</p>
+<h2 id="see-the-closure" class="prose-h prose-h2"><a class="prose-h__anchor" href="#see-the-closure" aria-label="Link to this section">#</a>See the Closure</h2>
+<p>Closure is originally a mathematical concept, from lambda calculus. But I&#39;m not going to list out math formulas or use a bunch of notation and jargon to define it.</p>
+<p>Instead, I&#39;m going to focus on a practical perspective. We&#39;ll start by defining closure in terms of what we can observe in different behavior of our programs, as opposed to if closure was not present in JS. However, later in this chapter, we&#39;re going to flip closure around to look at it from an <em>alternative perspective</em>.</p>
+<p>Closure is a behavior of functions and only functions. If you aren&#39;t dealing with a function, closure does not apply. An object cannot have closure, nor does a class have closure (though its functions/methods might). Only functions have closure.</p>
+<p>For closure to be observed, a function must be invoked, and specifically it must be invoked in a different branch of the scope chain from where it was originally defined. A function executing in the same scope it was defined would not exhibit any observably different behavior with or without closure being possible; by the observational perspective and definition, that is not closure.</p>
+<p>Let&#39;s look at some code, annotated with its relevant scope bubble colors (see Chapter 2):</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// outer/global scope: RED(1)</span>
+
+<span class="token keyword">function</span> <span class="token function">lookupStudent</span><span class="token punctuation">(</span><span class="token parameter">studentID</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// function scope: BLUE(2)</span>
+
+    <span class="token keyword">var</span> students <span class="token operator">=</span> <span class="token punctuation">[</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">14</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Kyle"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">73</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Suzy"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">112</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Frank"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Sarah"</span> <span class="token punctuation">}</span>
+    <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">greetStudent</span><span class="token punctuation">(</span><span class="token parameter">greeting</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token comment">// function scope: GREEN(3)</span>
+
+        <span class="token keyword">var</span> student <span class="token operator">=</span> students<span class="token punctuation">.</span><span class="token function">find</span><span class="token punctuation">(</span>
+            <span class="token parameter">student</span> <span class="token operator">=></span> student<span class="token punctuation">.</span>id <span class="token operator">==</span> studentID
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> greeting <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> student<span class="token punctuation">.</span>name <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> chosenStudents <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token function">lookupStudent</span><span class="token punctuation">(</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token function">lookupStudent</span><span class="token punctuation">(</span><span class="token number">112</span><span class="token punctuation">)</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token comment">// accessing the function's name:</span>
+chosenStudents<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>name<span class="token punctuation">;</span>
+<span class="token comment">// greetStudent</span>
+
+chosenStudents<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token string">"Hello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Sarah!</span>
+
+chosenStudents<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token string">"Howdy"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Howdy, Frank!</span></code></pre>
+</figure>
+<p>The first thing to notice about this code is that the <code class="inline-code">lookupStudent(..)</code> outer function creates and returns an inner function called <code class="inline-code">greetStudent(..)</code>. <code class="inline-code">lookupStudent(..)</code> is called twice, producing two separate instances of its inner <code class="inline-code">greetStudent(..)</code> function, both of which are saved into the <code class="inline-code">chosenStudents</code> array.</p>
+<p>We verify that&#39;s the case by checking the <code class="inline-code">.name</code> property of the returned function saved in <code class="inline-code">chosenStudents[0]</code>, and it&#39;s indeed an instance of the inner <code class="inline-code">greetStudent(..)</code>.</p>
+<p>After each call to <code class="inline-code">lookupStudent(..)</code> finishes, it would seem like all its inner variables would be discarded and GC&#39;d (garbage collected). The inner function is the only thing that seems to be returned and preserved. But here&#39;s where the behavior differs in ways we can start to observe.</p>
+<p>While <code class="inline-code">greetStudent(..)</code> does receive a single argument as the parameter named <code class="inline-code">greeting</code>, it also makes reference to both <code class="inline-code">students</code> and <code class="inline-code">studentID</code>, identifiers which come from the enclosing scope of <code class="inline-code">lookupStudent(..)</code>. Each of those references from the inner function to the variable in an outer scope is called a <em>closure</em>. In academic terms, each instance of <code class="inline-code">greetStudent(..)</code> <em>closes over</em> the outer variables <code class="inline-code">students</code> and <code class="inline-code">studentID</code>.</p>
+<p>So what do those closures do here, in a concrete, observable sense?</p>
+<p>Closure allows <code class="inline-code">greetStudent(..)</code> to continue to access those outer variables even after the outer scope is finished (when each call to <code class="inline-code">lookupStudent(..)</code> completes). Instead of the instances of <code class="inline-code">students</code> and <code class="inline-code">studentID</code> being GC&#39;d, they stay around in memory. At a later time when either instance of the <code class="inline-code">greetStudent(..)</code> function is invoked, those variables are still there, holding their current values.</p>
+<p>If JS functions did not have closure, the completion of each <code class="inline-code">lookupStudent(..)</code> call would immediately tear down its scope and GC the <code class="inline-code">students</code> and <code class="inline-code">studentID</code> variables. When we later called one of the <code class="inline-code">greetStudent(..)</code> functions, what would then happen?</p>
+<p>If <code class="inline-code">greetStudent(..)</code> tried to access what it thought was a BLUE(2) marble, but that marble did not actually exist (anymore), the reasonable assumption is we should get a <code class="inline-code">ReferenceError</code>, right?</p>
+<p>But we don&#39;t get an error. The fact that the execution of <code class="inline-code">chosenStudents[0](&quot;Hello&quot;)</code> works and returns us the message &quot;Hello, Sarah!&quot;, means it was still able to access the <code class="inline-code">students</code> and <code class="inline-code">studentID</code> variables. This is a direct observation of closure!</p>
+<h3 id="pointed-closure" class="prose-h prose-h3"><a class="prose-h__anchor" href="#pointed-closure" aria-label="Link to this section">#</a>Pointed Closure</h3>
+<p>Actually, we glossed over a little detail in the previous discussion which I&#39;m guessing many readers missed!</p>
+<p>Because of how terse the syntax for <code class="inline-code">=&gt;</code> arrow functions is, it&#39;s easy to forget that they still create a scope (as asserted in &quot;Arrow Functions&quot; in Chapter 3). The <code class="inline-code">student =&gt; student.id == studentID</code> arrow function is creating another scope bubble inside the <code class="inline-code">greetStudent(..)</code> function scope.</p>
+<p>Building on the metaphor of colored buckets and bubbles from Chapter 2, if we were creating a colored diagram for this code, there&#39;s a fourth scope at this innermost nesting level, so we&#39;d need a fourth color; perhaps we&#39;d pick ORANGE(4) for that scope:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> student <span class="token operator">=</span> students<span class="token punctuation">.</span><span class="token function">find</span><span class="token punctuation">(</span>
+    <span class="token parameter">student</span> <span class="token operator">=></span>
+        <span class="token comment">// function scope: ORANGE(4)</span>
+        student<span class="token punctuation">.</span>id <span class="token operator">==</span> studentID
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>The BLUE(2) <code class="inline-code">studentID</code> reference is actually inside the ORANGE(4) scope rather than the GREEN(3) scope of <code class="inline-code">greetStudent(..)</code>; also, the <code class="inline-code">student</code> parameter of the arrow function is ORANGE(4), shadowing the GREEN(3) <code class="inline-code">student</code>.</p>
+<p>The consequence here is that this arrow function passed as a callback to the array&#39;s <code class="inline-code">find(..)</code> method has to hold the closure over <code class="inline-code">studentID</code>, rather than <code class="inline-code">greetStudent(..)</code> holding that closure. That&#39;s not too big of a deal, as everything still works as expected. It&#39;s just important not to skip over the fact that even tiny arrow functions can get in on the closure party.</p>
+<h3 id="adding-up-closures" class="prose-h prose-h3"><a class="prose-h__anchor" href="#adding-up-closures" aria-label="Link to this section">#</a>Adding Up Closures</h3>
+<p>Let&#39;s examine one of the canonical examples often cited for closure:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">adder</span><span class="token punctuation">(</span><span class="token parameter">num1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">addTo</span><span class="token punctuation">(</span><span class="token parameter">num2</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">return</span> num1 <span class="token operator">+</span> num2<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> add10To <span class="token operator">=</span> <span class="token function">adder</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> add42To <span class="token operator">=</span> <span class="token function">adder</span><span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">add10To</span><span class="token punctuation">(</span><span class="token number">15</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// 25</span>
+<span class="token function">add42To</span><span class="token punctuation">(</span><span class="token number">9</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 51</span></code></pre>
+</figure>
+<p>Each instance of the inner <code class="inline-code">addTo(..)</code> function is closing over its own <code class="inline-code">num1</code> variable (with values <code class="inline-code">10</code> and <code class="inline-code">42</code>, respectively), so those <code class="inline-code">num1</code>&#39;s don&#39;t go away just because <code class="inline-code">adder(..)</code> finishes. When we later invoke one of those inner <code class="inline-code">addTo(..)</code> instances, such as the <code class="inline-code">add10To(15)</code> call, its closed-over <code class="inline-code">num1</code> variable still exists and still holds the original <code class="inline-code">10</code> value. The operation is thus able to perform <code class="inline-code">10 + 15</code> and return the answer <code class="inline-code">25</code>.</p>
+<p>An important detail might have been too easy to gloss over in that previous paragraph, so let&#39;s reinforce it: closure is associated with an instance of a function, rather than its single lexical definition. In the preceding snippet, there&#39;s just one inner <code class="inline-code">addTo(..)</code> function defined inside <code class="inline-code">adder(..)</code>, so it might seem like that would imply a single closure.</p>
+<p>But actually, every time the outer <code class="inline-code">adder(..)</code> function runs, a <em>new</em> inner <code class="inline-code">addTo(..)</code> function instance is created, and for each new instance, a new closure. So each inner function instance (labeled <code class="inline-code">add10To(..)</code> and <code class="inline-code">add42To(..)</code> in our program) has its own closure over its own instance of the scope environment from that execution of <code class="inline-code">adder(..)</code>.</p>
+<p>Even though closure is based on lexical scope, which is handled at compile time, closure is observed as a runtime characteristic of function instances.</p>
+<h3 id="live-link-not-a-snapshot" class="prose-h prose-h3"><a class="prose-h__anchor" href="#live-link-not-a-snapshot" aria-label="Link to this section">#</a>Live Link, Not a Snapshot</h3>
+<p>In both examples from the previous sections, we <strong>read the value from a variable</strong> that was held in a closure. That makes it feel like closure might be a snapshot of a value at some given moment. Indeed, that&#39;s a common misconception.</p>
+<p>Closure is actually a live link, preserving access to the full variable itself. We&#39;re not limited to merely reading a value; the closed-over variable can be updated (re-assigned) as well! By closing over a variable in a function, we can keep using that variable (read and write) as long as that function reference exists in the program, and from anywhere we want to invoke that function. This is why closure is such a powerful technique used widely across so many areas of programming!</p>
+<p>Figure 4 depicts the function instances and scope links:</p>
+<figure>
+    <img src="images/fig4.png" width="400" alt="Function instances linked to scopes via closure" align="center">
+    <figcaption><em>Fig. 4: Visualizing Closures</em></figcaption>
+    <br><br>
+</figure><p>As shown in Figure 4, each call to <code class="inline-code">adder(..)</code> creates a new BLUE(2) scope containing a <code class="inline-code">num1</code> variable, as well as a new instance of <code class="inline-code">addTo(..)</code> function as a GREEN(3) scope. Notice that the function instances (<code class="inline-code">addTo10(..)</code> and <code class="inline-code">addTo42(..)</code>) are present in and invoked from the RED(1) scope.</p>
+<p>Now let&#39;s examine an example where the closed-over variable is updated:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">makeCounter</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">getCurrent</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        count <span class="token operator">=</span> count <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> count<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> hits <span class="token operator">=</span> <span class="token function">makeCounter</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// later</span>
+
+<span class="token function">hits</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 1</span>
+
+<span class="token comment">// later</span>
+
+<span class="token function">hits</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 2</span>
+<span class="token function">hits</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 3</span></code></pre>
+</figure>
+<p>The <code class="inline-code">count</code> variable is closed over by the inner <code class="inline-code">getCurrent()</code> function, which keeps it around instead of it being subjected to GC. The <code class="inline-code">hits()</code> function calls access <em>and</em> update this variable, returning an incrementing count each time.</p>
+<p>Though the enclosing scope of a closure is typically from a function, that&#39;s not actually required; there only needs to be an inner function present inside an outer scope:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> hits<span class="token punctuation">;</span>
+<span class="token punctuation">{</span>   <span class="token comment">// an outer scope (but not a function)</span>
+    <span class="token keyword">let</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token function-variable function">hits</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token function">getCurrent</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        count <span class="token operator">=</span> count <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> count<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token function">hits</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 1</span>
+<span class="token function">hits</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 2</span>
+<span class="token function">hits</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 3</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>I deliberately defined <code class="inline-code">getCurrent()</code> as a <code class="inline-code">function</code> expression instead of a <code class="inline-code">function</code> declaration. This isn&#39;t about closure, but with the dangerous quirks of FiB (Chapter 6).</p>
+</aside><p>Because it&#39;s so common to mistake closure as value-oriented instead of variable-oriented, developers sometimes get tripped up trying to use closure to snapshot-preserve a value from some moment in time. Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> studentName <span class="token operator">=</span> <span class="token string">"Frank"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> <span class="token function-variable function">greeting</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token function">hello</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// we are closing over `studentName`,</span>
+    <span class="token comment">// not "Frank"</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+        <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> studentName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// later</span>
+
+studentName <span class="token operator">=</span> <span class="token string">"Suzy"</span><span class="token punctuation">;</span>
+
+<span class="token comment">// later</span>
+
+<span class="token function">greeting</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Suzy!</span></code></pre>
+</figure>
+<p>By defining <code class="inline-code">greeting()</code> (aka, <code class="inline-code">hello()</code>) when <code class="inline-code">studentName</code> holds the value <code class="inline-code">&quot;Frank&quot;</code> (before the re-assignment to <code class="inline-code">&quot;Suzy&quot;</code>), the mistaken assumption is often that the closure will capture <code class="inline-code">&quot;Frank&quot;</code>. But <code class="inline-code">greeting()</code> is closed over the variable <code class="inline-code">studentName</code>, not its value. Whenever <code class="inline-code">greeting()</code> is invoked, the current value of the variable (<code class="inline-code">&quot;Suzy&quot;</code>, in this case) is reflected.</p>
+<p>The classic illustration of this mistake is defining functions inside a loop:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> keeps <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">var</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> <span class="token number">3</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    keeps<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token function">keepI</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token comment">// closure over `i`</span>
+        <span class="token keyword">return</span> i<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+keeps<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 3 -- WHY!?</span>
+keeps<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 3</span>
+keeps<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 3</span></code></pre>
+</figure>
+<aside class="callout callout--note" data-tag="NOTE"><p>This kind of closure illustration typically uses a <code class="inline-code">setTimeout(..)</code> or some other callback like an event handler, inside the loop. I&#39;ve simplified the example by storing function references in an array, so that we don&#39;t need to consider asynchronous timing in our analysis. The closure principle is the same, regardless.</p>
+</aside><p>You might have expected the <code class="inline-code">keeps[0]()</code> invocation to return <code class="inline-code">0</code>, since that function was created during the first iteration of the loop when <code class="inline-code">i</code> was <code class="inline-code">0</code>. But again, that assumption stems from thinking of closure as value-oriented rather than variable-oriented.</p>
+<p>Something about the structure of a <code class="inline-code">for</code>-loop can trick us into thinking that each iteration gets its own new <code class="inline-code">i</code> variable; in fact, this program only has one <code class="inline-code">i</code> since it was declared with <code class="inline-code">var</code>.</p>
+<p>Each saved function returns <code class="inline-code">3</code>, because by the end of the loop, the single <code class="inline-code">i</code> variable in the program has been assigned <code class="inline-code">3</code>. Each of the three functions in the <code class="inline-code">keeps</code> array do have individual closures, but they&#39;re all closed over that same shared <code class="inline-code">i</code> variable.</p>
+<p>Of course, a single variable can only ever hold one value at any given moment. So if you want to preserve multiple values, you need a different variable for each.</p>
+<p>How could we do that in the loop snippet? Let&#39;s create a new variable for each iteration:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> keeps <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">var</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> <span class="token number">3</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// new `j` created each iteration, which gets</span>
+    <span class="token comment">// a copy of the value of `i` at this moment</span>
+    <span class="token keyword">let</span> j <span class="token operator">=</span> i<span class="token punctuation">;</span>
+
+    <span class="token comment">// the `i` here isn't being closed over, so</span>
+    <span class="token comment">// it's fine to immediately use its current</span>
+    <span class="token comment">// value in each loop iteration</span>
+    keeps<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token function">keepEachJ</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token comment">// close over `j`, not `i`!</span>
+        <span class="token keyword">return</span> j<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+keeps<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 0</span>
+keeps<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 1</span>
+keeps<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 2</span></code></pre>
+</figure>
+<p>Each function is now closed over a separate (new) variable from each iteration, even though all of them are named <code class="inline-code">j</code>. And each <code class="inline-code">j</code> gets a copy of the value of <code class="inline-code">i</code> at that point in the loop iteration; that <code class="inline-code">j</code> never gets re-assigned. So all three functions now return their expected values: <code class="inline-code">0</code>, <code class="inline-code">1</code>, and <code class="inline-code">2</code>!</p>
+<p>Again remember, even if we were using asynchrony in this program, such as passing each inner <code class="inline-code">keepEachJ()</code> function into <code class="inline-code">setTimeout(..)</code> or some event handler subscription, the same kind of closure behavior would still be observed.</p>
+<p>Recall the &quot;Loops&quot; section in Chapter 5, which illustrates how a <code class="inline-code">let</code> declaration in a <code class="inline-code">for</code> loop actually creates not just one variable for the loop, but actually creates a new variable for <em>each iteration</em> of the loop. That trick/quirk is exactly what we need for our loop closures:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> keeps <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> <span class="token number">3</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// the `let i` gives us a new `i` for</span>
+    <span class="token comment">// each iteration, automatically!</span>
+    keeps<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token function">keepEachI</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">return</span> i<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+keeps<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 0</span>
+keeps<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 1</span>
+keeps<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 2</span></code></pre>
+</figure>
+<p>Since we&#39;re using <code class="inline-code">let</code>, three <code class="inline-code">i</code>&#39;s are created, one for each loop, so each of the three closures <em>just work</em> as expected.</p>
+<h3 id="common-closures-ajax-and-events" class="prose-h prose-h3"><a class="prose-h__anchor" href="#common-closures-ajax-and-events" aria-label="Link to this section">#</a>Common Closures: Ajax and Events</h3>
+<p>Closure is most commonly encountered with callbacks:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">lookupStudentRecord</span><span class="token punctuation">(</span><span class="token parameter">studentID</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">ajax</span><span class="token punctuation">(</span>
+        <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">https://some.api/student/</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> studentID <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+        <span class="token keyword">function</span> <span class="token function">onRecord</span><span class="token punctuation">(</span><span class="token parameter">record</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+                <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> record<span class="token punctuation">.</span>name <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> (</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> studentID <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span>
+            <span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">lookupStudentRecord</span><span class="token punctuation">(</span><span class="token number">114</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Frank (114)</span></code></pre>
+</figure>
+<p>The <code class="inline-code">onRecord(..)</code> callback is going to be invoked at some point in the future, after the response from the Ajax call comes back. This invocation will happen from the internals of the <code class="inline-code">ajax(..)</code> utility, wherever that comes from. Furthermore, when that happens, the <code class="inline-code">lookupStudentRecord(..)</code> call will long since have completed.</p>
+<p>Why then is <code class="inline-code">studentID</code> still around and accessible to the callback? Closure.</p>
+<p>Event handlers are another common usage of closure:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">listenForClicks</span><span class="token punctuation">(</span><span class="token parameter">btn<span class="token punctuation">,</span>label</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    btn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span><span class="token keyword">function</span> <span class="token function">onClick</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+            <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">The </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> label <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> button was clicked!</span><span class="token template-punctuation string">`</span></span>
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> submitBtn <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"submit-btn"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">listenForClicks</span><span class="token punctuation">(</span>submitBtn<span class="token punctuation">,</span><span class="token string">"Checkout"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>The <code class="inline-code">label</code> parameter is closed over by the <code class="inline-code">onClick(..)</code> event handler callback. When the button is clicked, <code class="inline-code">label</code> still exists to be used. This is closure.</p>
+<h3 id="what-if-i-can-t-see-it" class="prose-h prose-h3"><a class="prose-h__anchor" href="#what-if-i-can-t-see-it" aria-label="Link to this section">#</a>What If I Can&#39;t See It?</h3>
+<p>You&#39;ve probably heard this common adage:</p>
+<blockquote class="quote"><p>If a tree falls in the forest but nobody is around to hear it, does it make a sound?</p>
+</blockquote>
+<p>It&#39;s a silly bit of philosophical gymnastics. Of course from a scientific perspective, sound waves are created. But the real point: <em>does it matter</em> if the sound happens?</p>
+<p>Remember, the emphasis in our definition of closure is observability. If a closure exists (in a technical, implementation, or academic sense) but it cannot be observed in our programs, <em>does it matter?</em> No.</p>
+<p>To reinforce this point, let&#39;s look at some examples that are <em>not</em> observably based on closure.</p>
+<p>For example, invoking a function that makes use of lexical scope lookup:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">say</span><span class="token punctuation">(</span><span class="token parameter">myName</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> greeting <span class="token operator">=</span> <span class="token string">"Hello"</span><span class="token punctuation">;</span>
+    <span class="token function">output</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">function</span> <span class="token function">output</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+            <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> greeting <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> myName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span>
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">say</span><span class="token punctuation">(</span><span class="token string">"Kyle"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Hello, Kyle!</span></code></pre>
+</figure>
+<p>The inner function <code class="inline-code">output()</code> accesses the variables <code class="inline-code">greeting</code> and <code class="inline-code">myName</code> from its enclosing scope. But the invocation of <code class="inline-code">output()</code> happens in that same scope, where of course <code class="inline-code">greeting</code> and <code class="inline-code">myName</code> are still available; that&#39;s just lexical scope, not closure.</p>
+<p>Any lexically scoped language whose functions didn&#39;t support closure would still behave this same way.</p>
+<p>In fact, global scope variables essentially cannot be (observably) closed over, because they&#39;re always accessible from everywhere. No function can ever be invoked in any part of the scope chain that is not a descendant of the global scope.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> students <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">14</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Kyle"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">73</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Suzy"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">112</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Frank"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Sarah"</span> <span class="token punctuation">}</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">getFirstStudent</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">firstStudent</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">return</span> students<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>name<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> student <span class="token operator">=</span> <span class="token function">getFirstStudent</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">student</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Kyle</span></code></pre>
+</figure>
+<p>The inner <code class="inline-code">firstStudent()</code> function does reference <code class="inline-code">students</code>, which is a variable outside its own scope. But since <code class="inline-code">students</code> happens to be from the global scope, no matter where that function is invoked in the program, its ability to access <code class="inline-code">students</code> is nothing more special than normal lexical scope.</p>
+<p>All function invocations can access global variables, regardless of whether closure is supported by the language or not. Global variables don&#39;t need to be closed over.</p>
+<p>Variables that are merely present but never accessed don&#39;t result in closure:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">lookupStudent</span><span class="token punctuation">(</span><span class="token parameter">studentID</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">nobody</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">var</span> msg <span class="token operator">=</span> <span class="token string">"Nobody's here yet."</span><span class="token punctuation">;</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>msg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> student <span class="token operator">=</span> <span class="token function">lookupStudent</span><span class="token punctuation">(</span><span class="token number">112</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">student</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Nobody's here yet.</span></code></pre>
+</figure>
+<p>The inner function <code class="inline-code">nobody()</code> doesn&#39;t close over any outer variables—it only uses its own variable <code class="inline-code">msg</code>. Even though <code class="inline-code">studentID</code> is present in the enclosing scope, <code class="inline-code">studentID</code> is not referred to by <code class="inline-code">nobody()</code>. The JS engine doesn&#39;t need to keep <code class="inline-code">studentID</code> around after <code class="inline-code">lookupStudent(..)</code> has finished running, so GC wants to clean up that memory!</p>
+<p>Whether JS functions support closure or not, this program would behave the same. Therefore, no observed closure here.</p>
+<p>If there&#39;s no function invocation, closure can&#39;t be observed:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">greetStudent</span><span class="token punctuation">(</span><span class="token parameter">studentName</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">greeting</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+            <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> studentName <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span>
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">greetStudent</span><span class="token punctuation">(</span><span class="token string">"Kyle"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// nothing else happens</span></code></pre>
+</figure>
+<p>This one&#39;s tricky, because the outer function definitely does get invoked. But the inner function is the one that <em>could</em> have had closure, and yet it&#39;s never invoked; the returned function here is just thrown away. So even if technically the JS engine created closure for a brief moment, it was not observed in any meaningful way in this program.</p>
+<p>A tree may have fallen... but we didn&#39;t hear it, so we don&#39;t care.</p>
+<h3 id="observable-definition" class="prose-h prose-h3"><a class="prose-h__anchor" href="#observable-definition" aria-label="Link to this section">#</a>Observable Definition</h3>
+<p>We&#39;re now ready to define closure:</p>
+<blockquote class="quote"><p>Closure is observed when a function uses variable(s) from outer scope(s) even while running in a scope where those variable(s) wouldn&#39;t be accessible.</p>
+</blockquote>
+<p>The key parts of this definition are:</p>
+<ul>
+<li><p>Must be a function involved</p>
+</li>
+<li><p>Must reference at least one variable from an outer scope</p>
+</li>
+<li><p>Must be invoked in a different branch of the scope chain from the variable(s)</p>
+</li>
+</ul>
+<p>This observation-oriented definition means we shouldn&#39;t dismiss closure as some indirect, academic trivia. Instead, we should look and plan for the direct, concrete effects closure has on our program behavior.</p>
+<h2 id="the-closure-lifecycle-and-garbage-collection-gc" class="prose-h prose-h2"><a class="prose-h__anchor" href="#the-closure-lifecycle-and-garbage-collection-gc" aria-label="Link to this section">#</a>The Closure Lifecycle and Garbage Collection (GC)</h2>
+<p>Since closure is inherently tied to a function instance, its closure over a variable lasts as long as there is still a reference to that function.</p>
+<p>If ten functions all close over the same variable, and over time nine of these function references are discarded, the lone remaining function reference still preserves that variable. Once that final function reference is discarded, the last closure over that variable is gone, and the variable itself is GC&#39;d.</p>
+<p>This has an important impact on building efficient and performant programs. Closure can unexpectedly prevent the GC of a variable that you&#39;re otherwise done with, which leads to run-away memory usage over time. That&#39;s why it&#39;s important to discard function references (and thus their closures) when they&#39;re not needed anymore.</p>
+<p>Consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">manageBtnClickEvents</span><span class="token punctuation">(</span><span class="token parameter">btn</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> clickHandlers <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">listener</span><span class="token punctuation">(</span><span class="token parameter">cb</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>cb<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">let</span> <span class="token function-variable function">clickHandler</span> <span class="token operator">=</span>
+                <span class="token keyword">function</span> <span class="token function">onClick</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+                    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"clicked!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token function">cb</span><span class="token punctuation">(</span>evt<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span><span class="token punctuation">;</span>
+            clickHandlers<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>clickHandler<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            btn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span>
+                <span class="token string">"click"</span><span class="token punctuation">,</span>
+                clickHandler
+            <span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">else</span> <span class="token punctuation">{</span>
+            <span class="token comment">// passing no callback unsubscribes</span>
+            <span class="token comment">// all click handlers</span>
+            <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> handler <span class="token keyword">of</span> clickHandlers<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                btn<span class="token punctuation">.</span><span class="token function">removeEventListener</span><span class="token punctuation">(</span>
+                    <span class="token string">"click"</span><span class="token punctuation">,</span>
+                    handler
+                <span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+
+            clickHandlers <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// var mySubmitBtn = ..</span>
+<span class="token keyword">var</span> onSubmit <span class="token operator">=</span> <span class="token function">manageBtnClickEvents</span><span class="token punctuation">(</span>mySubmitBtn<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">onSubmit</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">checkout</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token comment">// handle checkout</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">onSubmit</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">trackAction</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token comment">// log action to analytics</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// later, unsubscribe all handlers:</span>
+<span class="token function">onSubmit</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>In this program, the inner <code class="inline-code">onClick(..)</code> function holds a closure over the passed in <code class="inline-code">cb</code> (the provided event callback). That means the <code class="inline-code">checkout()</code> and <code class="inline-code">trackAction()</code> function expression references are held via closure (and cannot be GC&#39;d) for as long as these event handlers are subscribed.</p>
+<p>When we call <code class="inline-code">onSubmit()</code> with no input on the last line, all event handlers are unsubscribed, and the <code class="inline-code">clickHandlers</code> array is emptied. Once all click handler function references are discarded, the closures of <code class="inline-code">cb</code> references to <code class="inline-code">checkout()</code> and <code class="inline-code">trackAction()</code> are discarded.</p>
+<p>When considering the overall health and efficiency of the program, unsubscribing an event handler when it&#39;s no longer needed can be even more important than the initial subscription!</p>
+<h3 id="per-variable-or-per-scope" class="prose-h prose-h3"><a class="prose-h__anchor" href="#per-variable-or-per-scope" aria-label="Link to this section">#</a>Per Variable or Per Scope?</h3>
+<p>Another question we need to tackle: should we think of closure as applied only to the referenced outer variable(s), or does closure preserve the entire scope chain with all its variables?</p>
+<p>In other words, in the previous event subscription snippet, is the inner <code class="inline-code">onClick(..)</code> function closed over only <code class="inline-code">cb</code>, or is it also closed over <code class="inline-code">clickHandler</code>, <code class="inline-code">clickHandlers</code>, and <code class="inline-code">btn</code>?</p>
+<p>Conceptually, closure is <strong>per variable</strong> rather than <em>per scope</em>. Ajax callbacks, event handlers, and all other forms of function closures are typically assumed to close over only what they explicitly reference.</p>
+<p>But the reality is more complicated than that.</p>
+<p>Another program to consider:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">manageStudentGrades</span><span class="token punctuation">(</span><span class="token parameter">studentRecords</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> grades <span class="token operator">=</span> studentRecords<span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span>getGrade<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> addGrade<span class="token punctuation">;</span>
+
+    <span class="token comment">// ************************</span>
+
+    <span class="token keyword">function</span> <span class="token function">getGrade</span><span class="token punctuation">(</span><span class="token parameter">record</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">return</span> record<span class="token punctuation">.</span>grade<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">function</span> <span class="token function">sortAndTrimGradesList</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// sort by grades, descending</span>
+        grades<span class="token punctuation">.</span><span class="token function">sort</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">desc</span><span class="token punctuation">(</span><span class="token parameter">g1<span class="token punctuation">,</span>g2</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            <span class="token keyword">return</span> g2 <span class="token operator">-</span> g1<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// only keep the top 10 grades</span>
+        grades <span class="token operator">=</span> grades<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">function</span> <span class="token function">addGrade</span><span class="token punctuation">(</span><span class="token parameter">newGrade</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        grades<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>newGrade<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">sortAndTrimGradesList</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> grades<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> addNextGrade <span class="token operator">=</span> <span class="token function">manageStudentGrades</span><span class="token punctuation">(</span><span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">14</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Kyle"</span><span class="token punctuation">,</span> <span class="token literal-property property">grade</span><span class="token operator">:</span> <span class="token number">86</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">73</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Suzy"</span><span class="token punctuation">,</span> <span class="token literal-property property">grade</span><span class="token operator">:</span> <span class="token number">87</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">112</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Frank"</span><span class="token punctuation">,</span> <span class="token literal-property property">grade</span><span class="token operator">:</span> <span class="token number">75</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token comment">// ..many more records..</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Sarah"</span><span class="token punctuation">,</span> <span class="token literal-property property">grade</span><span class="token operator">:</span> <span class="token number">91</span> <span class="token punctuation">}</span>
+<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// later</span>
+
+<span class="token function">addNextGrade</span><span class="token punctuation">(</span><span class="token number">81</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">addNextGrade</span><span class="token punctuation">(</span><span class="token number">68</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// [ .., .., ... ]</span></code></pre>
+</figure>
+<p>The outer function <code class="inline-code">manageStudentGrades(..)</code> takes a list of student records, and returns an <code class="inline-code">addGrade(..)</code> function reference, which we externally label <code class="inline-code">addNextGrade(..)</code>. Each time we call <code class="inline-code">addNextGrade(..)</code> with a new grade, we get back a current list of the top 10 grades, sorted numerically descending (see <code class="inline-code">sortAndTrimGradesList()</code>).</p>
+<p>From the end of the original <code class="inline-code">manageStudentGrades(..)</code> call, and between the multiple <code class="inline-code">addNextGrade(..)</code> calls, the <code class="inline-code">grades</code> variable is preserved inside <code class="inline-code">addGrade(..)</code> via closure; that&#39;s how the running list of top grades is maintained. Remember, it&#39;s a closure over the variable <code class="inline-code">grades</code> itself, not the array it holds.</p>
+<p>That&#39;s not the only closure involved, however. Can you spot other variables being closed over?</p>
+<p>Did you spot that <code class="inline-code">addGrade(..)</code> references <code class="inline-code">sortAndTrimGradesList</code>? That means it&#39;s also closed over that identifier, which happens to hold a reference to the <code class="inline-code">sortAndTrimGradesList()</code> function. That second inner function has to stay around so that <code class="inline-code">addGrade(..)</code> can keep calling it, which also means any variables <em>it</em> closes over stick around—though, in this case, nothing extra is closed over there.</p>
+<p>What else is closed over?</p>
+<p>Consider the <code class="inline-code">getGrade</code> variable (and its function); is it closed over? It&#39;s referenced in the outer scope of <code class="inline-code">manageStudentGrades(..)</code> in the <code class="inline-code">.map(getGrade)</code> call. But it&#39;s not referenced in <code class="inline-code">addGrade(..)</code> or <code class="inline-code">sortAndTrimGradesList()</code>.</p>
+<p>What about the (potentially) large list of student records we pass in as <code class="inline-code">studentRecords</code>? Is that variable closed over? If it is, the array of student records is never getting GC&#39;d, which leads to this program holding onto a larger amount of memory than we might assume. But if we look closely again, none of the inner functions reference <code class="inline-code">studentRecords</code>.</p>
+<p>According to the <em>per variable</em> definition of closure, since <code class="inline-code">getGrade</code> and <code class="inline-code">studentRecords</code> are <em>not</em> referenced by the inner functions, they&#39;re not closed over. They should be freely available for GC right after the <code class="inline-code">manageStudentGrades(..)</code> call completes.</p>
+<p>Indeed, try debugging this code in a recent JS engine, like v8 in Chrome, placing a breakpoint inside the <code class="inline-code">addGrade(..)</code> function. You may notice that the inspector <strong>does not</strong> list the <code class="inline-code">studentRecords</code> variable. That&#39;s proof, debugging-wise anyway, that the engine does not maintain <code class="inline-code">studentRecords</code> via closure. Phew!</p>
+<p>But how reliable is this observation as proof? Consider this (rather contrived!) program:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">storeStudentInfo</span><span class="token punctuation">(</span><span class="token parameter">id<span class="token punctuation">,</span>name<span class="token punctuation">,</span>grade</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">getInfo</span><span class="token punctuation">(</span><span class="token parameter">whichValue</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token comment">// warning:</span>
+        <span class="token comment">//   using `eval(..)` is a bad idea!</span>
+        <span class="token keyword">var</span> val <span class="token operator">=</span> <span class="token function">eval</span><span class="token punctuation">(</span>whichValue<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> val<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> info <span class="token operator">=</span> <span class="token function">storeStudentInfo</span><span class="token punctuation">(</span><span class="token number">73</span><span class="token punctuation">,</span><span class="token string">"Suzy"</span><span class="token punctuation">,</span><span class="token number">87</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">info</span><span class="token punctuation">(</span><span class="token string">"name"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Suzy</span>
+
+<span class="token function">info</span><span class="token punctuation">(</span><span class="token string">"grade"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// 87</span></code></pre>
+</figure>
+<p>Notice that the inner function <code class="inline-code">getInfo(..)</code> is not explicitly closed over any of <code class="inline-code">id</code>, <code class="inline-code">name</code>, or <code class="inline-code">grade</code> variables. And yet, calls to <code class="inline-code">info(..)</code> seem to still be able to access the variables, albeit through use of the <code class="inline-code">eval(..)</code> lexical scope cheat (see Chapter 1).</p>
+<p>So all the variables were definitely preserved via closure, despite not being explicitly referenced by the inner function. So does that disprove the <em>per variable</em> assertion in favor of <em>per scope</em>? Depends.</p>
+<p>Many modern JS engines do apply an <em>optimization</em> that removes any variables from a closure scope that aren&#39;t explicitly referenced. However, as we see with <code class="inline-code">eval(..)</code>, there are situations where such an optimization cannot be applied, and the closure scope continues to contain all its original variables. In other words, closure must be <em>per scope</em>, implementation wise, and then an optional optimization trims down the scope to only what was closed over (a similar outcome as <em>per variable</em> closure).</p>
+<p>Even as recent as a few years ago, many JS engines did not apply this optimization; it&#39;s possible your websites may still run in such browsers, especially on older or lower-end devices. That means it&#39;s possible that long-lived closures such as event handlers may be holding onto memory much longer than we would have assumed.</p>
+<p>And the fact that it&#39;s an optional optimization in the first place, rather than a requirement of the specification, means that we shouldn&#39;t just casually over-assume its applicability.</p>
+<p>In cases where a variable holds a large value (like an object or array) and that variable is present in a closure scope, if you don&#39;t need that value anymore and don&#39;t want that memory held, it&#39;s safer (memory usage) to manually discard the value rather than relying on closure optimization/GC.</p>
+<p>Let&#39;s apply a <em>fix</em> to the earlier <code class="inline-code">manageStudentGrades(..)</code> example to ensure the potentially large array held in <code class="inline-code">studentRecords</code> is not caught up in a closure scope unnecessarily:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">manageStudentGrades</span><span class="token punctuation">(</span><span class="token parameter">studentRecords</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> grades <span class="token operator">=</span> studentRecords<span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span>getGrade<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// unset `studentRecords` to prevent unwanted</span>
+    <span class="token comment">// memory retention in the closure</span>
+    studentRecords <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> addGrade<span class="token punctuation">;</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>We&#39;re not removing <code class="inline-code">studentRecords</code> from the closure scope; that we cannot control. We&#39;re ensuring that even if <code class="inline-code">studentRecords</code> remains in the closure scope, that variable is no longer referencing the potentially large array of data; the array can be GC&#39;d.</p>
+<p>Again, in many cases JS might automatically optimize the program to the same effect. But it&#39;s still a good habit to be careful and explicitly make sure we don&#39;t keep any significant amount of device memory tied up any longer than necessary.</p>
+<p>As a matter of fact, we also technically don&#39;t need the function <code class="inline-code">getGrade()</code> anymore after the <code class="inline-code">.map(getGrade)</code> call completes. If profiling our application showed this was a critical area of excess memory use, we could possibly eek out a tiny bit more memory by freeing up that reference so its value isn&#39;t tied up either. That&#39;s likely unnecessary in this toy example, but this is a general technique to keep in mind if you&#39;re optimizing the memory footprint of your application.</p>
+<p>The takeaway: it&#39;s important to know where closures appear in our programs, and what variables are included. We should manage these closures carefully so we&#39;re only holding onto what&#39;s minimally needed and not wasting memory.</p>
+<h2 id="an-alternative-perspective" class="prose-h prose-h2"><a class="prose-h__anchor" href="#an-alternative-perspective" aria-label="Link to this section">#</a>An Alternative Perspective</h2>
+<p>Reviewing our working definition for closure, the assertion is that functions are &quot;first-class values&quot; that can be passed around the program, just like any other value. Closure is the link-association that connects that function to the scope/variables outside of itself, no matter where that function goes.</p>
+<p>Let&#39;s recall a code example from earlier in this chapter, again with relevant scope bubble colors annotated:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token comment">// outer/global scope: RED(1)</span>
+
+<span class="token keyword">function</span> <span class="token function">adder</span><span class="token punctuation">(</span><span class="token parameter">num1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// function scope: BLUE(2)</span>
+
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">addTo</span><span class="token punctuation">(</span><span class="token parameter">num2</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token comment">// function scope: GREEN(3)</span>
+
+        <span class="token keyword">return</span> num1 <span class="token operator">+</span> num2<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">var</span> add10To <span class="token operator">=</span> <span class="token function">adder</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> add42To <span class="token operator">=</span> <span class="token function">adder</span><span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">add10To</span><span class="token punctuation">(</span><span class="token number">15</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// 25</span>
+<span class="token function">add42To</span><span class="token punctuation">(</span><span class="token number">9</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 51</span></code></pre>
+</figure>
+<p>Our current perspective suggests that wherever a function is passed and invoked, closure preserves a hidden link back to the original scope to facilitate the access to the closed-over variables. Figure 4, repeated here for convenience, illustrates this notion:</p>
+<figure>
+    <img src="images/fig4.png" width="400" alt="Function instances linked to scopes via closure" align="center">
+    <figcaption><em>Fig. 4 (repeat): Visualizing Closures</em></figcaption>
+    <br><br>
+</figure><p>But there&#39;s another way of thinking about closure, and more precisely the nature of functions being <em>passed around</em>, that may help deepen the mental models.</p>
+<p>This alternative model de-emphasizes &quot;functions as first-class values,&quot; and instead embraces how functions (like all non-primitive values) are held by reference in JS, and assigned/passed by reference-copy—see Appendix A of the <em>Get Started</em> book for more information.</p>
+<p>Instead of thinking about the inner function instance of <code class="inline-code">addTo(..)</code> moving to the outer RED(1) scope via the <code class="inline-code">return</code> and assignment, we can envision that function instances actually just stay in place in their own scope environment, of course with their scope-chain intact.</p>
+<p>What gets <em>sent</em> to the RED(1) scope is <strong>just a reference</strong> to the in-place function instance, rather than the function instance itself. Figure 5 depicts the inner function instances remaining in place, pointed to by the RED(1) <code class="inline-code">addTo10</code> and <code class="inline-code">addTo42</code> references, respectively:</p>
+<figure>
+    <img src="images/fig5.png" width="400" alt="Function instances inside scopes via closure, linked to by references" align="center">
+    <figcaption><em>Fig. 5: Visualizing Closures (Alternative)</em></figcaption>
+    <br><br>
+</figure><p>As shown in Figure 5, each call to <code class="inline-code">adder(..)</code> still creates a new BLUE(2) scope containing a <code class="inline-code">num1</code> variable, as well as an instance of the GREEN(3) <code class="inline-code">addTo(..)</code> scope. But what&#39;s different from Figure 4 is, now these GREEN(3) instances remain in place, naturally nested inside of their BLUE(2) scope instances. The <code class="inline-code">addTo10</code> and <code class="inline-code">addTo42</code> references are moved to the RED(1) outer scope, not the function instances themselves.</p>
+<p>When <code class="inline-code">addTo10(15)</code> is called, the <code class="inline-code">addTo(..)</code> function instance (still in place in its original BLUE(2) scope environment) is invoked. Since the function instance itself never moved, of course it still has natural access to its scope chain. Same with the <code class="inline-code">addTo42(9)</code> call—nothing special here beyond lexical scope.</p>
+<p>So what then <em>is</em> closure, if not the <em>magic</em> that lets a function maintain a link to its original scope chain even as that function moves around in other scopes? In this alternative model, functions stay in place and keep accessing their original scope chain just like they always could.</p>
+<p>Closure instead describes the <em>magic</em> of <strong>keeping alive a function instance</strong>, along with its whole scope environment and chain, for as long as there&#39;s at least one reference to that function instance floating around in any other part of the program.</p>
+<p>That definition of closure is less observational and a bit less familiar-sounding compared to the traditional academic perspective. But it&#39;s nonetheless still useful, because the benefit is that we simplify explanation of closure to a straightforward combination of references and in-place function instances.</p>
+<p>The previous model (Figure 4) is not <em>wrong</em> at describing closure in JS. It&#39;s just more conceptually inspired, an academic perspective on closure. By contrast, the alternative model (Figure 5) could be described as a bit more implementation focused, how JS actually works.</p>
+<p>Both perspectives/models are useful in understanding closure, but the reader may find one a little easier to hold than the other. Whichever you choose, the observable outcomes in our program are the same.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p>This alternative model for closure does affect whether we classify synchronous callbacks as examples of closure or not. More on this nuance in Appendix A.</p>
+</aside><h2 id="why-closure" class="prose-h prose-h2"><a class="prose-h__anchor" href="#why-closure" aria-label="Link to this section">#</a>Why Closure?</h2>
+<p>Now that we have a well-rounded sense of what closure is and how it works, let&#39;s explore some ways it can improve the code structure and organization of an example program.</p>
+<p>Imagine you have a button on a page that when clicked, should retrieve and send some data via an Ajax request. Without using closure:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> APIendpoints <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">studentIDs</span><span class="token operator">:</span>
+        <span class="token string">"https://some.api/register-students"</span><span class="token punctuation">,</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> data <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">studentIDs</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token number">14</span><span class="token punctuation">,</span> <span class="token number">73</span><span class="token punctuation">,</span> <span class="token number">112</span><span class="token punctuation">,</span> <span class="token number">6</span> <span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">makeRequest</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> btn <span class="token operator">=</span> evt<span class="token punctuation">.</span>target<span class="token punctuation">;</span>
+    <span class="token keyword">var</span> recordKind <span class="token operator">=</span> btn<span class="token punctuation">.</span>dataset<span class="token punctuation">.</span>kind<span class="token punctuation">;</span>
+    <span class="token function">ajax</span><span class="token punctuation">(</span>
+        APIendpoints<span class="token punctuation">[</span>recordKind<span class="token punctuation">]</span><span class="token punctuation">,</span>
+        data<span class="token punctuation">[</span>recordKind<span class="token punctuation">]</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// &lt;button data-kind="studentIDs"></span>
+<span class="token comment">//    Register Students</span>
+<span class="token comment">// &lt;/button></span>
+btn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span>makeRequest<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>The <code class="inline-code">makeRequest(..)</code> utility only receives an <code class="inline-code">evt</code> object from a click event. From there, it has to retrieve the <code class="inline-code">data-kind</code> attribute from the target button element, and use that value to lookup both a URL for the API endpoint as well as what data should be included in the Ajax request.</p>
+<p>This works OK, but it&#39;s unfortunate (inefficient, more confusing) that the event handler has to read a DOM attribute each time it&#39;s fired. Why couldn&#39;t an event handler <em>remember</em> this value? Let&#39;s try using closure to improve the code:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">var</span> APIendpoints <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">studentIDs</span><span class="token operator">:</span>
+        <span class="token string">"https://some.api/register-students"</span><span class="token punctuation">,</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> data <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">studentIDs</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token number">14</span><span class="token punctuation">,</span> <span class="token number">73</span><span class="token punctuation">,</span> <span class="token number">112</span><span class="token punctuation">,</span> <span class="token number">6</span> <span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token comment">// ..</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">setupButtonHandler</span><span class="token punctuation">(</span><span class="token parameter">btn</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> recordKind <span class="token operator">=</span> btn<span class="token punctuation">.</span>dataset<span class="token punctuation">.</span>kind<span class="token punctuation">;</span>
+
+    btn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span>
+        <span class="token string">"click"</span><span class="token punctuation">,</span>
+        <span class="token keyword">function</span> <span class="token function">makeRequest</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            <span class="token function">ajax</span><span class="token punctuation">(</span>
+                APIendpoints<span class="token punctuation">[</span>recordKind<span class="token punctuation">]</span><span class="token punctuation">,</span>
+                data<span class="token punctuation">[</span>recordKind<span class="token punctuation">]</span>
+            <span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// &lt;button data-kind="studentIDs"></span>
+<span class="token comment">//    Register Students</span>
+<span class="token comment">// &lt;/button></span>
+
+<span class="token function">setupButtonHandler</span><span class="token punctuation">(</span>btn<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</figure>
+<p>With the <code class="inline-code">setupButtonHandler(..)</code> approach, the <code class="inline-code">data-kind</code> attribute is retrieved once and assigned to the <code class="inline-code">recordKind</code> variable at initial setup. <code class="inline-code">recordKind</code> is then closed over by the inner <code class="inline-code">makeRequest(..)</code> click handler, and its value is used on each event firing to look up the URL and data that should be sent.</p>
+<aside class="callout callout--note" data-tag="NOTE"><p><code class="inline-code">evt</code> is still passed to <code class="inline-code">makeRequest(..)</code>, though in this case we&#39;re not using it anymore. It&#39;s still listed, for consistency with the previous snippet.</p>
+</aside><p>By placing <code class="inline-code">recordKind</code> inside <code class="inline-code">setupButtonHandler(..)</code>, we limit the scope exposure of that variable to a more appropriate subset of the program; storing it globally would have been worse for code organization and readability. Closure lets the inner <code class="inline-code">makeRequest()</code> function instance <em>remember</em> this variable and access whenever it&#39;s needed.</p>
+<p>Building on this pattern, we could have looked up both the URL and data once, at setup:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">setupButtonHandler</span><span class="token punctuation">(</span><span class="token parameter">btn</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> recordKind <span class="token operator">=</span> btn<span class="token punctuation">.</span>dataset<span class="token punctuation">.</span>kind<span class="token punctuation">;</span>
+    <span class="token keyword">var</span> requestURL <span class="token operator">=</span> APIendpoints<span class="token punctuation">[</span>recordKind<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword">var</span> requestData <span class="token operator">=</span> data<span class="token punctuation">[</span>recordKind<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    btn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span>
+        <span class="token string">"click"</span><span class="token punctuation">,</span>
+        <span class="token keyword">function</span> <span class="token function">makeRequest</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            <span class="token function">ajax</span><span class="token punctuation">(</span>requestURL<span class="token punctuation">,</span>requestData<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>Now <code class="inline-code">makeRequest(..)</code> is closed over <code class="inline-code">requestURL</code> and <code class="inline-code">requestData</code>, which is a little bit cleaner to understand, and also slightly more performant.</p>
+<p>Two similar techniques from the Functional Programming (FP) paradigm that rely on closure are partial application and currying. Briefly, with these techniques, we alter the <em>shape</em> of functions that require multiple inputs so some inputs are provided up front, and other inputs are provided later; the initial inputs are remembered via closure. Once all inputs have been provided, the underlying action is performed.</p>
+<p>By creating a function instance that encapsulates some information inside (via closure), the function-with-stored-information can later be used directly without needing to re-provide that input. This makes that part of the code cleaner, and also offers the opportunity to label partially applied functions with better semantic names.</p>
+<p>Adapting partial application, we can further improve the preceding code:</p>
+<figure class="code">
+  <figcaption class="code__bar"><span class="code__lang">js</span><button class="code__copy" type="button" data-copy aria-label="Copy code">COPY</button></figcaption>
+  <pre class="code__pre"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">defineHandler</span><span class="token punctuation">(</span><span class="token parameter">requestURL<span class="token punctuation">,</span>requestData</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">function</span> <span class="token function">makeRequest</span><span class="token punctuation">(</span><span class="token parameter">evt</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token function">ajax</span><span class="token punctuation">(</span>requestURL<span class="token punctuation">,</span>requestData<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">function</span> <span class="token function">setupButtonHandler</span><span class="token punctuation">(</span><span class="token parameter">btn</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> recordKind <span class="token operator">=</span> btn<span class="token punctuation">.</span>dataset<span class="token punctuation">.</span>kind<span class="token punctuation">;</span>
+    <span class="token keyword">var</span> handler <span class="token operator">=</span> <span class="token function">defineHandler</span><span class="token punctuation">(</span>
+        APIendpoints<span class="token punctuation">[</span>recordKind<span class="token punctuation">]</span><span class="token punctuation">,</span>
+        data<span class="token punctuation">[</span>recordKind<span class="token punctuation">]</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    btn<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span>handler<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</figure>
+<p>The <code class="inline-code">requestURL</code> and <code class="inline-code">requestData</code> inputs are provided ahead of time, resulting in the <code class="inline-code">makeRequest(..)</code> partially applied function, which we locally label <code class="inline-code">handler</code>. When the event eventually fires, the final input (<code class="inline-code">evt</code>, even though it&#39;s ignored) is passed to <code class="inline-code">handler()</code>, completing its inputs and triggering the underlying Ajax request.</p>
+<p>Behavior-wise, this program is pretty similar to the previous one, with the same type of closure. But by isolating the creation of <code class="inline-code">makeRequest(..)</code> in a separate utility (<code class="inline-code">defineHandler(..)</code>), we make that definition more reusable across the program. We also explicitly limit the closure scope to only the two variables needed.</p>
+<h2 id="closer-to-closure" class="prose-h prose-h2"><a class="prose-h__anchor" href="#closer-to-closure" aria-label="Link to this section">#</a>Closer to Closure</h2>
+<p>As we close down a dense chapter, take some deep breaths let it all sink in. Seriously, that&#39;s a lot of information for anyone to consume!</p>
+<p>We explored two models for mentally tackling closure:</p>
+<ul>
+<li><p>Observational: closure is a function instance remembering its outer variables even as that function is passed to and <strong>invoked in</strong> other scopes.</p>
+</li>
+<li><p>Implementational: closure is a function instance and its scope environment preserved in-place while any references to it are passed around and <strong>invoked from</strong> other scopes.</p>
+</li>
+</ul>
+<p>Summarizing the benefits to our programs:</p>
+<ul>
+<li><p>Closure can improve efficiency by allowing a function instance to remember previously determined information instead of having to compute it each time.</p>
+</li>
+<li><p>Closure can improve code readability, bounding scope-exposure by encapsulating variable(s) inside function instances, while still making sure the information in those variables is accessible for future use. The resultant narrower, more specialized function instances are cleaner to interact with, since the preserved information doesn&#39;t need to be passed in every invocation.</p>
+</li>
+</ul>
+<p>Before you move on, take some time to restate this summary <em>in your own words</em>, explaining what closure is and why it&#39;s helpful in your programs. The main book text concludes with a final chapter that builds on top of closure with the module pattern.</p>
+</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager__item pager__item--prev" href="ch6.html">
+  <span class="label">← Previous</span>
+  <b>Limiting Scope Exposure</b>
+</a>
+      <a class="pager__item pager__item--next" href="ch8.html">
+  <span class="label">Next →</span>
+  <b>The Module Pattern</b>
+</a>
+    </nav>
+    <div class="page__done" data-done-card hidden>
+      <span class="label">Chapter complete</span>
+      <p>Nice. That's <b>24 minutes</b> of Scope &amp; Closures behind you.</p>
+      <a class="btn btn--solid" href="ch8.html">Continue to The Module Pattern →</a>
+    </div>
+  </article>
+
+  <aside class="mini">
+    <div class="mini__sticky">
+      <h2 class="label">On this page</h2>
+      <ol class="mini__list" data-outline><li class="mini__item mini__item--d2"><a href="#see-the-closure">See the Closure</a></li><li class="mini__item mini__item--d3"><a href="#pointed-closure">Pointed Closure</a></li><li class="mini__item mini__item--d3"><a href="#adding-up-closures">Adding Up Closures</a></li><li class="mini__item mini__item--d3"><a href="#live-link-not-a-snapshot">Live Link, Not a Snapshot</a></li><li class="mini__item mini__item--d3"><a href="#common-closures-ajax-and-events">Common Closures: Ajax and Events</a></li><li class="mini__item mini__item--d3"><a href="#what-if-i-can-t-see-it">What If I Can't See It?</a></li><li class="mini__item mini__item--d3"><a href="#observable-definition">Observable Definition</a></li><li class="mini__item mini__item--d2"><a href="#the-closure-lifecycle-and-garbage-collection-gc">The Closure Lifecycle and Garbage Collection (GC)</a></li><li class="mini__item mini__item--d3"><a href="#per-variable-or-per-scope">Per Variable or Per Scope?</a></li><li class="mini__item mini__item--d2"><a href="#an-alternative-perspective">An Alternative Perspective</a></li><li class="mini__item mini__item--d2"><a href="#why-closure">Why Closure?</a></li><li class="mini__item mini__item--d2"><a href="#closer-to-closure">Closer to Closure</a></li></ol>
+      <div class="mini__tools">
+        <button class="btn btn--sm" type="button" data-snav-open>Contents <kbd>c</kbd></button>
+        <button class="btn btn--sm" type="button" data-top>Top ↑</button>
+      </div>
+    </div>
+  </aside>
+  <button class="fab" type="button" data-snav-open aria-label="Open contents">☰ Contents</button>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>

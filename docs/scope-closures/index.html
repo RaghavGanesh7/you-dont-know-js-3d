@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope &amp; Closures — You Don't Know JS Yet</title>
+<meta name="description" content="Lexical scope, hoisting, the global scope, closure and the module pattern — the first pillar, in full depth.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Scope &amp; Closures — You Don't Know JS Yet">
+<meta property="og:description" content="Lexical scope, hoisting, the global scope, closure and the module pattern — the first pillar, in full depth.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FFE500%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>try{var t=localStorage.getItem('ydkjs:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="is-book" style="--accent:#4D5BFF" data-rel="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><span class="readbar__fill" data-progress-bar></span></div>
+<header class="bar">
+  <a class="bar__mark" href="../index.html">
+    <span class="bar__badge">JS</span>
+    <span class="bar__wordmark">YOU DON'T KNOW JS <em>YET</em></span>
+  </a>
+  <nav class="bar__nav" aria-label="Site">
+    <a href="../index.html#books">Books</a>
+    <a href="../index.html#path">Path</a>
+    <a href="../preface.html">Preface</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="btn btn--sm" type="button" data-open-search>Search <kbd>⌘K</kbd></button>
+    <button class="btn btn--icon" type="button" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme"><span data-theme-icon>◑</span></button>
+  </div>
+</header>
+<main id="main" class="bookpage">
+<section class="bhero" style="--accent:#4D5BFF;--accent-ink:#FFFFFF">
+  <div class="bhero__inner">
+    <div class="bhero__text">
+      <p class="label"><a href="../index.html#books">Series</a> / Book 02 · complete</p>
+      <h1 class="bhero__title">Scope &amp; Closures</h1>
+      <p class="bhero__sub">Where variables live, and why</p>
+      <p class="bhero__blurb">Lexical scope, hoisting, the global scope, closure and the module pattern — the first pillar, in full depth.</p>
+      <ul class="chiprow">
+        <li class="chip">8 chapters</li>
+        <li class="chip">176 min total</li>
+        <li class="chip">38,794 words</li>
+      </ul>
+      <div class="bhero__cta">
+        <a class="btn btn--lg btn--solid" href="ch1.html">Start reading <b>→</b></a>
+        <a class="btn btn--lg" href="#contents">Contents</a>
+      </div>
+      <div class="bhero__progress" data-book-progress="scope-closures" data-total="11">
+        <div class="pbar"><span class="pbar__fill" style="width:0%"></span></div>
+        <span class="pbar__text">0 / 11 read</span>
+      </div>
+    </div>
+    <div class="bhero__art" data-tilt><div class="book3d book3d--lg" style="--accent:#4D5BFF;--accent-ink:#FFFFFF" aria-hidden="true">
+  <div class="book3d__body">
+    <div class="book3d__spine"><span>YDKJS · SCOPE &amp; CLOSURES</span></div>
+    <div class="book3d__cover">
+      <span class="book3d__eyebrow">You Don't Know<br>JS <em>Yet</em></span>
+      <span class="book3d__title">Scope &amp; Closures</span>
+      <span class="book3d__num">BOOK<br><b>02</b></span>
+      <span class="book3d__edition">2nd Edition</span>
+    </div>
+    <div class="book3d__pages"></div>
+  </div>
+</div></div>
+  </div>
+</section>
+<section class="section bookpage__about">
+  <div class="prose prose--narrow"><h2>What this book is</h2>
+<p>Lexical scope, hoisting, the global scope, closure and the module pattern — the first pillar, in full depth.</p>
+<p>It is book <b>02</b> of four in the second edition, and its current state upstream is <b>complete</b>. Everything below is Kyle Simpson's text, unedited.</p>
+<aside class="callout callout--tip" data-tag="SUPPORT THE AUTHOR"><p>These books are free to read and always will be. If they earn a place on your shelf, buy a copy: <a href="https://leanpub.com/ydkjsy-scope-closures" target="_blank" rel="noopener">Leanpub</a> or <a href="https://www.amazon.com/dp/B08634PZ3N" target="_blank" rel="noopener">Amazon</a>.</p></aside></div>
+</section>
+<section class="section" id="contents">
+  <header class="section__head">
+    <h2 class="section__title">Contents</h2>
+    <p class="section__note">Forewords and appendices included. Times assume ~220 words a minute.</p>
+  </header>
+  <ol class="toc"><li class="toc__row" data-chapter="scope-closures/foreword">
+  <a class="toc__link" href="foreword.html">
+    <span class="toc__n">FW</span>
+    <span class="toc__body">
+      <span class="toc__title">Foreword</span>
+      
+    </span>
+    <span class="toc__min">2m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li>
+<li class="toc__row" data-chapter="scope-closures/ch1">
+  <a class="toc__link" href="ch1.html">
+    <span class="toc__n">01</span>
+    <span class="toc__body">
+      <span class="toc__title">What's the Scope?</span>
+      <span class="toc__sections">About This Book · Compiled vs. Interpreted · Compiling Code · Compiler Speak · Cheating: Runtime Scope Modifications · Lexical Scope</span>
+    </span>
+    <span class="toc__min">15m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li>
+<li class="toc__row" data-chapter="scope-closures/ch2">
+  <a class="toc__link" href="ch2.html">
+    <span class="toc__n">02</span>
+    <span class="toc__body">
+      <span class="toc__title">Illustrating Lexical Scope</span>
+      <span class="toc__sections">Marbles, and Buckets, and Bubbles... Oh My! · A Conversation Among Friends · Nested Scope · Continue the Conversation</span>
+    </span>
+    <span class="toc__min">15m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li>
+<li class="toc__row" data-chapter="scope-closures/ch3">
+  <a class="toc__link" href="ch3.html">
+    <span class="toc__n">03</span>
+    <span class="toc__body">
+      <span class="toc__title">The Scope Chain</span>
+      <span class="toc__sections">&quot;Lookup&quot; Is (Mostly) Conceptual · Shadowing · Function Name Scope · Arrow Functions · Backing Out</span>
+    </span>
+    <span class="toc__min">12m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li>
+<li class="toc__row" data-chapter="scope-closures/ch4">
+  <a class="toc__link" href="ch4.html">
+    <span class="toc__n">04</span>
+    <span class="toc__body">
+      <span class="toc__title">Around the Global Scope</span>
+      <span class="toc__sections">Why Global Scope? · Where Exactly is this Global Scope? · Global This · Globally Aware</span>
+    </span>
+    <span class="toc__min">15m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li>
+<li class="toc__row" data-chapter="scope-closures/ch5">
+  <a class="toc__link" href="ch5.html">
+    <span class="toc__n">05</span>
+    <span class="toc__body">
+      <span class="toc__title">The (Not So) Secret Lifecycle of Variables</span>
+      <span class="toc__sections">When Can I Use a Variable? · Hoisting: Yet Another Metaphor · Re-declaration? · Uninitialized Variables (aka, TDZ) · Finally Initialized</span>
+    </span>
+    <span class="toc__min">19m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li>
+<li class="toc__row" data-chapter="scope-closures/ch6">
+  <a class="toc__link" href="ch6.html">
+    <span class="toc__n">06</span>
+    <span class="toc__body">
+      <span class="toc__title">Limiting Scope Exposure</span>
+      <span class="toc__sections">Least Exposure · Hiding in Plain (Function) Scope · Scoping with Blocks · Function Declarations in Blocks (FiB) · Blocked Over</span>
+    </span>
+    <span class="toc__min">23m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li>
+<li class="toc__row" data-chapter="scope-closures/ch7">
+  <a class="toc__link" href="ch7.html">
+    <span class="toc__n">07</span>
+    <span class="toc__body">
+      <span class="toc__title">Using Closures</span>
+      <span class="toc__sections">See the Closure · The Closure Lifecycle and Garbage Collection (GC) · An Alternative Perspective · Why Closure? · Closer to Closure</span>
+    </span>
+    <span class="toc__min">24m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li>
+<li class="toc__row" data-chapter="scope-closures/ch8">
+  <a class="toc__link" href="ch8.html">
+    <span class="toc__n">08</span>
+    <span class="toc__body">
+      <span class="toc__title">The Module Pattern</span>
+      <span class="toc__sections">Encapsulation and Least Exposure (POLE) · What Is a Module? · Node CommonJS Modules · Modern ES Modules (ESM) · Exit Scope</span>
+    </span>
+    <span class="toc__min">12m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li>
+<li class="toc__row" data-chapter="scope-closures/apA">
+  <a class="toc__link" href="apA.html">
+    <span class="toc__n">A</span>
+    <span class="toc__body">
+      <span class="toc__title">Exploring Further</span>
+      <span class="toc__sections">Implied Scopes · Anonymous vs. Named Functions · Hoisting: Functions and Variables · The Case for var · What's the Deal with TDZ? · Are Synchronous Callbacks Still Closures?</span>
+    </span>
+    <span class="toc__min">32m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li>
+<li class="toc__row" data-chapter="scope-closures/apB">
+  <a class="toc__link" href="apB.html">
+    <span class="toc__n">B</span>
+    <span class="toc__body">
+      <span class="toc__title">Practice</span>
+      <span class="toc__sections">Buckets of Marbles · Closure (PART 1) · Closure (PART 2) · Closure (PART 3) · Modules · Suggested Solutions</span>
+    </span>
+    <span class="toc__min">8m</span>
+    <span class="toc__tick" data-tick aria-hidden="true">✓</span>
+  </a>
+</li></ol>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__block">
+      <h3 class="label">The Text</h3>
+      <p>Written by <strong>Kyle Simpson</strong>. 2nd edition, licensed <a href="../about.html">CC BY-NC-ND 4.0</a>. Every word here is his — only the reading experience is new.</p>
+      <a class="foot__link" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Original repository ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">This Edition</h3>
+      <p>A static, 3D-flavoured brutalist reader: offline-friendly, no trackers, no paywall, keyboard-first.</p>
+      <a class="foot__link" href="https://github.com/RaghavGanesh7/you-dont-know-js-3d" target="_blank" rel="noopener">Source for this site ↗</a>
+    </div>
+    <div class="foot__block">
+      <h3 class="label">Keys</h3>
+      <ul class="keylist">
+        <li><kbd>⌘K</kbd> search</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> prev / next</li>
+        <li><kbd>c</kbd> contents</li>
+        <li><kbd>t</kbd> theme</li>
+        <li><kbd>?</kbd> all shortcuts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© Kyle Simpson — text</span>
+    <span class="foot__dot">◆</span>
+    <span>Read it free, forever</span>
+    <span class="foot__dot">◆</span>
+    <button class="foot__reset" type="button" data-reset-progress>Reset my progress</button>
+  </div>
+</footer>
+<div class="search" data-search hidden>
+  <div class="search__scrim" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the books">
+    <div class="search__head">
+      <span class="search__icon">⌕</span>
+      <input class="search__input" type="search" placeholder="Search every chapter…" aria-label="Search" data-search-input autocomplete="off" spellcheck="false">
+      <button class="btn btn--sm" type="button" data-search-close>ESC</button>
+    </div>
+    <div class="search__body" data-search-results>
+      <p class="search__hint">Type at least two characters. Results are ranked by heading, then by body text.</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" data-sheet hidden>
+  <div class="search__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2 class="sheet__title">Keyboard</h2>
+    <dl class="sheet__list">
+      <dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open search</dd>
+      <dt><kbd>]</kbd></dt><dd>Next chapter</dd>
+      <dt><kbd>[</kbd></dt><dd>Previous chapter</dd>
+      <dt><kbd>c</kbd></dt><dd>Toggle chapter contents</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark chapter read / unread</dd>
+      <dt><kbd>t</kbd></dt><dd>Light / dark</dd>
+      <dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close anything</dd>
+    </dl>
+    <button class="btn" type="button" data-sheet-close>Got it</button>
+  </div>
+</div>
+<script src="../assets/app.js" defer></script>
+
+
+</body>
+</html>
